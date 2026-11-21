@@ -4,1608 +4,1033 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>APEX BANK Dashboard</title>
+<title>APEX Wallet Dashboard</title>
 
 <link rel="stylesheet"
 href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
 <style>
-
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:Arial,sans-serif;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
 }
 
-body{
-background:#eef3ff;
-color:#172033;
-padding-bottom:90px;
+body {
+    background: #f3f6fc;
+    color: #17243b;
 }
 
-.header{
-background:#123b78;
-color:white;
-padding:22px 20px 25px;
-border-radius:0 0 28px 28px;
+.layout {
+    display: flex;
+    min-height: 100vh;
 }
 
-.top{
-display:flex;
-align-items:center;
+/* SIDEBAR */
+
+.sidebar {
+    width: 230px;
+    background: #fff;
+    padding: 25px 16px;
+    border-right: 1px solid #e8edf5;
+    flex-shrink: 0;
 }
 
-.logo-box{
-width:48px;
-height:48px;
-background:white;
-border-radius:12px;
-display:flex;
-align-items:center;
-justify-content:center;
-margin-right:12px;
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 20px;
+    font-weight: bold;
+    color: #174b9b;
+    margin-bottom: 35px;
 }
 
-.logo-mark{
-font-size:27px;
-font-weight:900;
-font-style:italic;
-color:#1f5edb;
+.logo-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    background: #174b9b;
+    color: white;
+    display: grid;
+    place-items: center;
 }
 
-.brand{
-font-size:18px;
-font-weight:bold;
-letter-spacing:1px;
+.menu-title {
+    font-size: 10px;
+    color: #9aa5b5;
+    font-weight: bold;
+    margin: 22px 10px 12px;
 }
 
-.brand span{
-color:#8db5ff;
+.sidebar a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 12px;
+    border-radius: 9px;
+    color: #69778c;
+    text-decoration: none;
+    font-size: 13px;
+    margin-bottom: 5px;
 }
 
-.profile{
-width:52px;
-height:52px;
-border-radius:50%;
-border:2px solid white;
-object-fit:cover;
-margin-left:auto;
-background:white;
+.sidebar a.active,
+.sidebar a:hover {
+    background: #e9f0ff;
+    color: #1754b5;
+    font-weight: bold;
 }
 
-.welcome{
-font-size:13px;
-opacity:.8;
-margin-top:20px;
+.sidebar a i {
+    width: 18px;
 }
 
-.name{
-font-size:22px;
-font-weight:bold;
-margin-top:4px;
+/* MAIN */
+
+.main {
+    flex: 1;
+    min-width: 0;
+    padding: 25px;
 }
 
-.account{
-margin-top:18px;
-background:linear-gradient(135deg,#2463dc,#1648b5);
-padding:20px;
-border-radius:18px;
-box-shadow:0 8px 20px rgba(0,0,0,.18);
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
 }
 
-.account-top{
-display:flex;
-justify-content:space-between;
-align-items:center;
+.topbar h2 {
+    font-size: 22px;
 }
 
-.account small{
-font-size:12px;
-opacity:.8;
-letter-spacing:.4px;
+.top-right {
+    display: flex;
+    align-items: center;
+    gap: 17px;
 }
 
-.virtual-text{
-font-size:10px;
-padding:5px 8px;
-border:1px solid rgba(255,255,255,.4);
-border-radius:12px;
+.top-right i {
+    color: #77849a;
+    font-size: 18px;
 }
 
-.balance{
-font-size:28px;
-font-weight:bold;
-margin-top:10px;
-letter-spacing:.3px;
+.profile {
+    width: 43px;
+    height: 43px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #dce6f5;
 }
 
-.view{
-margin-top:9px;
-font-size:13px;
-opacity:.9;
-cursor:pointer;
+/* WELCOME */
+
+.welcome {
+    margin-bottom: 22px;
 }
 
-.transactions{
-background:white;
-margin:18px 15px;
-border-radius:17px;
-padding:18px;
-box-shadow:0 5px 15px rgba(0,0,0,.08);
+.welcome p {
+    color: #8792a4;
+    font-size: 13px;
+    margin-bottom: 5px;
 }
 
-.transactions-header{
-display:flex;
-justify-content:space-between;
-align-items:center;
-margin-bottom:15px;
+.welcome h2 {
+    font-size: 23px;
 }
 
-.transactions-header h3{
-font-size:18px;
-color:#172033;
+/* STATISTICS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
 }
 
-.view-all{
-font-size:12px;
-color:#1f5edb;
-text-decoration:none;
-font-weight:bold;
+.stat {
+    background: white;
+    border-radius: 13px;
+    padding: 17px;
+    box-shadow: 0 3px 12px rgba(20,50,100,.04);
 }
 
-.transaction-head{
-display:grid;
-grid-template-columns:1.1fr 1.6fr 1fr .9fr;
-gap:5px;
-padding-bottom:9px;
-border-bottom:1px solid #eee;
-font-size:9px;
-font-weight:bold;
-color:#8a93a3;
-text-transform:uppercase;
+.stat small {
+    color: #8b96a8;
+    font-size: 11px;
 }
 
-.transaction-row{
-display:grid;
-grid-template-columns:1.1fr 1.6fr 1fr .9fr;
-gap:5px;
-align-items:center;
-padding:13px 0;
-border-bottom:1px solid #f0f0f0;
-font-size:10px;
+.stat h3 {
+    margin-top: 10px;
+    font-size: 19px;
 }
 
-.transaction-row:last-child{
-border-bottom:none;
+.stat i {
+    float: right;
+    color: #2d70d8;
 }
 
-.transaction-type{
-font-weight:bold;
+/* CONTENT GRID */
+
+.content-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.8fr) minmax(220px, 1fr);
+    gap: 18px;
 }
 
-.credit{
-color:#238636;
+/* BALANCE CARD */
+
+.balance-card {
+    background: linear-gradient(120deg, #123c83, #2167d9);
+    border-radius: 17px;
+    padding: 24px;
+    color: white;
+    min-height: 205px;
+    box-shadow: 0 7px 18px rgba(20,70,150,.18);
 }
 
-.debit{
-color:#d93025;
+.balance-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
-.transaction-description{
-font-weight:bold;
-color:#222;
+.balance-top small {
+    font-size: 11px;
+    opacity: .8;
 }
 
-.transaction-amount{
-font-weight:bold;
+.demo-label {
+    font-size: 9px;
+    padding: 6px 9px;
+    border: 1px solid rgba(255,255,255,.4);
+    border-radius: 20px;
 }
 
-.transaction-date{
-font-size:9px;
-color:#777;
-text-align:right;
+.balance-title {
+    font-size: 12px;
+    margin-top: 30px;
+    opacity: .8;
 }
 
-.no-transactions{
-text-align:center;
-padding:20px 5px;
-color:#888;
-font-size:13px;
+.balance-number {
+    font-size: 30px;
+    font-weight: bold;
+    margin-top: 7px;
 }
 
-.virtual-card{
-margin:18px 15px;
-height:195px;
-border-radius:21px;
-padding:21px;
-color:white;
-background:linear-gradient(135deg,#111827,#1f4ed8);
-box-shadow:0 8px 20px rgba(0,0,0,.22);
-position:relative;
-overflow:hidden;
+.balance-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
 }
 
-.virtual-card::before{
-content:"";
-position:absolute;
-width:220px;
-height:220px;
-border-radius:50%;
-background:rgba(255,255,255,.08);
-right:-80px;
-top:-90px;
+.balance-bottom small {
+    font-size: 10px;
+    opacity: .8;
 }
 
-.virtual-card::after{
-content:"";
-position:absolute;
-width:180px;
-height:180px;
-border-radius:50%;
-background:rgba(255,255,255,.05);
-left:-80px;
-bottom:-100px;
+.balance-bottom a {
+    background: white;
+    color: #1754b5;
+    padding: 9px 13px;
+    text-decoration: none;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: bold;
 }
 
-.card-top{
-display:flex;
-justify-content:space-between;
-align-items:center;
-position:relative;
-z-index:2;
+/* ACCOUNT STATISTICS */
+
+.account-stats {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 3px 12px rgba(20,50,100,.04);
 }
 
-.card-brand{
-font-size:18px;
-font-weight:bold;
-letter-spacing:1px;
+.account-stats h3 {
+    font-size: 15px;
+    margin-bottom: 20px;
 }
 
-.virtual-label{
-font-size:10px;
-padding:5px 8px;
-border:1px solid rgba(255,255,255,.5);
-border-radius:20px;
+.account-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 19px;
 }
 
-.chip{
-width:43px;
-height:30px;
-background:#d6d6d6;
-border-radius:7px;
-margin-top:22px;
-position:relative;
-z-index:2;
+.account-icon {
+    width: 35px;
+    height: 35px;
+    border-radius: 10px;
+    background: #edf3ff;
+    color: #2366cf;
+    display: grid;
+    place-items: center;
 }
 
-.chip::after{
-content:"";
-position:absolute;
-left:20px;
-top:0;
-width:2px;
-height:30px;
-background:#999;
+.account-item small {
+    color: #929daf;
+    font-size: 10px;
 }
 
-.chip::before{
-content:"";
-position:absolute;
-left:0;
-top:14px;
-width:43px;
-height:2px;
-background:#999;
+.account-item h4 {
+    font-size: 13px;
+    margin-top: 4px;
 }
 
-.card-number{
-font-size:19px;
-letter-spacing:3px;
-margin-top:13px;
-position:relative;
-z-index:2;
-font-weight:bold;
+/* QUICK ACTIONS */
+
+.section {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    margin-top: 20px;
+    box-shadow: 0 3px 12px rgba(20,50,100,.04);
 }
 
-.card-bottom{
-display:flex;
-justify-content:space-between;
-align-items:flex-end;
-margin-top:12px;
-position:relative;
-z-index:2;
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
 }
 
-.card-holder-label{
-font-size:8px;
-opacity:.7;
-margin-bottom:3px;
+.section-heading h3 {
+    font-size: 16px;
 }
 
-.card-holder{
-font-size:13px;
-font-weight:bold;
-text-transform:uppercase;
-max-width:200px;
-overflow:hidden;
-white-space:nowrap;
-text-overflow:ellipsis;
+.section-heading a {
+    text-decoration: none;
+    color: #2366cf;
+    font-size: 11px;
 }
 
-.card-type{
-font-size:15px;
-font-weight:bold;
-font-style:italic;
+.actions {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
 }
 
-.quick{
-display:flex;
-justify-content:space-around;
-margin:22px 15px;
+.action {
+    text-align: center;
+    text-decoration: none;
+    color: #35445d;
+    font-size: 11px;
 }
 
-.quick a{
-text-decoration:none;
-color:#222;
-text-align:center;
-font-size:13px;
+.action-icon {
+    width: 49px;
+    height: 49px;
+    background: #edf3ff;
+    color: #2366cf;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    font-size: 19px;
+    margin: 0 auto 9px;
 }
 
-.circle{
-width:62px;
-height:62px;
-border-radius:50%;
-background:white;
-display:flex;
-justify-content:center;
-align-items:center;
-font-size:25px;
-color:#1f4ed8;
-box-shadow:0 4px 12px rgba(0,0,0,.12);
-margin:auto;
-margin-bottom:7px;
+/* TRANSACTIONS */
+
+.transaction {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr 1fr 1fr;
+    gap: 8px;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid #eef1f6;
+    font-size: 11px;
 }
 
-.card{
-background:white;
-margin:15px;
-padding:18px;
-border-radius:16px;
-box-shadow:0 5px 15px rgba(0,0,0,.08);
+.transaction:last-child {
+    border-bottom: none;
 }
 
-.card h3{
-margin-bottom:12px;
-color:#1f4ed8;
-font-size:18px;
+.transaction-head {
+    color: #9aa4b3;
+    font-size: 9px;
+    font-weight: bold;
+    text-transform: uppercase;
 }
 
-.action{
-display:flex;
-justify-content:space-between;
-align-items:center;
-padding:14px 0;
-border-bottom:1px solid #eee;
-text-decoration:none;
-color:#222;
-font-size:15px;
+.credit {
+    color: #1a9a60;
+    font-weight: bold;
 }
 
-.action:last-child{
-border-bottom:none;
+.debit {
+    color: #dc4545;
+    font-weight: bold;
 }
 
-.action i{
-margin-right:7px;
-color:#1f4ed8;
+.empty {
+    text-align: center;
+    padding: 25px 5px;
+    color: #9aa4b3;
+    font-size: 12px;
 }
 
-.bottom{
-position:fixed;
-bottom:0;
-left:0;
-width:100%;
-background:white;
-display:flex;
-justify-content:space-around;
-padding:12px 0;
-box-shadow:0 -3px 15px rgba(0,0,0,.13);
-z-index:20;
+/* MOBILE */
+
+@media(max-width: 850px) {
+    .sidebar {
+        display: none;
+    }
+
+    .main {
+        padding: 17px;
+    }
+
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
 
-.bottom a{
-text-decoration:none;
-color:#777;
-text-align:center;
-font-size:11px;
-}
+@media(max-width: 480px) {
+    .topbar h2 {
+        font-size: 18px;
+    }
 
-.bottom i{
-display:block;
-font-size:20px;
-margin-bottom:4px;
-}
+    .stats {
+        gap: 9px;
+    }
 
-.active{
-color:#1f4ed8!important;
-font-weight:bold;
-}
+    .stat {
+        padding: 13px;
+    }
 
+    .stat h3 {
+        font-size: 16px;
+    }
+
+    .balance-number {
+        font-size: 25px;
+    }
+
+    .actions {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 5px;
+    }
+
+    .action {
+        font-size: 9px;
+    }
+
+    .action-icon {
+        width: 43px;
+        height: 43px;
+    }
+
+    .transaction {
+        font-size: 9px;
+        gap: 4px;
+    }
+
+    .transaction-head {
+        font-size: 8px;
+    }
+}
 </style>
 </head>
 
 <body>
 
-<div class="header">
+<div class="layout">
 
-<div class="top">
+<!-- SIDEBAR -->
 
-<div class="logo-box">
-<div class="logo-mark">A</div>
+<aside class="sidebar">
+
+<div class="logo">
+    <div class="logo-icon">A</div>
+    APEX WALLET
 </div>
 
-<div class="brand">
-APEX <span>BANK</span>
-</div>
-
-<img
-id="profilePic"
-class="profile"
-src="https://i.imgur.com/4Z7bKQp.png"
-alt="Profile Picture"
->
-
-</div>
-
-<div class="welcome">
-Welcome
-</div>
-
-<div id="welcomeName" class="name">
-User
-</div>
-
-<div class="account">
-
-<div class="account-top">
-
-<small>
-APEX CHECKING ACCOUNT
-</small>
-
-<div class="virtual-text">
-VIRTUAL FUNDS
-</div>
-
-</div>
-
-<div class="balance">
-$<span id="balance" data-real-balance="0.00">0.00</span>
-</div>
-
-<div class="view" onclick="toggleBalance()">
-
-<i id="eyeIcon" class="fa-solid fa-eye"></i>
-
-&nbsp; View Balance Details
-
-</div>
-
-</div>
-
-</div>
-
-
-<div class="transactions">
-
-<div class="transactions-header">
-
-<h3>
-Recent Transactions
-</h3>
-
-<a href="history.html" class="view-all">
-View all
-</a>
-
-</div>
-
-<div class="transaction-head">
-
-<div>Type</div>
-<div>Description</div>
-<div>Amount</div>
-<div>Date</div>
-
-</div>
-
-<div id="recentTransactions">
-
-<div class="no-transactions">
-Loading transactions...
-</div>
-
-</div>
-
-</div>
-
-
-<div class="virtual-card">
-
-<div class="card-top">
-
-<div class="card-brand">
-APEX WALLET
-</div>
-
-<div class="virtual-label">
-VIRTUAL
-</div>
-
-</div>
-
-<div class="chip"></div>
-
-<div class="card-number">
-•••• •••• •••• 4821
-</div>
-
-<div class="card-bottom">
-
-<div>
-
-<div class="card-holder-label">
-CARDHOLDER
-</div>
-
-<div id="cardHolderName" class="card-holder">
-USER
-</div>
-
-</div>
-
-<div class="card-type">
-VIRTUAL
-</div>
-
-</div>
-
-</div>
-
-
-<div class="quick">
-
-<a href="#">
-
-<div class="circle">
-<i class="fa-solid fa-building-columns"></i>
-</div>
-
-My Account
-
-</a>
-
-</div>
-
-
-<div class="card">
-
-<h3>
-Quick Services
-</h3>
-
-<a href="history.html" class="action">
-
-<span>
-<i class="fa-solid fa-clock-rotate-left"></i>
-Transaction History
-</span>
-
-<i class="fa-solid fa-chevron-right"></i>
-
-</a>
-
-<a href="transfer.html" class="action">
-
-<span>
-<i class="fa-solid fa-money-bill-transfer"></i>
-Transfer Money
-</span>
-
-<i class="fa-solid fa-chevron-right"></i>
-
-</a>
-
-<a href="settings.html" class="action">
-
-<span>
-<i class="fa-solid fa-gear"></i>
-Settings
-</span>
-
-<i class="fa-solid fa-chevron-right"></i>
-
-</a>
-
-</div>
-
-
-<div class="bottom">
+<div class="menu-title">MAIN MENU</div>
 
 <a href="dashboard2.html" class="active">
-<i class="fa-solid fa-house"></i>
-Home
-</a>
-
-<a href="transfer.html">
-<i class="fa-solid fa-paper-plane"></i>
-Transfer
+    <i class="fa-solid fa-house"></i> Dashboard
 </a>
 
 <a href="history.html">
-<i class="fa-solid fa-file-lines"></i>
-History
+    <i class="fa-solid fa-clock-rotate-left"></i> Transactions
 </a>
 
 <a href="settings.html">
-<i class="fa-solid fa-gear"></i>
-Settings
+    <i class="fa-solid fa-gear"></i> Settings
 </a>
+
+<div class="menu-title">TRANSFERS</div>
+
+<a href="transfer.html">
+    <i class="fa-solid fa-paper-plane"></i> Local Transfer
+</a>
+
+<a href="transfer.html">
+    <i class="fa-solid fa-globe"></i> International Transfer
+</a>
+
+<a href="history.html">
+    <i class="fa-solid fa-receipt"></i> Transaction History
+</a>
+
+</aside>
+
+
+<!-- MAIN CONTENT -->
+
+<main class="main">
+
+<div class="topbar">
+
+    <h2>Dashboard</h2>
+
+    <div class="top-right">
+        <i class="fa-regular fa-bell"></i>
+
+        <img
+            id="profilePic"
+            class="profile"
+            src="https://i.imgur.com/4Z7bKQp.png"
+            alt="Profile"
+        >
+    </div>
 
 </div>
 
+
+<div class="welcome">
+
+    <p>Welcome back,</p>
+
+    <h2 id="welcomeName">Loading...</h2>
+
+</div>
+
+
+<!-- STATISTICS -->
+
+<div class="stats">
+
+    <div class="stat">
+        <i class="fa-solid fa-wallet"></i>
+        <small>Available Balance</small>
+        <h3 id="smallBalance">$0.00</h3>
+    </div>
+
+    <div class="stat">
+        <i class="fa-solid fa-arrow-down"></i>
+        <small>Money Received</small>
+        <h3 id="receivedTotal">$0.00</h3>
+    </div>
+
+    <div class="stat">
+        <i class="fa-solid fa-arrow-up"></i>
+        <small>Money Sent</small>
+        <h3 id="sentTotal">$0.00</h3>
+    </div>
+
+</div>
+
+
+<div class="content-grid">
+
+
+<!-- BALANCE -->
+
+<div>
+
+    <div class="balance-card">
+
+        <div class="balance-top">
+
+            <small>APEX WALLET ACCOUNT</small>
+
+            <span class="demo-label">DEMO ACCOUNT</span>
+
+        </div>
+
+        <div class="balance-title">
+            Available Balance
+        </div>
+
+        <div class="balance-number" id="balance">
+            $0.00
+        </div>
+
+        <div class="balance-bottom">
+
+            <small>Account holder: <span id="cardHolderName">USER</span></small>
+
+            <a href="transfer.html">
+                <i class="fa-solid fa-paper-plane"></i>
+                Transfer
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- QUICK ACTIONS -->
+
+    <div class="section">
+
+        <div class="section-heading">
+            <h3>What would you like to do today?</h3>
+        </div>
+
+        <div class="actions">
+
+            <a href="transfer.html" class="action">
+                <div class="action-icon">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </div>
+                Transfer
+            </a>
+
+            <a href="history.html" class="action">
+                <div class="action-icon">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                </div>
+                History
+            </a>
+
+            <a href="settings.html" class="action">
+                <div class="action-icon">
+                    <i class="fa-solid fa-user-gear"></i>
+                </div>
+                Settings
+            </a>
+
+            <a href="history.html" class="action">
+                <div class="action-icon">
+                    <i class="fa-solid fa-file-invoice"></i>
+                </div>
+                Records
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ACCOUNT STATISTICS -->
+
+<div class="account-stats">
+
+    <h3>Account Statistics</h3>
+
+    <div class="account-item">
+        <div class="account-icon">
+            <i class="fa-solid fa-shield-halved"></i>
+        </div>
+
+        <div>
+            <small>Account Status</small>
+            <h4>Active</h4>
+        </div>
+    </div>
+
+    <div class="account-item">
+        <div class="account-icon">
+            <i class="fa-solid fa-user"></i>
+        </div>
+
+        <div>
+            <small>Account Name</small>
+            <h4 id="accountName">Loading...</h4>
+        </div>
+    </div>
+
+    <div class="account-item">
+        <div class="account-icon">
+            <i class="fa-solid fa-envelope"></i>
+        </div>
+
+        <div>
+            <small>Email Address</small>
+            <h4 id="accountEmail">Loading...</h4>
+        </div>
+    </div>
+
+</div>
+
+</div>
+
+
+<!-- RECENT TRANSACTIONS -->
+
+<div class="section">
+
+    <div class="section-heading">
+
+        <h3>Recent Transactions</h3>
+
+        <a href="history.html">View all</a>
+
+    </div>
+
+    <div class="transaction transaction-head">
+        <div>Type</div>
+        <div>Description</div>
+        <div>Amount</div>
+        <div>Date</div>
+    </div>
+
+    <div id="recentTransactions">
+        <div class="empty">Loading transactions...</div>
+    </div>
+
+</div>
+
+</main>
+
+</div>
+
+
+<!-- FIREBASE -->
 
 <script type="module">
 
 import {
-initializeApp
-}
-from "https://www.gstatic.com/firebasejs/12.2.1/firebase-app.js";
+    initializeApp
+} from "https://www.gstatic.com/firebasejs/12.2.1/firebase-app.js";
 
 import {
-getAuth,
-onAuthStateChanged
-}
-from "https://www.gstatic.com/firebasejs/12.2.1/firebase-auth.js";
+    getAuth,
+    onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/12.2.1/firebase-auth.js";
 
 import {
-getFirestore,
-collection,
-query,
-where,
-getDocs
-}
-from "https://www.gstatic.com/firebasejs/12.2.1/firebase-firestore.js";
+    getFirestore,
+    doc,
+    getDoc,
+    collection,
+    query,
+    where,
+    getDocs
+} from "https://www.gstatic.com/firebasejs/12.2.1/firebase-firestore.js";
 
 
 const firebaseConfig = {
-
-apiKey:
-"AIzaSyDqpSzFzHDS-zI1gR6oP-wXWqKBfXgcX4w",
-
-authDomain:
-"apex-wallet-2.firebaseapp.com",
-
-projectId:
-"apex-wallet-2",
-
-storageBucket:
-"apex-wallet-2.firebasestorage.app",
-
-messagingSenderId:
-"660772557652",
-
-appId:
-"1:660772557652:web:b9535515388134f8802ec1",
-
-measurementId:
-"G-KEJP4GN5VV"
-
+    apiKey: "AIzaSyDqpSzFzHDS-zI1gR6oP-wXWqKBfXgcX4w",
+    authDomain: "apex-wallet-2.firebaseapp.com",
+    projectId: "apex-wallet-2",
+    storageBucket: "apex-wallet-2.firebasestorage.app",
+    messagingSenderId: "660772557652",
+    appId: "1:660772557652:web:b9535515388134f8802ec1",
+    measurementId: "G-KEJP4GN5VV"
 };
 
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
 
-const app =
-initializeApp(firebaseConfig);
-
-const auth =
-getAuth(app);
-
-const db =
-getFirestore(app);
-
-
-/* =========================
-   DEFAULT PROFILE IMAGE
-========================= */
-
-const DEFAULT_PROFILE_IMAGE =
+const DEFAULT_IMAGE =
 "https://i.imgur.com/4Z7bKQp.png";
 
 
-/* =========================
-   DATE
-========================= */
-
-function getTransactionDate(value){
-
-if(!value){
-return null;
-}
-
-if(
-typeof value === "object" &&
-typeof value.toDate === "function"
-){
-
-return value.toDate();
-
-}
-
-if(
-typeof value === "object" &&
-value.seconds !== undefined
-){
-
-return new Date(
-Number(value.seconds) * 1000
-);
-
-}
-
-const date =
-new Date(value);
-
-if(
-!isNaN(date.getTime())
-){
-
-return date;
-
-}
-
-return null;
-
+function money(value) {
+    return "$" + Number(value || 0).toLocaleString("en-US", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
 }
 
 
-/* =========================
-   ESCAPE HTML
-========================= */
+function getDate(value) {
 
-function escapeHTML(value){
+    if (!value) return null;
 
-return String(value ?? "")
-.replace(/&/g,"&amp;")
-.replace(/</g,"&lt;")
-.replace(/>/g,"&gt;")
-.replace(/"/g,"&quot;")
-.replace(/'/g,"&#039;");
+    if (typeof value.toDate === "function") {
+        return value.toDate();
+    }
 
+    if (value.seconds !== undefined) {
+        return new Date(value.seconds * 1000);
+    }
+
+    const date = new Date(value);
+
+    return isNaN(date.getTime()) ? null : date;
 }
 
 
-/* =========================
-   FIND THE CORRECT USER
-========================= */
-
-async function findCorrectUser(user){
-
-const usersRef =
-collection(db,"users");
-
-
-/*
-FIRST PRIORITY:
-
-Find the Firestore document whose
-uid is exactly the Firebase Auth UID.
-
-This prevents a new account from
-accidentally loading an old user's
-balance or profile picture.
-*/
-
-try{
-
-const uidQuery =
-query(
-usersRef,
-where("uid","==",user.uid)
-);
-
-const uidSnapshot =
-await getDocs(uidQuery);
-
-if(!uidSnapshot.empty){
-
-/*
-If more than one document exists,
-prefer the one with the same email.
-*/
-
-let selected =
-uidSnapshot.docs.find(
-doc =>
-String(doc.data().email || "").toLowerCase()
-===
-String(user.email || "").toLowerCase()
-);
-
-if(!selected){
-
-selected =
-uidSnapshot.docs[0];
-
-}
-
-return {
-id:selected.id,
-data:selected.data()
-};
-
-}
-
-}catch(error){
-
-console.error(
-"UID USER SEARCH ERROR:",
-error
-);
-
+function escapeHTML(value) {
+    return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
 }
 
 
-/*
-SECOND PRIORITY:
+async function loadTransactions(user, userDocId) {
 
-Admin.html currently finds users
-by email.
+    const output =
+        document.getElementById("recentTransactions");
 
-So if signup created the user
-without a uid field, we can still
-find the correct document.
+    const transactions = [];
+    const seen = new Set();
 
-If multiple documents have the same
-email, prefer the one whose uid
-matches the logged-in account.
-*/
+    const transactionsRef = collection(db, "transactions");
 
-if(user.email){
+    // Find transactions connected to this user's account.
 
-try{
+    for (const id of new Set([user.uid, userDocId])) {
 
-const emailQuery =
-query(
-usersRef,
-where("email","==",user.email)
-);
+        if (!id) continue;
 
-const emailSnapshot =
-await getDocs(emailQuery);
+        try {
 
-if(!emailSnapshot.empty){
+            const q = query(
+                transactionsRef,
+                where("userId", "==", id)
+            );
 
-let selected =
-emailSnapshot.docs.find(
-doc =>
-doc.data().uid === user.uid
-);
+            const snapshot = await getDocs(q);
 
-if(!selected){
+            snapshot.forEach(item => {
 
-selected =
-emailSnapshot.docs[0];
+                if (!seen.has(item.id)) {
 
-}
+                    seen.add(item.id);
 
-return {
-id:selected.id,
-data:selected.data()
-};
+                    transactions.push({
+                        id: item.id,
+                        ...item.data()
+                    });
 
-}
+                }
 
-}catch(error){
+            });
 
-console.error(
-"EMAIL USER SEARCH ERROR:",
-error
-);
+        } catch (error) {
 
-}
+            console.error("Transaction query error:", error);
 
-}
+        }
+
+    }
 
 
-/*
-Nothing found.
-*/
+    transactions.sort((a, b) => {
 
-return null;
+        const dateA = getDate(a.date)?.getTime() || 0;
+        const dateB = getDate(b.date)?.getTime() || 0;
+
+        return dateB - dateA;
+
+    });
+
+
+    if (transactions.length === 0) {
+
+        output.innerHTML =
+        '<div class="empty">No recent transactions.</div>';
+
+        return;
+
+    }
+
+
+    output.innerHTML = "";
+
+    let received = 0;
+    let sent = 0;
+    let displayed = 0;
+
+
+    transactions.forEach(transaction => {
+
+        const type = String(
+            transaction.type ||
+            transaction.transactionType ||
+            ""
+        ).toLowerCase();
+
+        const isCredit = [
+            "money received",
+            "credit",
+            "received",
+            "deposit"
+        ].includes(type);
+
+        const isDebit = [
+            "money sent",
+            "debit",
+            "transfer",
+            "sent",
+            "withdrawal"
+        ].includes(type);
+
+        if (!isCredit && !isDebit) return;
+
+        const amount = Math.abs(
+            Number(transaction.amount || 0)
+        );
+
+        if (isCredit) received += amount;
+        if (isDebit) sent += amount;
+
+        if (displayed >= 5) return;
+
+        const date = getDate(transaction.date);
+
+        const dateText = date
+            ? date.toLocaleDateString("en-US", {
+                month: "short",
+                day: "numeric"
+            })
+            : "—";
+
+        const row = document.createElement("div");
+
+        row.className = "transaction";
+
+        row.innerHTML = `
+            <div class="${isCredit ? "credit" : "debit"}">
+                ${isCredit ? "Credit" : "Debit"}
+            </div>
+
+            <div>
+                ${isCredit ? "Money Received" : "Money Sent"}
+            </div>
+
+            <div class="${isCredit ? "credit" : "debit"}">
+                ${isCredit ? "+" : "-"}${money(amount)}
+            </div>
+
+            <div>${escapeHTML(dateText)}</div>
+        `;
+
+        output.appendChild(row);
+
+        displayed++;
+
+    });
+
+
+    if (displayed === 0) {
+
+        output.innerHTML =
+        '<div class="empty">No recent transactions.</div>';
+
+    }
+
+    document.getElementById("receivedTotal").textContent =
+        money(received);
+
+    document.getElementById("sentTotal").textContent =
+        money(sent);
 
 }
 
 
-/* =========================
-   LOAD TRANSACTIONS
-========================= */
+/* MAIN ACCOUNT */
 
-async function loadTransactions(
-user,
-userDocumentId
-){
+onAuthStateChanged(auth, async user => {
 
-const recentTransactions =
-document.getElementById(
-"recentTransactions"
-);
+    if (!user) {
 
-const transactionsRef =
-collection(
-db,
-"transactions"
-);
+        window.location.href = "index.html";
+        return;
 
-const transactions=[];
-const transactionIds=new Set();
+    }
 
+    try {
 
-/*
-ADMIN CREATES THE USER TRANSACTION
-WITH:
+        /*
+        Signup saves the user document using
+        the Firebase Auth UID as its document ID.
+        */
 
-userId = userDocumentId
+        const userRef = doc(db, "users", user.uid);
 
-So this is the main query.
-*/
+        const userSnapshot = await getDoc(userRef);
 
-if(userDocumentId){
+        if (!userSnapshot.exists()) {
 
-try{
+            document.getElementById("welcomeName").textContent =
+                "Account not found";
 
-const documentQuery =
-query(
-transactionsRef,
-where(
-"userId",
-"==",
-userDocumentId
-)
-);
+            document.getElementById("recentTransactions").innerHTML =
+                '<div class="empty">Your profile could not be found in the users collection.</div>';
 
-const snapshot =
-await getDocs(
-documentQuery
-);
+            return;
 
-snapshot.forEach(
-transactionDoc=>{
-
-if(
-!transactionIds.has(
-transactionDoc.id
-)
-){
-
-transactionIds.add(
-transactionDoc.id
-);
-
-transactions.push({
-id:transactionDoc.id,
-...transactionDoc.data()
-});
-
-}
-
-});
-
-}catch(error){
-
-console.error(
-"DOCUMENT TRANSACTION ERROR:",
-error
-);
-
-}
-
-}
+        }
 
 
-/*
-Also support older transactions
-that used Firebase Auth UID.
-*/
+        const userData = userSnapshot.data();
 
-if(user.uid){
+        const name =
+            userData.fullname ||
+            userData.fullName ||
+            user.displayName ||
+            "User";
 
-try{
+        const balance = Number(userData.balance || 0);
 
-const uidQuery =
-query(
-transactionsRef,
-where(
-"userId",
-"==",
-user.uid
-)
-);
+        document.getElementById("welcomeName").textContent = name;
 
-const snapshot =
-await getDocs(
-uidQuery
-);
+        document.getElementById("cardHolderName").textContent = name;
 
-snapshot.forEach(
-transactionDoc=>{
+        document.getElementById("accountName").textContent = name;
 
-if(
-!transactionIds.has(
-transactionDoc.id
-)
-){
+        document.getElementById("accountEmail").textContent =
+            user.email || userData.email || "—";
 
-transactionIds.add(
-transactionDoc.id
-);
+        document.getElementById("balance").textContent =
+            money(balance);
 
-transactions.push({
-id:transactionDoc.id,
-...transactionDoc.data()
-});
+        document.getElementById("smallBalance").textContent =
+            money(balance);
 
-}
+
+        const image =
+            userData.profileImage ||
+            userData.profilePicture ||
+            userData.photoURL ||
+            DEFAULT_IMAGE;
+
+        const profilePic =
+            document.getElementById("profilePic");
+
+        profilePic.src = image;
+
+        profilePic.onerror = function () {
+            this.onerror = null;
+            this.src = DEFAULT_IMAGE;
+        };
+
+
+        await loadTransactions(user, userSnapshot.id);
+
+    } catch (error) {
+
+        console.error("Dashboard error:", error);
+
+        document.getElementById("recentTransactions").innerHTML =
+            '<div class="empty">Unable to load account information. Please try again.</div>';
+
+    }
 
 });
-
-}catch(error){
-
-console.error(
-"UID TRANSACTION ERROR:",
-error
-);
-
-}
-
-}
-
-
-/* =========================
-   SORT NEWEST FIRST
-========================= */
-
-transactions.sort(
-(a,b)=>{
-
-const dateA =
-getTransactionDate(a.date);
-
-const dateB =
-getTransactionDate(b.date);
-
-const timeA =
-dateA
-?
-dateA.getTime()
-:
-0;
-
-const timeB =
-dateB
-?
-dateB.getTime()
-:
-0;
-
-return timeB-timeA;
-
-}
-);
-
-
-/* =========================
-   NO TRANSACTIONS
-========================= */
-
-if(
-transactions.length===0
-){
-
-recentTransactions.innerHTML=`
-<div class="no-transactions">
-No recent transactions.
-</div>
-`;
-
-return;
-
-}
-
-
-/* =========================
-   DISPLAY TRANSACTIONS
-========================= */
-
-recentTransactions.innerHTML="";
-
-let displayed=0;
-
-for(
-const transaction of transactions
-){
-
-if(displayed>=5){
-break;
-}
-
-
-const rawType =
-String(
-transaction.type ||
-transaction.transactionType ||
-""
-)
-.toLowerCase()
-.trim();
-
-
-let received=false;
-let sent=false;
-
-
-/*
-RECEIVED TYPES
-*/
-
-if(
-rawType==="money received" ||
-rawType==="credit" ||
-rawType==="received" ||
-rawType==="deposit"
-){
-
-received=true;
-
-}
-
-
-/*
-SENT TYPES
-*/
-
-if(
-rawType==="money sent" ||
-rawType==="debit" ||
-rawType==="transfer" ||
-rawType==="sent" ||
-rawType==="withdrawal"
-){
-
-sent=true;
-
-}
-
-
-/*
-Ignore unknown transaction types.
-*/
-
-if(
-!received &&
-!sent
-){
-
-continue;
-
-}
-
-
-const amount =
-Math.abs(
-Number(
-transaction.amount || 0
-)
-);
-
-
-const formattedAmount =
-amount.toLocaleString(
-"en-US",
-{
-minimumFractionDigits:2,
-maximumFractionDigits:2
-}
-);
-
-
-const dateObject =
-getTransactionDate(
-transaction.date
-);
-
-
-let formattedDate =
-"Date unavailable";
-
-
-if(dateObject){
-
-formattedDate =
-dateObject.toLocaleDateString(
-"en-US",
-{
-month:"short",
-day:"numeric",
-year:"numeric"
-}
-);
-
-}
-
-
-const row =
-document.createElement(
-"div"
-);
-
-row.className =
-"transaction-row";
-
-
-row.innerHTML = `
-
-<div class="transaction-type ${
-received ? "credit" : "debit"
-}">
-${received ? "Credit" : "Debit"}
-</div>
-
-<div class="transaction-description">
-${received ? "Money Received" : "Money Sent"}
-</div>
-
-<div class="transaction-amount ${
-received ? "credit" : "debit"
-}">
-${received ? "+" : "-"}$${formattedAmount}
-</div>
-
-<div class="transaction-date">
-${escapeHTML(formattedDate)}
-</div>
-
-`;
-
-
-recentTransactions.appendChild(
-row
-);
-
-displayed++;
-
-}
-
-
-/*
-If transactions existed but none
-had a recognized type.
-*/
-
-if(displayed===0){
-
-recentTransactions.innerHTML=`
-<div class="no-transactions">
-No recent transactions.
-</div>
-`;
-
-}
-
-}
-
-
-/* =========================
-   MAIN DASHBOARD
-========================= */
-
-onAuthStateChanged(
-auth,
-async(user)=>{
-
-if(!user){
-
-document.getElementById(
-"welcomeName"
-).textContent="User";
-
-document.getElementById(
-"cardHolderName"
-).textContent="USER";
-
-document.getElementById(
-"balance"
-).textContent="0.00";
-
-document.getElementById(
-"recentTransactions"
-).innerHTML=`
-<div class="no-transactions">
-Please sign in again.
-</div>
-`;
-
-return;
-
-}
-
-
-/* =========================
-   SAVE LOGIN
-========================= */
-
-localStorage.setItem(
-"loggedIn",
-"true"
-);
-
-localStorage.setItem(
-"userEmail",
-user.email || ""
-);
-
-
-/* =========================
-   FIND CORRECT ACCOUNT
-========================= */
-
-let account=null;
-
-try{
-
-account =
-await findCorrectUser(user);
-
-}catch(error){
-
-console.error(
-"ACCOUNT SEARCH ERROR:",
-error
-);
-
-}
-
-
-/* =========================
-   ACCOUNT NOT FOUND
-========================= */
-
-if(!account){
-
-document.getElementById(
-"welcomeName"
-).textContent="User";
-
-document.getElementById(
-"cardHolderName"
-).textContent="USER";
-
-document.getElementById(
-"balance"
-).dataset.realBalance="0.00";
-
-document.getElementById(
-"balance"
-).textContent="0.00";
-
-document.getElementById(
-"profilePic"
-).src=DEFAULT_PROFILE_IMAGE;
-
-document.getElementById(
-"recentTransactions"
-).innerHTML=`
-<div class="no-transactions">
-Account information could not be found.
-</div>
-`;
-
-return;
-
-}
-
-
-/* =========================
-   USER DATA
-========================= */
-
-const userData =
-account.data;
-
-const userDocumentId =
-account.id;
-
-
-/* =========================
-   NAME
-========================= */
-
-const userName =
-userData.fullname ||
-userData.fullName ||
-userData.name ||
-user.displayName ||
-"User";
-
-
-document.getElementById(
-"welcomeName"
-).textContent =
-userName;
-
-
-document.getElementById(
-"cardHolderName"
-).textContent =
-userName;
-
-
-/* =========================
-   PROFILE PICTURE
-========================= */
-
-/*
-Support the different names that
-may have been used by signup.
-*/
-
-const profileImage =
-userData.profileImage ||
-userData.profilePicture ||
-userData.photoURL ||
-userData.photoUrl ||
-"";
-
-
-const profilePic =
-document.getElementById(
-"profilePic"
-);
-
-
-if(profileImage){
-
-profilePic.src =
-profileImage;
-
-profilePic.onerror =
-function(){
-
-this.onerror=null;
-
-this.src =
-DEFAULT_PROFILE_IMAGE;
-
-};
-
-}else{
-
-profilePic.src =
-DEFAULT_PROFILE_IMAGE;
-
-}
-
-
-/* =========================
-   BALANCE
-========================= */
-
-/*
-IMPORTANT:
-
-The dashboard reads the balance
-from THIS user's own Firestore
-document.
-
-It does not use localStorage
-for the balance.
-
-It does not use a hardcoded
-$12,000 or any old balance.
-*/
-
-let realBalance =
-Number(
-userData.balance
-);
-
-
-if(
-!Number.isFinite(realBalance)
-){
-
-realBalance=0;
-
-}
-
-
-const balanceElement =
-document.getElementById(
-"balance"
-);
-
-
-balanceElement.dataset.realBalance =
-realBalance.toFixed(2);
-
-
-balanceElement.textContent =
-realBalance.toFixed(2);
-
-
-/* =========================
-   LOAD TRANSACTIONS
-========================= */
-
-await loadTransactions(
-user,
-userDocumentId
-);
-
-});
-
-
-/* =========================
-   BALANCE EYE
-========================= */
-
-let balanceVisible=true;
-
-
-function toggleBalance(){
-
-const balance =
-document.getElementById(
-"balance"
-);
-
-const eyeIcon =
-document.getElementById(
-"eyeIcon"
-);
-
-
-if(balanceVisible){
-
-balance.dataset.realBalance =
-balance.textContent;
-
-balance.textContent =
-"****";
-
-eyeIcon.className =
-"fa-solid fa-eye-slash";
-
-balanceVisible=false;
-
-}else{
-
-balance.textContent =
-balance.dataset.realBalance ||
-"0.00";
-
-eyeIcon.className =
-"fa-solid fa-eye";
-
-balanceVisible=true;
-
-}
-
-}
-
-
-window.toggleBalance =
-toggleBalance;
 
 </script>
 
