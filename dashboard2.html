@@ -1,19 +1,968 @@
-/* =========================
-   BALANCE
-========================= */
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APEX Wallet</title>
 
-let realBalance = Number(userData.balance);
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
-if (!Number.isFinite(realBalance)) {
-    realBalance = 0;
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
 }
 
-const balanceElement = document.getElementById("balance");
+body {
+    background: #f3f5f2;
+    color: #17243b;
+}
 
-const formattedBalance = realBalance.toLocaleString("de-DE", {
-    minimumFractionDigits: 0,
-    maximumFractionDigits: 2
+a {
+    text-decoration: none;
+}
+
+.app {
+    width: 100%;
+    max-width: 520px;
+    min-height: 100vh;
+    margin: auto;
+    background: #f3f5f2;
+    overflow: hidden;
+    padding-bottom: 85px;
+}
+
+/* DARK BANKING PANEL */
+
+.bank-panel {
+    background: #101a39;
+    color: white;
+    padding: 28px 22px 30px;
+    border-radius: 0 0 30px 30px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.profile {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(255,255,255,.3);
+}
+
+.greeting small {
+    color: #c3c9d8;
+    font-size: 12px;
+}
+
+.greeting h2 {
+    font-size: 17px;
+    margin-top: 4px;
+}
+
+.top-icons {
+    display: flex;
+    gap: 10px;
+}
+
+.top-icons button {
+    width: 43px;
+    height: 43px;
+    border: none;
+    border-radius: 50%;
+    background: #202c4d;
+    color: white;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+/* BLUE BALANCE CARD */
+
+.balance-card {
+    background: linear-gradient(120deg, #079bdc, #0874c9);
+    border-radius: 21px;
+    padding: 23px 19px;
+    min-height: 220px;
+    box-shadow: 0 8px 20px rgba(0,0,0,.13);
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.bank-name {
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: .4px;
+}
+
+.account-holder {
+    font-size: 12px;
+    margin-top: 6px;
+    opacity: .9;
+}
+
+.account-number {
+    text-align: right;
+    font-size: 10px;
+    opacity: .9;
+}
+
+.account-number strong {
+    display: block;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.balance-label {
+    text-align: center;
+    margin-top: 23px;
+    font-size: 12px;
+    opacity: .9;
+}
+
+.balance-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-top: 7px;
+}
+
+.balance-number {
+    font-size: clamp(25px, 7vw, 36px);
+    font-weight: bold;
+    letter-spacing: -.8px;
+}
+
+.eye-button {
+    border: none;
+    background: transparent;
+    color: white;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+.card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 22px;
+    font-size: 11px;
+}
+
+.status {
+    color: #c5ffb9;
+}
+
+.updated {
+    color: rgba(255,255,255,.85);
+}
+
+/* ACCOUNT DOTS */
+
+.account-dots {
+    display: flex;
+    justify-content: center;
+    gap: 9px;
+    margin: 25px 0 15px;
+}
+
+.account-dots span {
+    width: 9px;
+    height: 9px;
+    background: #65718e;
+    border-radius: 50%;
+}
+
+.account-dots span:first-child {
+    background: white;
+}
+
+.swipe-text {
+    text-align: center;
+    color: #b8c1d4;
+    font-size: 12px;
+    margin-bottom: 26px;
+}
+
+/* MAIN ACTIONS */
+
+.main-actions {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.main-action {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: white;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+}
+
+.action-circle {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #46516b;
+    font-size: 23px;
+    margin-bottom: 9px;
+}
+
+.action-circle.yellow {
+    background: #ffcc00;
+    color: #17243b;
+}
+
+.main-action span:last-child {
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* QUICK TRANSFER */
+
+.quick-section {
+    padding: 25px 22px 20px;
+    background: #f3f5f2;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.section-heading h3 {
+    font-size: 17px;
+    color: #283044;
+}
+
+.section-heading a {
+    color: #69758a;
+    font-size: 12px;
+}
+
+.quick-list {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    padding-bottom: 12px;
+}
+
+.quick-list::-webkit-scrollbar {
+    display: none;
+}
+
+.quick-person {
+    min-width: 65px;
+    text-align: center;
+    color: #58647a;
+    font-size: 11px;
+}
+
+.quick-avatar {
+    width: 49px;
+    height: 49px;
+    margin: auto auto 7px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #dce8f6;
+    color: #1764c5;
+    font-size: 18px;
+}
+
+/* RECENT ACTIVITY */
+
+.transactions-section {
+    margin: 5px 18px 20px;
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+}
+
+.transactions-section .section-heading {
+    margin-bottom: 12px;
+}
+
+.transaction {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr 1fr 1fr;
+    gap: 5px;
+    align-items: center;
+    padding: 13px 0;
+    border-bottom: 1px solid #edf0f5;
+    font-size: 10px;
+}
+
+.transaction:last-child {
+    border-bottom: none;
+}
+
+.transaction-head {
+    color: #9aa4b3;
+    font-size: 9px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.credit {
+    color: #16975b;
+    font-weight: bold;
+}
+
+.debit {
+    color: #dc4545;
+    font-weight: bold;
+}
+
+.empty {
+    text-align: center;
+    padding: 22px 5px;
+    color: #929daf;
+    font-size: 12px;
+}
+
+/* BOTTOM NAVIGATION */
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 520px;
+    height: 77px;
+    background: #f9fbf8;
+    border-top: 1px solid #e9eee9;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    align-items: center;
+    padding: 5px 10px;
+    z-index: 100;
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    color: #687386;
+    font-size: 10px;
+    height: 65px;
+}
+
+.nav-item i {
+    font-size: 19px;
+}
+
+.nav-item.active {
+    color: white;
+}
+
+.nav-item.active .nav-icon {
+    background: #078bd1;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+}
+
+.nav-icon {
+    display: grid;
+    place-items: center;
+    height: 35px;
+}
+
+.nav-item.active .nav-icon i {
+    font-size: 20px;
+}
+
+@media(max-width: 360px) {
+    .bank-panel {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .balance-card {
+        padding: 19px 14px;
+    }
+
+    .action-circle {
+        width: 56px;
+        height: 56px;
+        font-size: 20px;
+    }
+
+    .main-action span:last-child {
+        font-size: 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- BANKING PANEL -->
+
+    <div class="bank-panel">
+
+        <div class="topbar">
+
+            <div class="user-info">
+                <img id="profilePic" class="profile"
+                     src="https://i.imgur.com/4Z7bKQp.png"
+                     alt="Profile">
+
+                <div class="greeting">
+                    <small>Good Afternoon 👋</small>
+                    <h2 id="welcomeName">Loading...</h2>
+                </div>
+            </div>
+
+            <div class="top-icons">
+                <button type="button" aria-label="Theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+
+                <button type="button" aria-label="Notifications"
+                        onclick="window.location.href='history.html'">
+                    <i class="fa-solid fa-bell"></i>
+                </button>
+            </div>
+
+        </div>
+
+
+        <div class="balance-card">
+
+            <div class="card-top">
+
+                <div>
+                    <div class="bank-name">APEX WALLET</div>
+                    <div class="account-holder" id="cardHolderName">USER</div>
+                </div>
+
+                <div class="account-number">
+                    Wallet Account
+                    <strong>•••• 0000</strong>
+                </div>
+
+            </div>
+
+            <div class="balance-label">Available Balance</div>
+
+            <div class="balance-row">
+                <div class="balance-number" id="balance">$0.00</div>
+
+                <button class="eye-button" id="eyeButton"
+                        type="button" onclick="toggleBalance()"
+                        aria-label="Hide balance">
+                    <i class="fa-solid fa-eye"></i>
+                </button>
+            </div>
+
+            <div class="card-bottom">
+                <span class="status">● Active</span>
+                <span class="updated">Last updated: <span id="lastUpdated">Just now</span></span>
+            </div>
+
+        </div>
+
+
+        <div class="account-dots">
+            <span></span>
+            <span></span>
+        </div>
+
+        <div class="swipe-text">
+            <i class="fa-solid fa-hand-pointer"></i>
+            Your APEX Wallet account
+        </div>
+
+
+        <div class="main-actions">
+
+            <button class="main-action" type="button"
+                    onclick="showComingSoon('Top Up')">
+                <span class="action-circle yellow">
+                    <i class="fa-solid fa-plus"></i>
+                </span>
+                <span>Top Up</span>
+            </button>
+
+            <a href="transfer.html" class="main-action">
+                <span class="action-circle">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </span>
+                <span>Send</span>
+            </a>
+
+            <button class="main-action" type="button"
+                    onclick="showComingSoon('Receive')">
+                <span class="action-circle">
+                    <i class="fa-solid fa-arrow-down"></i>
+                </span>
+                <span>Receive</span>
+            </button>
+
+            <a href="settings.html" class="main-action">
+                <span class="action-circle">
+                    <i class="fa-solid fa-grip"></i>
+                </span>
+                <span>More</span>
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- QUICK TRANSFER -->
+
+    <section class="quick-section">
+
+        <div class="section-heading">
+            <h3>Quick Transfer</h3>
+            <a href="transfer.html">View All <i class="fa-solid fa-chevron-right"></i></a>
+        </div>
+
+        <div class="quick-list">
+
+            <a href="transfer.html" class="quick-person">
+                <div class="quick-avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                Transfer
+            </a>
+
+            <a href="history.html" class="quick-person">
+                <div class="quick-avatar">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                </div>
+                Activity
+            </a>
+
+            <a href="settings.html" class="quick-person">
+                <div class="quick-avatar">
+                    <i class="fa-solid fa-gear"></i>
+                </div>
+                Settings
+            </a>
+
+            <a href="history.html" class="quick-person">
+                <div class="quick-avatar">
+                    <i class="fa-solid fa-receipt"></i>
+                </div>
+                Records
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- RECENT TRANSACTIONS -->
+
+    <section class="transactions-section">
+
+        <div class="section-heading">
+            <h3>Recent Activity</h3>
+            <a href="history.html">View All</a>
+        </div>
+
+        <div class="transaction transaction-head">
+            <div>Type</div>
+            <div>Description</div>
+            <div>Amount</div>
+            <div>Date</div>
+        </div>
+
+        <div id="recentTransactions">
+            <div class="empty">Loading transactions...</div>
+        </div>
+
+    </section>
+
+
+    <!-- BOTTOM NAVIGATION -->
+
+    <nav class="bottom-nav">
+
+        <a href="history.html" class="nav-item">
+            <span class="nav-icon">
+                <i class="fa-solid fa-chart-line"></i>
+            </span>
+            <span>Activity</span>
+        </a>
+
+        <a href="transfer.html" class="nav-item">
+            <span class="nav-icon">
+                <i class="fa-solid fa-paper-plane"></i>
+            </span>
+            <span>Transfer</span>
+        </a>
+
+        <a href="dashboard2.html" class="nav-item active">
+            <span class="nav-icon">
+                <i class="fa-solid fa-house"></i>
+            </span>
+            <span>Home</span>
+        </a>
+
+        <a href="settings.html" class="nav-item">
+            <span class="nav-icon">
+                <i class="fa-solid fa-credit-card"></i>
+            </span>
+            <span>Cards</span>
+        </a>
+
+        <a href="settings.html" class="nav-item">
+            <span class="nav-icon">
+                <i class="fa-solid fa-user"></i>
+            </span>
+            <span>Profile</span>
+        </a>
+
+    </nav>
+
+</div>
+
+
+<script>
+let balanceHidden = false;
+let actualBalance = "$0.00";
+
+function toggleBalance() {
+
+    balanceHidden = !balanceHidden;
+
+    document.getElementById("balance").textContent =
+        balanceHidden ? "••••••••" : actualBalance;
+
+    document.getElementById("eyeButton").innerHTML =
+        balanceHidden
+        ? '<i class="fa-solid fa-eye-slash"></i>'
+        : '<i class="fa-solid fa-eye"></i>';
+}
+
+function showComingSoon(feature) {
+    alert(feature + " feature is not available yet.");
+}
+</script>
+
+
+<!-- FIREBASE -->
+
+<script type="module">
+
+import {
+    initializeApp
+} from "https://www.gstatic.com/firebasejs/12.2.1/firebase-app.js";
+
+import {
+    getAuth,
+    onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/12.2.1/firebase-auth.js";
+
+import {
+    getFirestore,
+    doc,
+    getDoc,
+    collection,
+    query,
+    where,
+    getDocs
+} from "https://www.gstatic.com/firebasejs/12.2.1/firebase-firestore.js";
+
+
+const firebaseConfig = {
+    apiKey: "AIzaSyDqpSzFzHDS-zI1gR6oP-wXWqKBfXgcX4w",
+    authDomain: "apex-wallet-2.firebaseapp.com",
+    projectId: "apex-wallet-2",
+    storageBucket: "apex-wallet-2.firebasestorage.app",
+    messagingSenderId: "660772557652",
+    appId: "1:660772557652:web:b9535515388134f8802ec1",
+    measurementId: "G-KEJP4GN5VV"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const DEFAULT_IMAGE = "https://i.imgur.com/4Z7bKQp.png";
+
+function money(value) {
+    return "$" + Number(value || 0).toLocaleString("en-US", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+}
+
+function getDate(value) {
+
+    if (!value) return null;
+
+    if (typeof value.toDate === "function") {
+        return value.toDate();
+    }
+
+    if (value.seconds !== undefined) {
+        return new Date(value.seconds * 1000);
+    }
+
+    const date = new Date(value);
+
+    return isNaN(date.getTime()) ? null : date;
+}
+
+function escapeHTML(value) {
+    return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+}
+
+async function loadTransactions(user, userDocId) {
+
+    const output = document.getElementById("recentTransactions");
+
+    const transactions = [];
+    const seen = new Set();
+
+    const transactionsRef = collection(db, "transactions");
+
+    for (const id of new Set([user.uid, userDocId])) {
+
+        if (!id) continue;
+
+        try {
+
+            const q = query(
+                transactionsRef,
+                where("userId", "==", id)
+            );
+
+            const snapshot = await getDocs(q);
+
+            snapshot.forEach(item => {
+
+                if (!seen.has(item.id)) {
+
+                    seen.add(item.id);
+
+                    transactions.push({
+                        id: item.id,
+                        ...item.data()
+                    });
+
+                }
+
+            });
+
+        } catch (error) {
+            console.error("Transaction query error:", error);
+        }
+    }
+
+    transactions.sort((a, b) => {
+
+        const dateA = getDate(a.date)?.getTime() || 0;
+        const dateB = getDate(b.date)?.getTime() || 0;
+
+        return dateB - dateA;
+    });
+
+    if (transactions.length === 0) {
+        output.innerHTML =
+            '<div class="empty">No recent transactions.</div>';
+        return;
+    }
+
+    output.innerHTML = "";
+
+    let received = 0;
+    let sent = 0;
+    let displayed = 0;
+
+    transactions.forEach(transaction => {
+
+        const type = String(
+            transaction.type ||
+            transaction.transactionType ||
+            ""
+        ).toLowerCase();
+
+        const isCredit = [
+            "money received",
+            "credit",
+            "received",
+            "deposit"
+        ].includes(type);
+
+        const isDebit = [
+            "money sent",
+            "debit",
+            "transfer",
+            "sent",
+            "withdrawal"
+        ].includes(type);
+
+        if (!isCredit && !isDebit) return;
+
+        const amount = Math.abs(Number(transaction.amount || 0));
+
+        if (isCredit) received += amount;
+        if (isDebit) sent += amount;
+
+        if (displayed >= 5) return;
+
+        const date = getDate(transaction.date);
+
+        const dateText = date
+            ? date.toLocaleDateString("en-US", {
+                month: "short",
+                day: "numeric"
+            })
+            : "—";
+
+        const row = document.createElement("div");
+
+        row.className = "transaction";
+
+        row.innerHTML = `
+            <div class="${isCredit ? "credit" : "debit"}">
+                ${isCredit ? "Credit" : "Debit"}
+            </div>
+
+            <div>
+                ${isCredit ? "Money Received" : "Money Sent"}
+            </div>
+
+            <div class="${isCredit ? "credit" : "debit"}">
+                ${isCredit ? "+" : "-"}${money(amount)}
+            </div>
+
+            <div>${escapeHTML(dateText)}</div>
+        `;
+
+        output.appendChild(row);
+        displayed++;
+    });
+
+    if (displayed === 0) {
+        output.innerHTML =
+            '<div class="empty">No recent transactions.</div>';
+    }
+}
+
+
+/* LOAD ACCOUNT */
+
+onAuthStateChanged(auth, async user => {
+
+    if (!user) {
+        window.location.href = "index.html";
+        return;
+    }
+
+    try {
+
+        const userRef = doc(db, "users", user.uid);
+        const userSnapshot = await getDoc(userRef);
+
+        if (!userSnapshot.exists()) {
+
+            document.getElementById("welcomeName").textContent =
+                "Account not found";
+
+            document.getElementById("recentTransactions").innerHTML =
+                '<div class="empty">Your profile could not be found.</div>';
+
+            return;
+        }
+
+        const userData = userSnapshot.data();
+
+        const name =
+            userData.fullname ||
+            userData.fullName ||
+            user.displayName ||
+            "User";
+
+        const balance = Number(userData.balance || 0);
+
+        document.getElementById("welcomeName").textContent = name;
+        document.getElementById("cardHolderName").textContent = name;
+
+        actualBalance = money(balance);
+
+        document.getElementById("balance").textContent =
+            actualBalance;
+
+        document.getElementById("lastUpdated").textContent =
+            new Date().toLocaleTimeString("en-US", {
+                hour: "2-digit",
+                minute: "2-digit"
+            });
+
+        const image =
+            userData.profileImage ||
+            userData.profilePicture ||
+            userData.photoURL ||
+            DEFAULT_IMAGE;
+
+        const profilePic = document.getElementById("profilePic");
+
+        profilePic.src = image;
+
+        profilePic.onerror = function () {
+            this.onerror = null;
+            this.src = DEFAULT_IMAGE;
+        };
+
+        await loadTransactions(user, userSnapshot.id);
+
+    } catch (error) {
+
+        console.error("Dashboard error:", error);
+
+        document.getElementById("recentTransactions").innerHTML =
+            '<div class="empty">Unable to load account information. Please try again.</div>';
+    }
+
 });
 
-balanceElement.dataset.realBalance = formattedBalance;
-balanceElement.textContent = formattedBalance;
+</script>
+
+</body>
+</html>
