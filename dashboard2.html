@@ -294,6 +294,116 @@ a { text-decoration: none; }
     font-size: 18px;
 }
 
+/* APEX SAMPLE ACTIVITY FEED */
+
+.activity-feed {
+    margin: 0 18px 20px;
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 3px 12px rgba(0,0,0,.04);
+}
+
+.activity-feed .section-heading {
+    margin-bottom: 15px;
+}
+
+.sample-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #fff3d6;
+    color: #a56a00;
+    font-size: 9px;
+    font-weight: bold;
+    padding: 5px 8px;
+    border-radius: 20px;
+    letter-spacing: .4px;
+}
+
+.sample-activity {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 0;
+    border-bottom: 1px solid #edf0f5;
+    animation: feedAppear .4s ease;
+}
+
+.sample-activity:last-child {
+    border-bottom: none;
+}
+
+.sample-icon {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #e5f8ee;
+    color: #15965b;
+    font-size: 16px;
+}
+
+.sample-icon.withdrawal {
+    background: #fff0e8;
+    color: #df783d;
+}
+
+.sample-icon.transfer-icon {
+    background: #e8f1ff;
+    color: #2671cf;
+}
+
+.sample-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.sample-details h4 {
+    font-size: 12px;
+    color: #283044;
+    margin-bottom: 5px;
+}
+
+.sample-details p {
+    color: #929daf;
+    font-size: 10px;
+    line-height: 1.4;
+}
+
+.sample-amount {
+    font-size: 12px;
+    font-weight: bold;
+    color: #16975b;
+    white-space: nowrap;
+}
+
+.sample-amount.withdrawal-amount {
+    color: #dc4545;
+}
+
+.sample-note {
+    text-align: center;
+    color: #9aa4b3;
+    font-size: 9px;
+    margin-top: 12px;
+}
+
+@keyframes feedAppear {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RECENT TRANSACTIONS */
+
 .transactions-section {
     margin: 5px 18px 20px;
     background: white;
@@ -383,7 +493,8 @@ a { text-decoration: none; }
 
 body.rtl .bank-panel,
 body.rtl .quick-section,
-body.rtl .transactions-section {
+body.rtl .transactions-section,
+body.rtl .activity-feed {
     direction: rtl;
 }
 
@@ -408,6 +519,14 @@ body.rtl .transaction {
     }
 
     .main-action span:last-child { font-size: 10px; }
+
+    .activity-feed {
+        padding: 15px;
+    }
+
+    .sample-amount {
+        font-size: 10px;
+    }
 }
 </style>
 </head>
@@ -585,6 +704,29 @@ body.rtl .transaction {
 
     </section>
 
+    <!-- APEX SAMPLE ACTIVITY FEED -->
+
+    <section class="activity-feed">
+
+        <div class="section-heading">
+            <h3 data-i18n="apexActivity">APEX Activity</h3>
+
+            <span class="sample-badge">
+                <i class="fa-solid fa-circle-info"></i>
+                <span data-i18n="sampleActivity">SAMPLE ACTIVITY</span>
+            </span>
+        </div>
+
+        <div id="sampleActivityList"></div>
+
+        <div class="sample-note" data-i18n="sampleNotice">
+            Demonstration messages only — not actual customer transactions.
+        </div>
+
+    </section>
+
+    <!-- RECENT TRANSACTIONS -->
+
     <section class="transactions-section">
 
         <div class="section-heading">
@@ -648,7 +790,6 @@ body.rtl .transaction {
 
 </div>
 
-
 <script>
 
 /* BALANCE VISIBILITY */
@@ -673,6 +814,143 @@ function showComingSoon(feature) {
     alert(feature + " feature is not available yet.");
 }
 
+/* SAMPLE ACTIVITY FEED */
+
+const sampleActivities = [
+
+    {
+        name: "Michael R.",
+        action: "successfully deposited",
+        amount: 12500,
+        type: "deposit"
+    },
+    {
+        name: "Sophia M.",
+        action: "successfully withdrew",
+        amount: 85000,
+        type: "withdrawal"
+    },
+    {
+        name: "James K.",
+        action: "completed a transfer",
+        amount: 27500,
+        type: "transfer"
+    },
+    {
+        name: "Olivia T.",
+        action: "successfully deposited",
+        amount: 100000,
+        type: "deposit"
+    },
+    {
+        name: "Daniel B.",
+        action: "successfully withdrew",
+        amount: 42000,
+        type: "withdrawal"
+    },
+    {
+        name: "Emily W.",
+        action: "completed a transfer",
+        amount: 68000,
+        type: "transfer"
+    },
+    {
+        name: "David A.",
+        action: "successfully deposited",
+        amount: 55000,
+        type: "deposit"
+    },
+    {
+        name: "Grace N.",
+        action: "successfully withdrew",
+        amount: 19000,
+        type: "withdrawal"
+    },
+    {
+        name: "Benjamin C.",
+        action: "completed a transfer",
+        amount: 93000,
+        type: "transfer"
+    },
+    {
+        name: "Isabella P.",
+        action: "successfully deposited",
+        amount: 74000,
+        type: "deposit"
+    }
+];
+
+let activityIndex = 0;
+
+function formatSampleMoney(amount) {
+    return "$" + amount.toLocaleString("en-US");
+}
+
+function renderSampleActivities() {
+
+    const container = document.getElementById("sampleActivityList");
+
+    const icons = {
+        deposit: "fa-arrow-down",
+        withdrawal: "fa-arrow-up",
+        transfer: "fa-paper-plane"
+    };
+
+    const labels = {
+        deposit: "Deposit",
+        withdrawal: "Withdrawal",
+        transfer: "Transfer"
+    };
+
+    const selected = [];
+
+    for (let i = 0; i < 3; i++) {
+        selected.push(
+            sampleActivities[(activityIndex + i) % sampleActivities.length]
+        );
+    }
+
+    container.innerHTML = selected.map(item => {
+
+        const withdrawalClass =
+            item.type === "withdrawal" ? "withdrawal" : "";
+
+        const transferClass =
+            item.type === "transfer" ? "transfer-icon" : "";
+
+        const amountClass =
+            item.type === "withdrawal" ? "withdrawal-amount" : "";
+
+        return `
+            <div class="sample-activity">
+
+                <div class="sample-icon ${withdrawalClass} ${transferClass}">
+                    <i class="fa-solid ${icons[item.type]}"></i>
+                </div>
+
+                <div class="sample-details">
+                    <h4>Sample: ${item.name} ${item.action}</h4>
+                    <p>${labels[item.type]} · Demonstration activity</p>
+                </div>
+
+                <div class="sample-amount ${amountClass}">
+                    ${item.type === "withdrawal" ? "-" : "+"}${formatSampleMoney(item.amount)}
+                </div>
+
+            </div>
+        `;
+
+    }).join("");
+
+}
+
+renderSampleActivities();
+
+setInterval(() => {
+    activityIndex = (activityIndex + 1) % sampleActivities.length;
+    renderSampleActivities();
+}, 5000);
+
 
 /* LANGUAGE SYSTEM */
 
@@ -695,6 +973,9 @@ transfer:"Transfer",
 activity:"Activity",
 settings:"Settings",
 records:"Records",
+apexActivity:"APEX Activity",
+sampleActivity:"SAMPLE ACTIVITY",
+sampleNotice:"Demonstration messages only — not actual customer transactions.",
 recentActivity:"Recent Activity",
 type:"Type",
 description:"Description",
@@ -730,6 +1011,9 @@ transfer:"Transferir",
 activity:"Atividade",
 settings:"Configurações",
 records:"Registros",
+apexActivity:"Atividade APEX",
+sampleActivity:"ATIVIDADE DE DEMONSTRAÇÃO",
+sampleNotice:"Mensagens de demonstração — não são transações reais.",
 recentActivity:"Atividade recente",
 type:"Tipo",
 description:"Descrição",
@@ -765,6 +1049,9 @@ transfer:"Transférer",
 activity:"Activité",
 settings:"Paramètres",
 records:"Historique",
+apexActivity:"Activité APEX",
+sampleActivity:"ACTIVITÉ DE DÉMONSTRATION",
+sampleNotice:"Messages de démonstration — pas de vraies transactions.",
 recentActivity:"Activité récente",
 type:"Type",
 description:"Description",
@@ -800,6 +1087,9 @@ transfer:"Transferir",
 activity:"Actividad",
 settings:"Configuración",
 records:"Registros",
+apexActivity:"Actividad APEX",
+sampleActivity:"ACTIVIDAD DE DEMOSTRACIÓN",
+sampleNotice:"Mensajes de demostración — no son transacciones reales.",
 recentActivity:"Actividad reciente",
 type:"Tipo",
 description:"Descripción",
@@ -835,6 +1125,9 @@ transfer:"Überweisen",
 activity:"Aktivität",
 settings:"Einstellungen",
 records:"Verlauf",
+apexActivity:"APEX Aktivität",
+sampleActivity:"BEISPIELAKTIVITÄT",
+sampleNotice:"Demonstrationsmeldungen — keine echten Transaktionen.",
 recentActivity:"Letzte Aktivitäten",
 type:"Typ",
 description:"Beschreibung",
@@ -870,6 +1163,9 @@ transfer:"تحويل",
 activity:"النشاط",
 settings:"الإعدادات",
 records:"السجلات",
+apexActivity:"نشاط APEX",
+sampleActivity:"نشاط تجريبي",
+sampleNotice:"رسائل تجريبية فقط — ليست معاملات حقيقية.",
 recentActivity:"النشاط الأخير",
 type:"النوع",
 description:"الوصف",
@@ -905,6 +1201,9 @@ transfer:"转账",
 activity:"活动",
 settings:"设置",
 records:"记录",
+apexActivity:"APEX 活动",
+sampleActivity:"示例活动",
+sampleNotice:"仅供演示 — 并非真实客户交易。",
 recentActivity:"最近活动",
 type:"类型",
 description:"描述",
@@ -925,7 +1224,6 @@ loadError:"无法加载账户信息，请重试。"
 
 };
 
-
 function getLanguage(){
 
     const saved = localStorage.getItem("apexLanguage");
@@ -937,7 +1235,6 @@ function getLanguage(){
 
     return translations[code] ? code : "en";
 }
-
 
 function applyLanguage(language){
 
@@ -968,7 +1265,6 @@ function applyLanguage(language){
     window.apexWords = words;
 }
 
-
 document.getElementById("languageSelect")
 .addEventListener("change", function(){
 
@@ -979,7 +1275,6 @@ document.getElementById("languageSelect")
 applyLanguage(getLanguage());
 
 </script>
-
 
 <!-- FIREBASE -->
 
@@ -1003,7 +1298,6 @@ import {
     where,
     getDocs
 } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-firestore.js";
-
 
 const firebaseConfig = {
     apiKey: "AIzaSyDqpSzFzHDS-zI1gR6oP-wXWqKBfXgcX4w",
@@ -1172,7 +1466,6 @@ async function loadTransactions(user, userDocId) {
     }
 
 }
-
 
 /* LOAD ACCOUNT */
 
