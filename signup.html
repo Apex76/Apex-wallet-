@@ -70,6 +70,24 @@ body{
     margin-bottom:25px;
 }
 
+.language-box{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:8px;
+    margin-bottom:22px;
+}
+
+.language-box select{
+    padding:9px 12px;
+    border:1px solid #d5dbe5;
+    border-radius:8px;
+    background:white;
+    color:#173d78;
+    font-size:13px;
+    cursor:pointer;
+}
+
 label{
     display:block;
     color:#003366;
@@ -175,6 +193,16 @@ button:disabled{
     text-decoration:none;
 }
 
+/* Arabic support */
+
+body.rtl .card{
+    direction:rtl;
+}
+
+body.rtl input{
+    text-align:right;
+}
+
 </style>
 </head>
 
@@ -184,58 +212,88 @@ button:disabled{
 
     <div class="logo">
         <h1>APEX BANK</h1>
-        <p>Secure Banking. Simple. Reliable.</p>
+        <p data-i18n="tagline">Secure Banking. Simple. Reliable.</p>
     </div>
 
     <div class="card">
 
-        <h2>CREATE YOUR ACCOUNT</h2>
+        <!-- LANGUAGE SELECTOR -->
 
-        <p class="subtitle">
+        <div class="language-box">
+            <span>🌐</span>
+
+            <select id="languageSelect" aria-label="Choose language">
+                <option value="en">🇬🇧 English</option>
+                <option value="pt">🇧🇷 Português</option>
+                <option value="fr">🇫🇷 Français</option>
+                <option value="es">🇪🇸 Español</option>
+                <option value="de">🇩🇪 Deutsch</option>
+                <option value="ar">🇸🇦 العربية</option>
+                <option value="zh">🇨🇳 中文</option>
+            </select>
+        </div>
+
+        <h2 data-i18n="heading">CREATE YOUR ACCOUNT</h2>
+
+        <p class="subtitle" data-i18n="subtitle">
             Enter your details to open your Apex Bank account
         </p>
 
         <form id="signupForm">
 
-            <label for="fullname">FULL NAME</label>
+            <label for="fullname" data-i18n="fullname">
+                FULL NAME
+            </label>
 
             <input
                 type="text"
                 id="fullname"
                 placeholder="Enter your full name"
+                data-i18n-placeholder="fullnamePlaceholder"
                 required
             >
 
-            <label for="email">EMAIL ADDRESS</label>
+            <label for="email" data-i18n="email">
+                EMAIL ADDRESS
+            </label>
 
             <input
                 type="email"
                 id="email"
                 placeholder="Enter your email address"
+                data-i18n-placeholder="emailPlaceholder"
                 required
             >
 
-            <label for="password">PASSWORD</label>
+            <label for="password" data-i18n="password">
+                PASSWORD
+            </label>
 
             <input
                 type="password"
                 id="password"
                 placeholder="Create your password"
+                data-i18n-placeholder="passwordPlaceholder"
                 required
             >
 
-            <label for="confirmPassword">CONFIRM PASSWORD</label>
+            <label for="confirmPassword" data-i18n="confirm">
+                CONFIRM PASSWORD
+            </label>
 
             <input
                 type="password"
                 id="confirmPassword"
                 placeholder="Confirm your password"
+                data-i18n-placeholder="confirmPlaceholder"
                 required
             >
 
             <div class="photo-section">
 
-                <label>PROFILE PICTURE</label>
+                <label data-i18n="profile">
+                    PROFILE PICTURE
+                </label>
 
                 <img
                     id="photoPreview"
@@ -247,6 +305,7 @@ button:disabled{
                 <label
                     for="profileImage"
                     class="photo-label"
+                    data-i18n="upload"
                 >
                     📷 Upload Picture
                 </label>
@@ -258,16 +317,13 @@ button:disabled{
                     required
                 >
 
-                <p class="photo-text">
+                <p class="photo-text" data-i18n="photoText">
                     Choose the picture you want to use on your account
                 </p>
 
             </div>
 
-            <button
-                type="submit"
-                id="signupBtn"
-            >
+            <button type="submit" id="signupBtn" data-i18n="create">
                 CREATE ACCOUNT
             </button>
 
@@ -276,13 +332,16 @@ button:disabled{
         </form>
 
         <div class="login">
-            Already have an account?
-            <a href="index.html">Login</a>
+            <span data-i18n="already">Already have an account?</span>
+            <a href="index.html" data-i18n="login">Login</a>
         </div>
 
     </div>
 
 </div>
+
+
+<!-- PROFILE IMAGE PREVIEW -->
 
 <script>
 
@@ -303,10 +362,7 @@ profileImage.addEventListener("change", function(){
     const reader = new FileReader();
 
     reader.onload = function(e){
-
-        photoPreview.src =
-        e.target.result;
-
+        photoPreview.src = e.target.result;
     };
 
     reader.readAsDataURL(file);
@@ -315,10 +371,239 @@ profileImage.addEventListener("change", function(){
 
 </script>
 
-<script
-type="module"
-src="signup.js">
+
+<!-- LANGUAGE SYSTEM -->
+
+<script>
+
+const translations = {
+
+en:{
+    tagline:"Secure Banking. Simple. Reliable.",
+    heading:"CREATE YOUR ACCOUNT",
+    subtitle:"Enter your details to open your Apex Bank account",
+    fullname:"FULL NAME",
+    fullnamePlaceholder:"Enter your full name",
+    email:"EMAIL ADDRESS",
+    emailPlaceholder:"Enter your email address",
+    password:"PASSWORD",
+    passwordPlaceholder:"Create your password",
+    confirm:"CONFIRM PASSWORD",
+    confirmPlaceholder:"Confirm your password",
+    profile:"PROFILE PICTURE",
+    upload:"📷 Upload Picture",
+    photoText:"Choose the picture you want to use on your account",
+    create:"CREATE ACCOUNT",
+    already:"Already have an account?",
+    login:"Login"
+},
+
+pt:{
+    tagline:"Banco Seguro. Simples. Confiável.",
+    heading:"CRIE SUA CONTA",
+    subtitle:"Insira seus dados para abrir sua conta Apex Bank",
+    fullname:"NOME COMPLETO",
+    fullnamePlaceholder:"Digite seu nome completo",
+    email:"ENDEREÇO DE E-MAIL",
+    emailPlaceholder:"Digite seu endereço de e-mail",
+    password:"SENHA",
+    passwordPlaceholder:"Crie sua senha",
+    confirm:"CONFIRMAR SENHA",
+    confirmPlaceholder:"Confirme sua senha",
+    profile:"FOTO DE PERFIL",
+    upload:"📷 Enviar foto",
+    photoText:"Escolha a foto que deseja usar na sua conta",
+    create:"CRIAR CONTA",
+    already:"Já tem uma conta?",
+    login:"Entrar"
+},
+
+fr:{
+    tagline:"Banque sécurisé. Simple. Fiable.",
+    heading:"CRÉEZ VOTRE COMPTE",
+    subtitle:"Entrez vos informations pour ouvrir votre compte Apex Bank",
+    fullname:"NOM COMPLET",
+    fullnamePlaceholder:"Entrez votre nom complet",
+    email:"ADRESSE E-MAIL",
+    emailPlaceholder:"Entrez votre adresse e-mail",
+    password:"MOT DE PASSE",
+    passwordPlaceholder:"Créez votre mot de passe",
+    confirm:"CONFIRMER LE MOT DE PASSE",
+    confirmPlaceholder:"Confirmez votre mot de passe",
+    profile:"PHOTO DE PROFIL",
+    upload:"📷 Télécharger une photo",
+    photoText:"Choisissez la photo à utiliser sur votre compte",
+    create:"CRÉER UN COMPTE",
+    already:"Vous avez déjà un compte ?",
+    login:"Connexion"
+},
+
+es:{
+    tagline:"Banca segura. Simple. Confiable.",
+    heading:"CREA TU CUENTA",
+    subtitle:"Introduce tus datos para abrir tu cuenta de Apex Bank",
+    fullname:"NOMBRE COMPLETO",
+    fullnamePlaceholder:"Introduce tu nombre completo",
+    email:"CORREO ELECTRÓNICO",
+    emailPlaceholder:"Introduce tu correo electrónico",
+    password:"CONTRASEÑA",
+    passwordPlaceholder:"Crea tu contraseña",
+    confirm:"CONFIRMAR CONTRASEÑA",
+    confirmPlaceholder:"Confirma tu contraseña",
+    profile:"FOTO DE PERFIL",
+    upload:"📷 Subir foto",
+    photoText:"Elige la foto que quieres usar en tu cuenta",
+    create:"CREAR CUENTA",
+    already:"¿Ya tienes una cuenta?",
+    login:"Iniciar sesión"
+},
+
+de:{
+    tagline:"Sicheres Banking. Einfach. Zuverlässig.",
+    heading:"KONTO ERSTELLEN",
+    subtitle:"Gib deine Daten ein, um dein Apex Bank-Konto zu eröffnen",
+    fullname:"VOLLSTÄNDIGER NAME",
+    fullnamePlaceholder:"Gib deinen vollständigen Namen ein",
+    email:"E-MAIL-ADRESSE",
+    emailPlaceholder:"Gib deine E-Mail-Adresse ein",
+    password:"PASSWORT",
+    passwordPlaceholder:"Erstelle dein Passwort",
+    confirm:"PASSWORT BESTÄTIGEN",
+    confirmPlaceholder:"Bestätige dein Passwort",
+    profile:"PROFILBILD",
+    upload:"📷 Bild hochladen",
+    photoText:"Wähle das Bild aus, das du für dein Konto verwenden möchtest",
+    create:"KONTO ERSTELLEN",
+    already:"Du hast bereits ein Konto?",
+    login:"Anmelden"
+},
+
+ar:{
+    tagline:"مصرفية آمنة. بسيطة. موثوقة.",
+    heading:"أنشئ حسابك",
+    subtitle:"أدخل بياناتك لفتح حسابك في Apex Bank",
+    fullname:"الاسم الكامل",
+    fullnamePlaceholder:"أدخل اسمك الكامل",
+    email:"البريد الإلكتروني",
+    emailPlaceholder:"أدخل بريدك الإلكتروني",
+    password:"كلمة المرور",
+    passwordPlaceholder:"أنشئ كلمة المرور",
+    confirm:"تأكيد كلمة المرور",
+    confirmPlaceholder:"أكد كلمة المرور",
+    profile:"الصورة الشخصية",
+    upload:"📷 تحميل صورة",
+    photoText:"اختر الصورة التي تريد استخدامها في حسابك",
+    create:"إنشاء حساب",
+    already:"لديك حساب بالفعل؟",
+    login:"تسجيل الدخول"
+},
+
+zh:{
+    tagline:"安全银行。简单。可靠。",
+    heading:"创建您的账户",
+    subtitle:"填写您的资料以开设 Apex Bank 账户",
+    fullname:"姓名",
+    fullnamePlaceholder:"输入您的全名",
+    email:"电子邮箱地址",
+    emailPlaceholder:"输入您的电子邮箱",
+    password:"密码",
+    passwordPlaceholder:"创建您的密码",
+    confirm:"确认密码",
+    confirmPlaceholder:"确认您的密码",
+    profile:"个人头像",
+    upload:"📷 上传图片",
+    photoText:"选择您想在账户中使用的图片",
+    create:"创建账户",
+    already:"已经有账户了吗？",
+    login:"登录"
+}
+
+};
+
+
+function detectLanguage(){
+
+    const saved =
+        localStorage.getItem("apexLanguage");
+
+    if(saved && translations[saved]){
+        return saved;
+    }
+
+    const browserLanguage =
+        (navigator.language || "en").toLowerCase();
+
+    const code =
+        browserLanguage.split("-")[0];
+
+    return translations[code] ? code : "en";
+
+}
+
+
+function changeLanguage(language){
+
+    if(!translations[language]){
+        language = "en";
+    }
+
+    const words = translations[language];
+
+    document.documentElement.lang = language;
+
+    document.documentElement.dir =
+        language === "ar" ? "rtl" : "ltr";
+
+    document.body.classList.toggle(
+        "rtl",
+        language === "ar"
+    );
+
+    document.querySelectorAll("[data-i18n]")
+    .forEach(element => {
+
+        const key = element.dataset.i18n;
+
+        if(words[key]){
+            element.textContent = words[key];
+        }
+
+    });
+
+    document.querySelectorAll("[data-i18n-placeholder]")
+    .forEach(element => {
+
+        const key = element.dataset.i18nPlaceholder;
+
+        if(words[key]){
+            element.placeholder = words[key];
+        }
+
+    });
+
+    localStorage.setItem("apexLanguage", language);
+
+    document.getElementById("languageSelect").value =
+        language;
+
+}
+
+
+document.getElementById("languageSelect")
+.addEventListener("change", function(){
+
+    changeLanguage(this.value);
+
+});
+
+changeLanguage(detectLanguage());
+
 </script>
+
+
+<!-- EXISTING FIREBASE SIGNUP CONNECTION -->
+
+<script type="module" src="signup.js"></script>
 
 </body>
 </html>
