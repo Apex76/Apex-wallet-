@@ -11,14 +11,12 @@ body{
     font-family:Arial,sans-serif;
     background:#f4f7fb;
 }
-
 .header{
     background:#1f4ed8;
     color:white;
     padding:20px;
     text-align:center;
 }
-
 .container{
     background:white;
     width:90%;
@@ -28,15 +26,13 @@ body{
     border-radius:15px;
     box-shadow:0 5px 15px rgba(0,0,0,.1);
 }
-
 label{
     display:block;
     margin-top:14px;
     font-weight:bold;
     color:#333;
 }
-
-input, select{
+input,select{
     width:100%;
     padding:14px;
     margin-top:8px;
@@ -46,7 +42,6 @@ input, select{
     font-size:16px;
     background:white;
 }
-
 button{
     width:100%;
     padding:15px;
@@ -58,11 +53,7 @@ button{
     font-size:17px;
     cursor:pointer;
 }
-
-button:hover{
-    background:#153ba7;
-}
-
+button:hover{background:#153ba7}
 .conversion{
     margin-top:15px;
     padding:15px;
@@ -70,25 +61,14 @@ button:hover{
     border-radius:10px;
     text-align:center;
 }
-
-.rate{
-    color:#555;
-    font-size:14px;
-}
-
+.rate{color:#555;font-size:14px}
 .receive{
     margin-top:8px;
     font-size:21px;
     font-weight:bold;
     color:#1f4ed8;
 }
-
-.note{
-    margin-top:8px;
-    font-size:12px;
-    color:#777;
-}
-
+.note{margin-top:8px;font-size:12px;color:#777}
 .back{
     display:block;
     text-align:center;
@@ -97,114 +77,129 @@ button:hover{
     text-decoration:none;
     font-weight:bold;
 }
+.language-box{
+    width:90%;
+    max-width:500px;
+    margin:15px auto 0;
+}
+.language-box select{
+    margin-top:0;
+    border:1px solid #ddd;
+}
 </style>
 </head>
 
 <body>
 
 <div class="header">
-    <h2>Transfer Money</h2>
+    <h2 id="pageTitle">Transfer Money</h2>
+</div>
+
+<div class="language-box">
+    <select id="languageSelect" onchange="changeLanguage(this.value)">
+        <option value="en">🇬🇧 English</option>
+        <option value="pt">🇧🇷 Português</option>
+        <option value="fr">🇫🇷 Français</option>
+        <option value="es">🇪🇸 Español</option>
+        <option value="de">🇩🇪 Deutsch</option>
+        <option value="ar">🇸🇦 العربية</option>
+        <option value="zh">🇨🇳 中文</option>
+    </select>
 </div>
 
 <div class="container">
 
-<label>Recipient Name</label>
+<label id="recipientLabel">Recipient Name</label>
 <input type="text" id="recipient" placeholder="Recipient Name">
 
-<label>Country</label>
+<label id="countryLabel">Country</label>
 <select id="country" onchange="countryChanged()">
-    <option value="">-- Select Country --</option>
+<option value="">-- Select Country --</option>
 
-    <!-- Africa -->
-    <option value="NG">🇳🇬 Nigeria</option>
-    <option value="ZA">🇿🇦 South Africa</option>
-    <option value="EG">🇪🇬 Egypt</option>
-    <option value="MA">🇲🇦 Morocco</option>
+<option value="NG">🇳🇬 Nigeria</option>
+<option value="ZA">🇿🇦 South Africa</option>
+<option value="EG">🇪🇬 Egypt</option>
+<option value="MA">🇲🇦 Morocco</option>
 
-    <!-- Asia -->
-    <option value="ID">🇮🇩 Indonesia</option>
-    <option value="VN">🇻🇳 Vietnam</option>
-    <option value="JP">🇯🇵 Japan</option>
-    <option value="CN">🇨🇳 China</option>
-    <option value="IN">🇮🇳 India</option>
-    <option value="TH">🇹🇭 Thailand</option>
-    <option value="PH">🇵🇭 Philippines</option>
-    <option value="MY">🇲🇾 Malaysia</option>
-    <option value="SG">🇸🇬 Singapore</option>
-    <option value="KR">🇰🇷 South Korea</option>
-    <option value="HK">🇭🇰 Hong Kong</option>
-    <option value="TW">🇹🇼 Taiwan</option>
-    <option value="PK">🇵🇰 Pakistan</option>
-    <option value="BD">🇧🇩 Bangladesh</option>
-    <option value="NP">🇳🇵 Nepal</option>
-    <option value="LK">🇱🇰 Sri Lanka</option>
-    <option value="AE">🇦🇪 UAE</option>
-    <option value="SA">🇸🇦 Saudi Arabia</option>
-    <option value="QA">🇶🇦 Qatar</option>
-    <option value="TR">🇹🇷 Turkey</option>
+<option value="ID">🇮🇩 Indonesia</option>
+<option value="VN">🇻🇳 Vietnam</option>
+<option value="JP">🇯🇵 Japan</option>
+<option value="CN">🇨🇳 China</option>
+<option value="IN">🇮🇳 India</option>
+<option value="TH">🇹🇭 Thailand</option>
+<option value="PH">🇵🇭 Philippines</option>
+<option value="MY">🇲🇾 Malaysia</option>
+<option value="SG">🇸🇬 Singapore</option>
+<option value="KR">🇰🇷 South Korea</option>
+<option value="HK">🇭🇰 Hong Kong</option>
+<option value="TW">🇹🇼 Taiwan</option>
+<option value="PK">🇵🇰 Pakistan</option>
+<option value="BD">🇧🇩 Bangladesh</option>
+<option value="NP">🇳🇵 Nepal</option>
+<option value="LK">🇱🇰 Sri Lanka</option>
+<option value="AE">🇦🇪 UAE</option>
+<option value="SA">🇸🇦 Saudi Arabia</option>
+<option value="QA">🇶🇦 Qatar</option>
+<option value="TR">🇹🇷 Turkey</option>
 
-    <!-- South America -->
-    <option value="BR">🇧🇷 Brazil</option>
-    <option value="AR">🇦🇷 Argentina</option>
-    <option value="CL">🇨🇱 Chile</option>
-    <option value="CO">🇨🇴 Colombia</option>
-    <option value="PE">🇵🇪 Peru</option>
-    <option value="UY">🇺🇾 Uruguay</option>
-    <option value="PY">🇵🇾 Paraguay</option>
-    <option value="BO">🇧🇴 Bolivia</option>
-    <option value="EC">🇪🇨 Ecuador</option>
-    <option value="GY">🇬🇾 Guyana</option>
-    <option value="SR">🇸🇷 Suriname</option>
-    <option value="VE">🇻🇪 Venezuela</option>
+<option value="BR">🇧🇷 Brazil</option>
+<option value="AR">🇦🇷 Argentina</option>
+<option value="CL">🇨🇱 Chile</option>
+<option value="CO">🇨🇴 Colombia</option>
+<option value="PE">🇵🇪 Peru</option>
+<option value="UY">🇺🇾 Uruguay</option>
+<option value="PY">🇵🇾 Paraguay</option>
+<option value="BO">🇧🇴 Bolivia</option>
+<option value="EC">🇪🇨 Ecuador</option>
+<option value="GY">🇬🇾 Guyana</option>
+<option value="SR">🇸🇷 Suriname</option>
+<option value="VE">🇻🇪 Venezuela</option>
 
-    <!-- Europe -->
-    <option value="GB">🇬🇧 United Kingdom</option>
-    <option value="DE">🇩🇪 Germany</option>
-    <option value="FR">🇫🇷 France</option>
-    <option value="IT">🇮🇹 Italy</option>
-    <option value="ES">🇪🇸 Spain</option>
-    <option value="PT">🇵🇹 Portugal</option>
-    <option value="NL">🇳🇱 Netherlands</option>
-    <option value="BE">🇧🇪 Belgium</option>
-    <option value="AT">🇦🇹 Austria</option>
-    <option value="IE">🇮🇪 Ireland</option>
-    <option value="GR">🇬🇷 Greece</option>
-    <option value="SE">🇸🇪 Sweden</option>
-    <option value="NO">🇳🇴 Norway</option>
-    <option value="DK">🇩🇰 Denmark</option>
-    <option value="CH">🇨🇭 Switzerland</option>
-    <option value="PL">🇵🇱 Poland</option>
-    <option value="CZ">🇨🇿 Czech Republic</option>
-    <option value="HU">🇭🇺 Hungary</option>
-    <option value="RO">🇷🇴 Romania</option>
-    <option value="UA">🇺🇦 Ukraine</option>
+<option value="GB">🇬🇧 United Kingdom</option>
+<option value="DE">🇩🇪 Germany</option>
+<option value="FR">🇫🇷 France</option>
+<option value="IT">🇮🇹 Italy</option>
+<option value="ES">🇪🇸 Spain</option>
+<option value="PT">🇵🇹 Portugal</option>
+<option value="NL">🇳🇱 Netherlands</option>
+<option value="BE">🇧🇪 Belgium</option>
+<option value="AT">🇦🇹 Austria</option>
+<option value="IE">🇮🇪 Ireland</option>
+<option value="GR">🇬🇷 Greece</option>
+<option value="SE">🇸🇪 Sweden</option>
+<option value="NO">🇳🇴 Norway</option>
+<option value="DK">🇩🇰 Denmark</option>
+<option value="CH">🇨🇭 Switzerland</option>
+<option value="PL">🇵🇱 Poland</option>
+<option value="CZ">🇨🇿 Czech Republic</option>
+<option value="HU">🇭🇺 Hungary</option>
+<option value="RO">🇷🇴 Romania</option>
+<option value="UA">🇺🇦 Ukraine</option>
 
-    <!-- Other -->
-    <option value="US">🇺🇸 United States</option>
-    <option value="CA">🇨🇦 Canada</option>
-    <option value="AU">🇦🇺 Australia</option>
-    <option value="NZ">🇳🇿 New Zealand</option>
+<option value="US">🇺🇸 United States</option>
+<option value="CA">🇨🇦 Canada</option>
+<option value="AU">🇦🇺 Australia</option>
+<option value="NZ">🇳🇿 New Zealand</option>
 </select>
 
-<label>Currency</label>
+<label id="currencyLabel">Currency</label>
 <select id="currency" onchange="updateConversion()">
-    <option value="">-- Select Currency --</option>
+<option value="">-- Select Currency --</option>
 </select>
 
-<label>Bank</label>
+<label id="bankLabel">Bank</label>
 <select id="bank">
-    <option value="">-- Select Bank --</option>
+<option value="">-- Select Bank --</option>
 </select>
 
-<label>Account Number</label>
+<label id="accountLabel">Account Number</label>
 <input type="text" id="account" placeholder="Account Number">
 
-<label>Amount (USD)</label>
-<input type="number" id="amount" placeholder="Enter amount" min="0" step="0.01"
-       oninput="updateConversion()">
+<label id="amountLabel">Amount (USD)</label>
+<input type="number" id="amount" placeholder="Enter amount"
+min="0" step="0.01" oninput="updateConversion()">
 
 <div class="conversion">
-
     <div class="rate" id="rateText">
         Select a country and currency
     </div>
@@ -213,1120 +208,415 @@ button:hover{
         Recipient receives: —
     </div>
 
-    <div class="note">
+    <div class="note" id="noteText">
         Virtual transfer conversion
     </div>
-
 </div>
 
-<button onclick="continueTransfer()">
-    Continue
+<button onclick="continueTransfer()" id="continueButton">
+Continue
 </button>
 
-<a href="dashboard.html" class="back">
-    ← Back to Dashboard
+<a href="dashboard2.html" class="back" id="backLink">
+← Back to Dashboard
 </a>
 
 </div>
 
 <script>
 
-/*
-========================================
-COUNTRY DATA
-========================================
-Rates are demo rates against USD.
-Change the rates whenever you want.
-*/
+/* LANGUAGE TRANSLATIONS */
 
-const countries = {
-
-NG: {
-    currency:"NGN",
-    name:"Nigerian Naira",
-    symbol:"₦",
-    rate:1500,
-    banks:[
-        "Opay",
-        "PalmPay",
-        "Kuda",
-        "Access Bank",
-        "GTBank",
-        "First Bank",
-        "UBA",
-        "Zenith Bank",
-        "Fidelity Bank",
-        "Moniepoint",
-        "FCMB",
-        "Stanbic IBTC",
-        "Union Bank",
-        "Sterling Bank",
-        "Polaris Bank",
-        "Wema Bank"
-    ]
+const translations = {
+en:{
+title:"Transfer Money",
+recipient:"Recipient Name",
+recipientPlaceholder:"Recipient Name",
+country:"Country",
+selectCountry:"-- Select Country --",
+currency:"Currency",
+selectCurrency:"-- Select Currency --",
+bank:"Bank",
+selectBank:"-- Select Bank --",
+account:"Account Number",
+accountPlaceholder:"Account Number",
+amount:"Amount (USD)",
+amountPlaceholder:"Enter amount",
+rate:"Select a country and currency",
+receive:"Recipient receives:",
+note:"Virtual transfer conversion",
+continue:"Continue",
+back:"← Back to Dashboard",
+alert:"Please complete all transfer details.",
+exchange:"Exchange rate:",
+invalid:"Please enter a valid amount."
 },
-
-ZA:{
-    currency:"ZAR",
-    name:"South African Rand",
-    symbol:"R",
-    rate:18,
-    banks:[
-        "Capitec",
-        "FNB",
-        "Standard Bank",
-        "Absa",
-        "Nedbank",
-        "TymeBank",
-        "Discovery Bank",
-        "African Bank",
-        "Investec"
-    ]
+pt:{
+title:"Transferir Dinheiro",
+recipient:"Nome do Destinatário",
+recipientPlaceholder:"Nome do destinatário",
+country:"País",
+selectCountry:"-- Selecionar País --",
+currency:"Moeda",
+selectCurrency:"-- Selecionar Moeda --",
+bank:"Banco",
+selectBank:"-- Selecionar Banco --",
+account:"Número da Conta",
+accountPlaceholder:"Número da conta",
+amount:"Valor (USD)",
+amountPlaceholder:"Digite o valor",
+rate:"Selecione um país e uma moeda",
+receive:"O destinatário recebe:",
+note:"Conversão de transferência virtual",
+continue:"Continuar",
+back:"← Voltar ao Painel",
+alert:"Preencha todos os dados da transferência.",
+exchange:"Taxa de câmbio:",
+invalid:"Digite um valor válido."
 },
-
-EG:{
-    currency:"EGP",
-    name:"Egyptian Pound",
-    symbol:"E£",
-    rate:50,
-    banks:[
-        "National Bank of Egypt",
-        "Banque Misr",
-        "CIB",
-        "QNB Alahli",
-        "AlexBank",
-        "ADIB Egypt"
-    ]
+fr:{
+title:"Transférer de l'argent",
+recipient:"Nom du bénéficiaire",
+recipientPlaceholder:"Nom du bénéficiaire",
+country:"Pays",
+selectCountry:"-- Choisir un pays --",
+currency:"Devise",
+selectCurrency:"-- Choisir une devise --",
+bank:"Banque",
+selectBank:"-- Choisir une banque --",
+account:"Numéro de compte",
+accountPlaceholder:"Numéro de compte",
+amount:"Montant (USD)",
+amountPlaceholder:"Entrez le montant",
+rate:"Sélectionnez un pays et une devise",
+receive:"Le bénéficiaire reçoit :",
+note:"Conversion de transfert virtuel",
+continue:"Continuer",
+back:"← Retour au tableau de bord",
+alert:"Veuillez remplir tous les détails du transfert.",
+exchange:"Taux de change :",
+invalid:"Veuillez saisir un montant valide."
 },
-
-MA:{
-    currency:"MAD",
-    name:"Moroccan Dirham",
-    symbol:"د.م.",
-    rate:10,
-    banks:[
-        "Attijariwafa Bank",
-        "Banque Populaire",
-        "Bank of Africa",
-        "CIH Bank",
-        "Crédit du Maroc",
-        "Société Générale Maroc"
-    ]
+es:{
+title:"Transferir Dinero",
+recipient:"Nombre del Destinatario",
+recipientPlaceholder:"Nombre del destinatario",
+country:"País",
+selectCountry:"-- Seleccionar País --",
+currency:"Moneda",
+selectCurrency:"-- Seleccionar Moneda --",
+bank:"Banco",
+selectBank:"-- Seleccionar Banco --",
+account:"Número de Cuenta",
+accountPlaceholder:"Número de cuenta",
+amount:"Cantidad (USD)",
+amountPlaceholder:"Introduzca la cantidad",
+rate:"Seleccione un país y una moneda",
+receive:"El destinatario recibe:",
+note:"Conversión de transferencia virtual",
+continue:"Continuar",
+back:"← Volver al Panel",
+alert:"Complete todos los datos de la transferencia.",
+exchange:"Tipo de cambio:",
+invalid:"Introduzca una cantidad válida."
 },
-
-ID:{
-    currency:"IDR",
-    name:"Indonesian Rupiah",
-    symbol:"Rp",
-    rate:16000,
-    banks:[
-        "Bank Central Asia (BCA)",
-        "Bank Mandiri",
-        "Bank Rakyat Indonesia (BRI)",
-        "BNI",
-        "Bank Danamon",
-        "CIMB Niaga",
-        "Bank Permata"
-    ]
+de:{
+title:"Geld Überweisen",
+recipient:"Empfängername",
+recipientPlaceholder:"Empfängername",
+country:"Land",
+selectCountry:"-- Land auswählen --",
+currency:"Währung",
+selectCurrency:"-- Währung auswählen --",
+bank:"Bank",
+selectBank:"-- Bank auswählen --",
+account:"Kontonummer",
+accountPlaceholder:"Kontonummer",
+amount:"Betrag (USD)",
+amountPlaceholder:"Betrag eingeben",
+rate:"Wählen Sie ein Land und eine Währung",
+receive:"Empfänger erhält:",
+note:"Virtuelle Überweisungsumrechnung",
+continue:"Weiter",
+back:"← Zurück zum Dashboard",
+alert:"Bitte füllen Sie alle Überweisungsdaten aus.",
+exchange:"Wechselkurs:",
+invalid:"Bitte geben Sie einen gültigen Betrag ein."
 },
-
-VN:{
-    currency:"VND",
-    name:"Vietnamese Dong",
-    symbol:"₫",
-    rate:25000,
-    banks:[
-        "Vietcombank",
-        "BIDV",
-        "VietinBank",
-        "Agribank",
-        "ACB",
-        "Sacombank",
-        "Techcombank"
-    ]
+ar:{
+title:"تحويل الأموال",
+recipient:"اسم المستلم",
+recipientPlaceholder:"اسم المستلم",
+country:"الدولة",
+selectCountry:"-- اختر الدولة --",
+currency:"العملة",
+selectCurrency:"-- اختر العملة --",
+bank:"البنك",
+selectBank:"-- اختر البنك --",
+account:"رقم الحساب",
+accountPlaceholder:"رقم الحساب",
+amount:"المبلغ (USD)",
+amountPlaceholder:"أدخل المبلغ",
+rate:"اختر الدولة والعملة",
+receive:"المستلم يحصل على:",
+note:"تحويل افتراضي",
+continue:"متابعة",
+back:"العودة إلى لوحة التحكم ←",
+alert:"يرجى إكمال جميع تفاصيل التحويل.",
+exchange:"سعر الصرف:",
+invalid:"يرجى إدخال مبلغ صحيح."
 },
-
-JP:{
-    currency:"JPY",
-    name:"Japanese Yen",
-    symbol:"¥",
-    rate:150,
-    banks:[
-        "MUFG Bank",
-        "SMBC",
-        "Mizuho Bank",
-        "Resona Bank",
-        "Japan Post Bank"
-    ]
-},
-
-CN:{
-    currency:"CNY",
-    name:"Chinese Yuan",
-    symbol:"¥",
-    rate:7.2,
-    banks:[
-        "Bank of China",
-        "ICBC",
-        "China Construction Bank",
-        "Agricultural Bank of China",
-        "Bank of Communications"
-    ]
-},
-
-IN:{
-    currency:"INR",
-    name:"Indian Rupee",
-    symbol:"₹",
-    rate:85,
-    banks:[
-        "State Bank of India",
-        "HDFC Bank",
-        "ICICI Bank",
-        "Axis Bank",
-        "Kotak Mahindra Bank",
-        "Punjab National Bank"
-    ]
-},
-
-TH:{
-    currency:"THB",
-    name:"Thai Baht",
-    symbol:"฿",
-    rate:35,
-    banks:[
-        "Bangkok Bank",
-        "Kasikornbank",
-        "Krung Thai Bank",
-        "Siam Commercial Bank",
-        "Krungsri",
-        "TTB"
-    ]
-},
-
-PH:{
-    currency:"PHP",
-    name:"Philippine Peso",
-    symbol:"₱",
-    rate:57,
-    banks:[
-        "BDO",
-        "BPI",
-        "Metrobank",
-        "LandBank",
-        "UnionBank",
-        "Security Bank"
-    ]
-},
-
-MY:{
-    currency:"MYR",
-    name:"Malaysian Ringgit",
-    symbol:"RM",
-    rate:4.5,
-    banks:[
-        "Maybank",
-        "CIMB Bank",
-        "Public Bank",
-        "RHB Bank",
-        "Hong Leong Bank",
-        "AmBank"
-    ]
-},
-
-SG:{
-    currency:"SGD",
-    name:"Singapore Dollar",
-    symbol:"S$",
-    rate:1.3,
-    banks:[
-        "DBS",
-        "OCBC",
-        "UOB",
-        "Standard Chartered Singapore",
-        "Citibank Singapore"
-    ]
-},
-
-KR:{
-    currency:"KRW",
-    name:"South Korean Won",
-    symbol:"₩",
-    rate:1400,
-    banks:[
-        "KB Kookmin Bank",
-        "Shinhan Bank",
-        "Woori Bank",
-        "Hana Bank",
-        "NH NongHyup Bank"
-    ]
-},
-
-HK:{
-    currency:"HKD",
-    name:"Hong Kong Dollar",
-    symbol:"HK$",
-    rate:7.8,
-    banks:[
-        "HSBC Hong Kong",
-        "Bank of China Hong Kong",
-        "Hang Seng Bank",
-        "Standard Chartered Hong Kong",
-        "DBS Hong Kong"
-    ]
-},
-
-TW:{
-    currency:"TWD",
-    name:"Taiwan Dollar",
-    symbol:"NT$",
-    rate:32,
-    banks:[
-        "CTBC Bank",
-        "Cathay United Bank",
-        "Taipei Fubon Bank",
-        "E.SUN Bank",
-        "Mega International Commercial Bank"
-    ]
-},
-
-PK:{
-    currency:"PKR",
-    name:"Pakistani Rupee",
-    symbol:"₨",
-    rate:280,
-    banks:[
-        "HBL",
-        "UBL",
-        "Meezan Bank",
-        "MCB Bank",
-        "Allied Bank",
-        "Bank Alfalah"
-    ]
-},
-
-BD:{
-    currency:"BDT",
-    name:"Bangladeshi Taka",
-    symbol:"৳",
-    rate:120,
-    banks:[
-        "Dutch-Bangla Bank",
-        "BRAC Bank",
-        "City Bank",
-        "Eastern Bank",
-        "Prime Bank",
-        "Bank Asia"
-    ]
-},
-
-NP:{
-    currency:"NPR",
-    name:"Nepalese Rupee",
-    symbol:"रू",
-    rate:135,
-    banks:[
-        "Nabil Bank",
-        "Global IME Bank",
-        "NIC Asia Bank",
-        "Nepal Investment Mega Bank",
-        "Himalayan Bank"
-    ]
-},
-
-LK:{
-    currency:"LKR",
-    name:"Sri Lankan Rupee",
-    symbol:"Rs",
-    rate:300,
-    banks:[
-        "Bank of Ceylon",
-        "People's Bank",
-        "Commercial Bank",
-        "Sampath Bank",
-        "Hatton National Bank"
-    ]
-},
-
-AE:{
-    currency:"AED",
-    name:"UAE Dirham",
-    symbol:"د.إ",
-    rate:3.67,
-    banks:[
-        "Emirates NBD",
-        "ADCB",
-        "FAB",
-        "Mashreq",
-        "Dubai Islamic Bank",
-        "RAKBANK"
-    ]
-},
-
-SA:{
-    currency:"SAR",
-    name:"Saudi Riyal",
-    symbol:"﷼",
-    rate:3.75,
-    banks:[
-        "Al Rajhi Bank",
-        "Saudi National Bank",
-        "Riyad Bank",
-        "Bank Albilad",
-        "Arab National Bank"
-    ]
-},
-
-QA:{
-    currency:"QAR",
-    name:"Qatari Riyal",
-    symbol:"﷼",
-    rate:3.64,
-    banks:[
-        "Qatar National Bank",
-        "Doha Bank",
-        "Commercial Bank",
-        "QIB",
-        "Dukhan Bank"
-    ]
-},
-
-TR:{
-    currency:"TRY",
-    name:"Turkish Lira",
-    symbol:"₺",
-    rate:40,
-    banks:[
-        "Ziraat Bank",
-        "Garanti BBVA",
-        "İşbank",
-        "Akbank",
-        "Yapı Kredi",
-        "QNB Finansbank"
-    ]
-},
-
-BR:{
-    currency:"BRL",
-    name:"Brazilian Real",
-    symbol:"R$",
-    rate:5,
-    banks:[
-        "Nubank",
-        "Itaú",
-        "Bradesco",
-        "Banco do Brasil",
-        "Caixa Econômica Federal",
-        "Santander",
-        "Banco Inter",
-        "C6 Bank",
-        "PicPay",
-        "Mercado Pago"
-    ]
-},
-
-AR:{
-    currency:"ARS",
-    name:"Argentine Peso",
-    symbol:"$",
-    rate:1300,
-    banks:[
-        "Banco Nación",
-        "BBVA Argentina",
-        "Santander Argentina",
-        "Galicia",
-        "Banco Macro"
-    ]
-},
-
-CL:{
-    currency:"CLP",
-    name:"Chilean Peso",
-    symbol:"$",
-    rate:950,
-    banks:[
-        "Banco de Chile",
-        "BancoEstado",
-        "Santander Chile",
-        "BCI",
-        "Scotiabank Chile"
-    ]
-},
-
-CO:{
-    currency:"COP",
-    name:"Colombian Peso",
-    symbol:"$",
-    rate:4200,
-    banks:[
-        "Bancolombia",
-        "Davivienda",
-        "Banco de Bogotá",
-        "BBVA Colombia",
-        "Banco de Occidente"
-    ]
-},
-
-PE:{
-    currency:"PEN",
-    name:"Peruvian Sol",
-    symbol:"S/",
-    rate:3.7,
-    banks:[
-        "BCP",
-        "BBVA Perú",
-        "Interbank",
-        "Scotiabank Perú",
-        "Banco de la Nación"
-    ]
-},
-
-UY:{
-    currency:"UYU",
-    name:"Uruguayan Peso",
-    symbol:"$",
-    rate:40,
-    banks:[
-        "Banco República",
-        "Santander Uruguay",
-        "BBVA Uruguay",
-        "Scotiabank Uruguay"
-    ]
-},
-
-PY:{
-    currency:"PYG",
-    name:"Paraguayan Guarani",
-    symbol:"₲",
-    rate:8000,
-    banks:[
-        "Banco Nacional de Fomento",
-        "Banco Continental",
-        "Banco Itaú Paraguay",
-        "Sudameris Bank"
-    ]
-},
-
-BO:{
-    currency:"BOB",
-    name:"Bolivian Boliviano",
-    symbol:"Bs",
-    rate:7,
-    banks:[
-        "Banco Nacional de Bolivia",
-        "Banco Mercantil Santa Cruz",
-        "Banco Unión",
-        "Banco Bisa"
-    ]
-},
-
-EC:{
-    currency:"USD",
-    name:"US Dollar",
-    symbol:"$",
-    rate:1,
-    banks:[
-        "Banco Pichincha",
-        "Banco Guayaquil",
-        "Produbanco",
-        "Banco Bolivariano"
-    ]
-},
-
-GY:{
-    currency:"GYD",
-    name:"Guyanese Dollar",
-    symbol:"$",
-    rate:210,
-    banks:[
-        "Republic Bank Guyana",
-        "Guyana Bank for Trade and Industry",
-        "Demerara Bank",
-        "Citizens Bank Guyana"
-    ]
-},
-
-SR:{
-    currency:"SRD",
-    name:"Surinamese Dollar",
-    symbol:"$",
-    rate:35,
-    banks:[
-        "De Surinaamsche Bank",
-        "Republic Bank Suriname",
-        "Hakrinbank"
-    ]
-},
-
-VE:{
-    currency:"VES",
-    name:"Venezuelan Bolívar",
-    symbol:"Bs.",
-    rate:100,
-    banks:[
-        "Banco de Venezuela",
-        "Banesco",
-        "BBVA Provincial",
-        "Mercantil Banco Universal"
-    ]
-},
-
-GB:{
-    currency:"GBP",
-    name:"British Pound",
-    symbol:"£",
-    rate:0.78,
-    banks:[
-        "Barclays",
-        "HSBC UK",
-        "Lloyds Bank",
-        "NatWest",
-        "Santander UK",
-        "Halifax",
-        "Monzo",
-        "Revolut"
-    ]
-},
-
-DE:{
-    currency:"EUR",
-    name:"Euro",
-    symbol:"€",
-    rate:0.86,
-    banks:[
-        "Deutsche Bank",
-        "Commerzbank",
-        "DKB",
-        "ING Germany",
-        "N26"
-    ]
-},
-
-FR:{
-    currency:"EUR",
-    name:"Euro",
-    symbol:"€",
-    rate:0.86,
-    banks:[
-        "BNP Paribas",
-        "Crédit Agricole",
-        "Société Générale",
-        "Banque Populaire",
-        "LCL"
-    ]
-},
-
-IT:{
-    currency:"EUR",
-    name:"Euro",
-    symbol:"€",
-    rate:0.86,
-    banks:[
-        "UniCredit",
-        "Intesa Sanpaolo",
-        "Banco BPM",
-        "BPER Banca",
-        "Poste Italiane"
-    ]
-},
-
-ES:{
-    currency:"EUR",
-    name:"Euro",
-    symbol:"€",
-    rate:0.86,
-    banks:[
-        "Banco Santander",
-        "BBVA",
-        "CaixaBank",
-        "Sabadell",
-        "Bankinter"
-    ]
-},
-
-PT:{
-    currency:"EUR",
-    name:"Euro",
-    symbol:"€",
-    rate:0.86,
-    banks:[
-        "Millennium BCP",
-        "Caixa Geral de Depósitos",
-        "Novo Banco",
-        "Santander Portugal"
-    ]
-},
-
-NL:{
-    currency:"EUR",
-    name:"Euro",
-    symbol:"€",
-    rate:0.86,
-    banks:[
-        "ING",
-        "ABN AMRO",
-        "Rabobank",
-        "SNS Bank"
-    ]
-},
-
-BE:{
-    currency:"EUR",
-    name:"Euro",
-    symbol:"€",
-    rate:0.86,
-    banks:[
-        "KBC",
-        "BNP Paribas Fortis",
-        "Belfius",
-        "ING Belgium"
-    ]
-},
-
-AT:{
-    currency:"EUR",
-    name:"Euro",
-    symbol:"€",
-    rate:0.86,
-    banks:[
-        "Erste Bank",
-        "Raiffeisen Bank",
-        "Bank Austria",
-        "BAWAG"
-    ]
-},
-
-IE:{
-    currency:"EUR",
-    name:"Euro",
-    symbol:"€",
-    rate:0.86,
-    banks:[
-        "AIB",
-        "Bank of Ireland",
-        "Permanent TSB",
-        "Revolut Ireland"
-    ]
-},
-
-GR:{
-    currency:"EUR",
-    name:"Euro",
-    symbol:"€",
-    rate:0.86,
-    banks:[
-        "National Bank of Greece",
-        "Piraeus Bank",
-        "Alpha Bank",
-        "Eurobank"
-    ]
-},
-
-SE:{
-    currency:"SEK",
-    name:"Swedish Krona",
-    symbol:"kr",
-    rate:9.5,
-    banks:[
-        "SEB",
-        "Swedbank",
-        "Handelsbanken",
-        "Nordea"
-    ]
-},
-
-NO:{
-    currency:"NOK",
-    name:"Norwegian Krone",
-    symbol:"kr",
-    rate:10.5,
-    banks:[
-        "DNB",
-        "Nordea Norway",
-        "SpareBank 1",
-        "Handelsbanken Norway"
-    ]
-},
-
-DK:{
-    currency:"DKK",
-    name:"Danish Krone",
-    symbol:"kr",
-    rate:6.4,
-    banks:[
-        "Danske Bank",
-        "Jyske Bank",
-        "Sydbank",
-        "Nordea Denmark"
-    ]
-},
-
-CH:{
-    currency:"CHF",
-    name:"Swiss Franc",
-    symbol:"CHF",
-    rate:0.85,
-    banks:[
-        "UBS",
-        "Credit Suisse",
-        "Zürcher Kantonalbank",
-        "Raiffeisen Switzerland"
-    ]
-},
-
-PL:{
-    currency:"PLN",
-    name:"Polish Zloty",
-    symbol:"zł",
-    rate:3.7,
-    banks:[
-        "PKO Bank Polski",
-        "Bank Pekao",
-        "mBank",
-        "Santander Bank Polska"
-    ]
-},
-
-CZ:{
-    currency:"CZK",
-    name:"Czech Koruna",
-    symbol:"Kč",
-    rate:21.5,
-    banks:[
-        "Česká spořitelna",
-        "ČSOB",
-        "Komerční banka",
-        "Air Bank"
-    ]
-},
-
-HU:{
-    currency:"HUF",
-    name:"Hungarian Forint",
-    symbol:"Ft",
-    rate:350,
-    banks:[
-        "OTP Bank",
-        "K&H Bank",
-        "Erste Bank Hungary",
-        "UniCredit Hungary"
-    ]
-},
-
-RO:{
-    currency:"RON",
-    name:"Romanian Leu",
-    symbol:"lei",
-    rate:4.4,
-    banks:[
-        "Banca Transilvania",
-        "BRD",
-        "BCR",
-        "Raiffeisen Bank Romania"
-    ]
-},
-
-UA:{
-    currency:"UAH",
-    name:"Ukrainian Hryvnia",
-    symbol:"₴",
-    rate:42,
-    banks:[
-        "PrivatBank",
-        "Oschadbank",
-        "Raiffeisen Bank Ukraine",
-        "PUMB"
-    ]
-},
-
-US:{
-    currency:"USD",
-    name:"US Dollar",
-    symbol:"$",
-    rate:1,
-    banks:[
-        "Bank of America",
-        "Chase",
-        "Wells Fargo",
-        "Citibank",
-        "U.S. Bank",
-        "Capital One"
-    ]
-},
-
-CA:{
-    currency:"CAD",
-    name:"Canadian Dollar",
-    symbol:"C$",
-    rate:1.38,
-    banks:[
-        "RBC",
-        "TD Canada Trust",
-        "Scotiabank",
-        "BMO",
-        "CIBC",
-        "National Bank of Canada"
-    ]
-},
-
-AU:{
-    currency:"AUD",
-    name:"Australian Dollar",
-    symbol:"A$",
-    rate:1.55,
-    banks:[
-        "Commonwealth Bank",
-        "Westpac",
-        "ANZ",
-        "NAB",
-        "Macquarie Bank"
-    ]
-},
-
-NZ:{
-    currency:"NZD",
-    name:"New Zealand Dollar",
-    symbol:"NZ$",
-    rate:1.7,
-    banks:[
-        "ANZ New Zealand",
-        "ASB Bank",
-        "BNZ",
-        "Westpac New Zealand",
-        "Kiwibank"
-    ]
+zh:{
+title:"转账",
+recipient:"收款人姓名",
+recipientPlaceholder:"收款人姓名",
+country:"国家",
+selectCountry:"-- 选择国家 --",
+currency:"货币",
+selectCurrency:"-- 选择货币 --",
+bank:"银行",
+selectBank:"-- 选择银行 --",
+account:"账号",
+accountPlaceholder:"账号",
+amount:"金额 (USD)",
+amountPlaceholder:"输入金额",
+rate:"请选择国家和货币",
+receive:"收款人收到：",
+note:"虚拟转账换算",
+continue:"继续",
+back:"← 返回仪表板",
+alert:"请填写所有转账信息。",
+exchange:"汇率：",
+invalid:"请输入有效金额。"
 }
-
 };
 
+let currentLanguage = "en";
 
-/* ========================================
-   COUNTRY CHANGE
-======================================== */
+function changeLanguage(lang){
+    if(!translations[lang]) lang="en";
+
+    currentLanguage=lang;
+    localStorage.setItem("apexLanguage",lang);
+
+    const t=translations[lang];
+
+    document.documentElement.lang=lang;
+    document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+
+    document.getElementById("pageTitle").textContent=t.title;
+    document.getElementById("recipientLabel").textContent=t.recipient;
+    document.getElementById("recipient").placeholder=t.recipientPlaceholder;
+    document.getElementById("countryLabel").textContent=t.country;
+    document.getElementById("currencyLabel").textContent=t.currency;
+    document.getElementById("bankLabel").textContent=t.bank;
+    document.getElementById("accountLabel").textContent=t.account;
+    document.getElementById("account").placeholder=t.accountPlaceholder;
+    document.getElementById("amountLabel").textContent=t.amount;
+    document.getElementById("amount").placeholder=t.amountPlaceholder;
+    document.getElementById("noteText").textContent=t.note;
+    document.getElementById("continueButton").textContent=t.continue;
+    document.getElementById("backLink").textContent=t.back;
+
+    const country=document.getElementById("country");
+    country.options[0].text=t.selectCountry;
+
+    document.getElementById("currency").options[0].text=t.selectCurrency;
+    document.getElementById("bank").options[0].text=t.selectBank;
+
+    document.getElementById("languageSelect").value=lang;
+
+    updateConversion();
+}
+
+function detectLanguage(){
+    const saved=localStorage.getItem("apexLanguage");
+
+    if(saved && translations[saved]) return saved;
+
+    const browser=(navigator.language || "en").toLowerCase();
+
+    if(browser.startsWith("pt")) return "pt";
+    if(browser.startsWith("fr")) return "fr";
+    if(browser.startsWith("es")) return "es";
+    if(browser.startsWith("de")) return "de";
+    if(browser.startsWith("ar")) return "ar";
+    if(browser.startsWith("zh")) return "zh";
+
+    return "en";
+}
+
+/* COUNTRY DATA */
+
+const countries = {
+NG:["NGN","Nigerian Naira","₦",1500,["Opay","PalmPay","Kuda","Access Bank","GTBank","First Bank","UBA","Zenith Bank","Fidelity Bank","Moniepoint","FCMB","Stanbic IBTC","Union Bank","Sterling Bank","Polaris Bank","Wema Bank"]],
+ZA:["ZAR","South African Rand","R",18,["Capitec","FNB","Standard Bank","Absa","Nedbank","TymeBank","Discovery Bank","African Bank","Investec"]],
+EG:["EGP","Egyptian Pound","E£",50,["National Bank of Egypt","Banque Misr","CIB","QNB Alahli","AlexBank","ADIB Egypt"]],
+MA:["MAD","Moroccan Dirham","د.م.",10,["Attijariwafa Bank","Banque Populaire","Bank of Africa","CIH Bank","Crédit du Maroc","Société Générale Maroc"]],
+ID:["IDR","Indonesian Rupiah","Rp",16000,["Bank Central Asia (BCA)","Bank Mandiri","Bank Rakyat Indonesia (BRI)","BNI","Bank Danamon","CIMB Niaga","Bank Permata"]],
+VN:["VND","Vietnamese Dong","₫",25000,["Vietcombank","BIDV","VietinBank","Agribank","ACB","Sacombank","Techcombank"]],
+JP:["JPY","Japanese Yen","¥",150,["MUFG Bank","SMBC","Mizuho Bank","Resona Bank","Japan Post Bank"]],
+CN:["CNY","Chinese Yuan","¥",7.2,["Bank of China","ICBC","China Construction Bank","Agricultural Bank of China","Bank of Communications"]],
+IN:["INR","Indian Rupee","₹",85,["State Bank of India","HDFC Bank","ICICI Bank","Axis Bank","Kotak Mahindra Bank","Punjab National Bank"]],
+TH:["THB","Thai Baht","฿",35,["Bangkok Bank","Kasikornbank","Krung Thai Bank","Siam Commercial Bank","Krungsri","TTB"]],
+PH:["PHP","Philippine Peso","₱",57,["BDO","BPI","Metrobank","LandBank","UnionBank","Security Bank"]],
+MY:["MYR","Malaysian Ringgit","RM",4.5,["Maybank","CIMB Bank","Public Bank","RHB Bank","Hong Leong Bank","AmBank"]],
+SG:["SGD","Singapore Dollar","S$",1.3,["DBS","OCBC","UOB","Standard Chartered Singapore","Citibank Singapore"]],
+KR:["KRW","South Korean Won","₩",1400,["KB Kookmin Bank","Shinhan Bank","Woori Bank","Hana Bank","NH NongHyup Bank"]],
+HK:["HKD","Hong Kong Dollar","HK$",7.8,["HSBC Hong Kong","Bank of China Hong Kong","Hang Seng Bank","Standard Chartered Hong Kong","DBS Hong Kong"]],
+TW:["TWD","Taiwan Dollar","NT$",32,["CTBC Bank","Cathay United Bank","Taipei Fubon Bank","E.SUN Bank","Mega International Commercial Bank"]],
+PK:["PKR","Pakistani Rupee","₨",280,["HBL","UBL","Meezan Bank","MCB Bank","Allied Bank","Bank Alfalah"]],
+BD:["BDT","Bangladeshi Taka","৳",120,["Dutch-Bangla Bank","BRAC Bank","City Bank","Eastern Bank","Prime Bank","Bank Asia"]],
+NP:["NPR","Nepalese Rupee","रू",135,["Nabil Bank","Global IME Bank","NIC Asia Bank","Nepal Investment Mega Bank","Himalayan Bank"]],
+LK:["LKR","Sri Lankan Rupee","Rs",300,["Bank of Ceylon","People's Bank","Commercial Bank","Sampath Bank","Hatton National Bank"]],
+AE:["AED","UAE Dirham","د.إ",3.67,["Emirates NBD","ADCB","FAB","Mashreq","Dubai Islamic Bank","RAKBANK"]],
+SA:["SAR","Saudi Riyal","﷼",3.75,["Al Rajhi Bank","Saudi National Bank","Riyad Bank","Bank Albilad","Arab National Bank"]],
+QA:["QAR","Qatari Riyal","﷼",3.64,["Qatar National Bank","Doha Bank","Commercial Bank","QIB","Dukhan Bank"]],
+TR:["TRY","Turkish Lira","₺",40,["Ziraat Bank","Garanti BBVA","İşbank","Akbank","Yapı Kredi","QNB Finansbank"]],
+BR:["BRL","Brazilian Real","R$",5,["Nubank","Itaú","Bradesco","Banco do Brasil","Caixa Econômica Federal","Santander","Banco Inter","C6 Bank","PicPay","Mercado Pago"]],
+AR:["ARS","Argentine Peso","$",1300,["Banco Nación","BBVA Argentina","Santander Argentina","Galicia","Banco Macro"]],
+CL:["CLP","Chilean Peso","$",950,["Banco de Chile","BancoEstado","Santander Chile","BCI","Scotiabank Chile"]],
+CO:["COP","Colombian Peso","$",4200,["Bancolombia","Davivienda","Banco de Bogotá","BBVA Colombia","Banco de Occidente"]],
+PE:["PEN","Peruvian Sol","S/",3.7,["BCP","BBVA Perú","Interbank","Scotiabank Perú","Banco de la Nación"]],
+UY:["UYU","Uruguayan Peso","$",40,["Banco República","Santander Uruguay","BBVA Uruguay","Scotiabank Uruguay"]],
+PY:["PYG","Paraguayan Guarani","₲",8000,["Banco Nacional de Fomento","Banco Continental","Banco Itaú Paraguay","Sudameris Bank"]],
+BO:["BOB","Bolivian Boliviano","Bs",7,["Banco Nacional de Bolivia","Banco Mercantil Santa Cruz","Banco Unión","Banco Bisa"]],
+EC:["USD","US Dollar","$",1,["Banco Pichincha","Banco Guayaquil","Produbanco","Banco Bolivariano"]],
+GY:["GYD","Guyanese Dollar","$",210,["Republic Bank Guyana","Guyana Bank for Trade and Industry","Demerara Bank","Citizens Bank Guyana"]],
+SR:["SRD","Surinamese Dollar","$",35,["De Surinaamsche Bank","Republic Bank Suriname","Hakrinbank"]],
+VE:["VES","Venezuelan Bolívar","Bs.",100,["Banco de Venezuela","Banesco","BBVA Provincial","Mercantil Banco Universal"]],
+GB:["GBP","British Pound","£",0.78,["Barclays","HSBC UK","Lloyds Bank","NatWest","Santander UK","Halifax","Monzo","Revolut"]],
+DE:["EUR","Euro","€",0.86,["Deutsche Bank","Commerzbank","DKB","ING Germany","N26"]],
+FR:["EUR","Euro","€",0.86,["BNP Paribas","Crédit Agricole","Société Générale","Banque Populaire","LCL"]],
+IT:["EUR","Euro","€",0.86,["UniCredit","Intesa Sanpaolo","Banco BPM","BPER Banca","Poste Italiane"]],
+ES:["EUR","Euro","€",0.86,["Banco Santander","BBVA","CaixaBank","Sabadell","Bankinter"]],
+PT:["EUR","Euro","€",0.86,["Millennium BCP","Caixa Geral de Depósitos","Novo Banco","Santander Portugal"]],
+NL:["EUR","Euro","€",0.86,["ING","ABN AMRO","Rabobank","SNS Bank"]],
+BE:["EUR","Euro","€",0.86,["KBC","BNP Paribas Fortis","Belfius","ING Belgium"]],
+AT:["EUR","Euro","€",0.86,["Erste Bank","Raiffeisen Bank","Bank Austria","BAWAG"]],
+IE:["EUR","Euro","€",0.86,["AIB","Bank of Ireland","Permanent TSB","Revolut Ireland"]],
+GR:["EUR","Euro","€",0.86,["National Bank of Greece","Piraeus Bank","Alpha Bank","Eurobank"]],
+SE:["SEK","Swedish Krona","kr",9.5,["SEB","Swedbank","Handelsbanken","Nordea"]],
+NO:["NOK","Norwegian Krone","kr",10.5,["DNB","Nordea Norway","SpareBank 1","Handelsbanken Norway"]],
+DK:["DKK","Danish Krone","kr",6.4,["Danske Bank","Jyske Bank","Sydbank","Nordea Denmark"]],
+CH:["CHF","Swiss Franc","CHF",0.85,["UBS","Credit Suisse","Zürcher Kantonalbank","Raiffeisen Switzerland"]],
+PL:["PLN","Polish Zloty","zł",3.7,["PKO Bank Polski","Bank Pekao","mBank","Santander Bank Polska"]],
+CZ:["CZK","Czech Koruna","Kč",21.5,["Česká spořitelna","ČSOB","Komerční banka","Air Bank"]],
+HU:["HUF","Hungarian Forint","Ft",350,["OTP Bank","K&H Bank","Erste Bank Hungary","UniCredit Hungary"]],
+RO:["RON","Romanian Leu","lei",4.4,["Banca Transilvania","BRD","BCR","Raiffeisen Bank Romania"]],
+UA:["UAH","Ukrainian Hryvnia","₴",42,["PrivatBank","Oschadbank","Raiffeisen Bank Ukraine","PUMB"]],
+US:["USD","US Dollar","$",1,["Bank of America","Chase","Wells Fargo","Citibank","U.S. Bank","Capital One"]],
+CA:["CAD","Canadian Dollar","C$",1.38,["RBC","TD Canada Trust","Scotiabank","BMO","CIBC","National Bank of Canada"]],
+AU:["AUD","Australian Dollar","A$",1.55,["Commonwealth Bank","Westpac","ANZ","NAB","Macquarie Bank"]],
+NZ:["NZD","New Zealand Dollar","NZ$",1.7,["ANZ New Zealand","ASB Bank","BNZ","Westpac New Zealand","Kiwibank"]]
+};
+
+/* COUNTRY CHANGE */
 
 function countryChanged(){
+    const code=document.getElementById("country").value;
+    const currency=document.getElementById("currency");
+    const bank=document.getElementById("bank");
+    const t=translations[currentLanguage];
 
-    const countryCode =
-        document.getElementById("country").value;
+    currency.innerHTML=`<option value="">${t.selectCurrency}</option>`;
+    bank.innerHTML=`<option value="">${t.selectBank}</option>`;
 
-    const currency =
-        document.getElementById("currency");
-
-    const bank =
-        document.getElementById("bank");
-
-    currency.innerHTML =
-        '<option value="">-- Select Currency --</option>';
-
-    bank.innerHTML =
-        '<option value="">-- Select Bank --</option>';
-
-    if(!countryCode){
+    if(!code){
         updateConversion();
         return;
     }
 
-    const data = countries[countryCode];
+    const data=countries[code];
 
-    /* Add currency */
-
-    const option = document.createElement("option");
-
-    option.value = data.currency;
-
-    option.textContent =
-        data.symbol + " " +
-        data.currency + " — " +
-        data.name;
-
-    option.selected = true;
-
+    const option=document.createElement("option");
+    option.value=data[0];
+    option.textContent=data[2]+" "+data[0]+" — "+data[1];
+    option.selected=true;
     currency.appendChild(option);
 
-
-    /* Add banks */
-
-    data.banks.forEach(function(bankName){
-
-        const bankOption =
-            document.createElement("option");
-
-        bankOption.value = bankName;
-
-        bankOption.textContent = bankName;
-
-        bank.appendChild(bankOption);
-
+    data[4].forEach(name=>{
+        const item=document.createElement("option");
+        item.value=name;
+        item.textContent=name;
+        bank.appendChild(item);
     });
 
     updateConversion();
 }
 
-
-/* ========================================
-   CONVERSION
-======================================== */
+/* CONVERSION */
 
 function updateConversion(){
+    const code=document.getElementById("country").value;
+    const amount=parseFloat(document.getElementById("amount").value);
+    const rateText=document.getElementById("rateText");
+    const receiveText=document.getElementById("receiveText");
+    const t=translations[currentLanguage];
 
-    const countryCode =
-        document.getElementById("country").value;
-
-    const amount =
-        parseFloat(
-            document.getElementById("amount").value
-        );
-
-    const rateText =
-        document.getElementById("rateText");
-
-    const receiveText =
-        document.getElementById("receiveText");
-
-    if(!countryCode){
-
-        rateText.textContent =
-            "Select a country and currency";
-
-        receiveText.textContent =
-            "Recipient receives: —";
-
+    if(!code){
+        rateText.textContent=t.rate;
+        receiveText.textContent=t.receive+" —";
         return;
     }
 
-    const data = countries[countryCode];
+    const data=countries[code];
 
-    rateText.textContent =
-        "Exchange rate: 1 USD = " +
-        data.rate.toLocaleString() +
-        " " +
-        data.currency;
+    rateText.textContent=
+        t.exchange+" 1 USD = "+
+        data[3].toLocaleString()+" "+data[0];
 
-    if(isNaN(amount) || amount <= 0){
-
-        receiveText.textContent =
-            "Recipient receives: —";
-
+    if(isNaN(amount)||amount<=0){
+        receiveText.textContent=t.receive+" —";
         return;
     }
 
-    const converted =
-        amount * data.rate;
+    const converted=amount*data[3];
 
-    receiveText.textContent =
-        "Recipient receives: " +
-        data.symbol +
-        converted.toLocaleString(
-            undefined,
-            {
-                minimumFractionDigits:2,
-                maximumFractionDigits:2
-            }
-        ) +
-        " " +
-        data.currency;
+    receiveText.textContent=
+        t.receive+" "+data[2]+
+        converted.toLocaleString(undefined,{
+            minimumFractionDigits:2,
+            maximumFractionDigits:2
+        })+" "+data[0];
 }
 
-
-/* ========================================
-   CONTINUE
-======================================== */
+/* CONTINUE TRANSFER */
 
 function continueTransfer(){
+    const recipient=document.getElementById("recipient").value.trim();
+    const account=document.getElementById("account").value.trim();
+    const code=document.getElementById("country").value;
+    const currency=document.getElementById("currency").value;
+    const bank=document.getElementById("bank").value;
+    const amount=parseFloat(document.getElementById("amount").value);
+    const t=translations[currentLanguage];
 
-    const recipient =
-        document.getElementById("recipient").value.trim();
-
-    const account =
-        document.getElementById("account").value.trim();
-
-    const countryCode =
-        document.getElementById("country").value;
-
-    const currency =
-        document.getElementById("currency").value;
-
-    const bank =
-        document.getElementById("bank").value;
-
-    const amount =
-        document.getElementById("amount").value;
-
-    if(
-        !recipient ||
-        !account ||
-        !countryCode ||
-        !currency ||
-        !bank ||
-        !amount
-    ){
-
-        alert("Please complete all transfer details.");
-
+    if(!recipient||!account||!code||!currency||!bank||!amount||amount<=0){
+        alert(t.alert);
         return;
     }
 
-    const data = countries[countryCode];
+    const data=countries[code];
+    const converted=amount*data[3];
 
-    const converted =
-        parseFloat(amount) * data.rate;
+    localStorage.setItem("recipient",recipient);
+    localStorage.setItem("account",account);
+    localStorage.setItem("bank",bank);
+    localStorage.setItem("country",document.getElementById("country").selectedOptions[0].text);
+    localStorage.setItem("currency",data[0]);
+    localStorage.setItem("currencyName",data[1]);
+    localStorage.setItem("currencySymbol",data[2]);
+    localStorage.setItem("exchangeRate",data[3]);
+    localStorage.setItem("amount",amount);
+    localStorage.setItem("localAmount",converted);
 
-
-    localStorage.setItem(
-        "recipient",
-        recipient
-    );
-
-    localStorage.setItem(
-        "account",
-        account
-    );
-
-    localStorage.setItem(
-        "bank",
-        bank
-    );
-
-    localStorage.setItem(
-        "country",
-        document.getElementById("country")
-        .selectedOptions[0].text
-    );
-
-    localStorage.setItem(
-        "currency",
-        data.currency
-    );
-
-    localStorage.setItem(
-        "currencyName",
-        data.name
-    );
-
-    localStorage.setItem(
-        "currencySymbol",
-        data.symbol
-    );
-
-    localStorage.setItem(
-        "exchangeRate",
-        data.rate
-    );
-
-    localStorage.setItem(
-        "amount",
-        amount
-    );
-
-    localStorage.setItem(
-        "localAmount",
-        converted
-    );
-
-
-    window.location.href =
-        "confirm.html";
+    window.location.href="confirm.html";
 }
+
+/* START LANGUAGE */
+
+changeLanguage(detectLanguage());
 
 </script>
 
