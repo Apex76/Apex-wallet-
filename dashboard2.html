@@ -20,9 +20,7 @@ body {
     color: #17243b;
 }
 
-a {
-    text-decoration: none;
-}
+a { text-decoration: none; }
 
 .app {
     width: 100%;
@@ -33,8 +31,6 @@ a {
     overflow: hidden;
     padding-bottom: 85px;
 }
-
-/* DARK BANKING PANEL */
 
 .bank-panel {
     background: #101a39;
@@ -47,7 +43,7 @@ a {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 28px;
+    margin-bottom: 20px;
 }
 
 .user-info {
@@ -90,7 +86,25 @@ a {
     cursor: pointer;
 }
 
-/* BLUE BALANCE CARD */
+.language-box {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 18px;
+}
+
+.language-box select {
+    padding: 8px 10px;
+    border: 1px solid #65718e;
+    border-radius: 8px;
+    background: #202c4d;
+    color: white;
+    font-size: 12px;
+    outline: none;
+}
+
+/* BALANCE CARD */
 
 .balance-card {
     background: linear-gradient(120deg, #079bdc, #0874c9);
@@ -167,15 +181,8 @@ a {
     font-size: 11px;
 }
 
-.status {
-    color: #c5ffb9;
-}
-
-.updated {
-    color: rgba(255,255,255,.85);
-}
-
-/* ACCOUNT DOTS */
+.status { color: #c5ffb9; }
+.updated { color: rgba(255,255,255,.85); }
 
 .account-dots {
     display: flex;
@@ -191,9 +198,7 @@ a {
     border-radius: 50%;
 }
 
-.account-dots span:first-child {
-    background: white;
-}
+.account-dots span:first-child { background: white; }
 
 .swipe-text {
     text-align: center;
@@ -201,8 +206,6 @@ a {
     font-size: 12px;
     margin-bottom: 26px;
 }
-
-/* MAIN ACTIONS */
 
 .main-actions {
     display: grid;
@@ -241,8 +244,6 @@ a {
     font-weight: bold;
 }
 
-/* QUICK TRANSFER */
-
 .quick-section {
     padding: 25px 22px 20px;
     background: #f3f5f2;
@@ -272,9 +273,7 @@ a {
     padding-bottom: 12px;
 }
 
-.quick-list::-webkit-scrollbar {
-    display: none;
-}
+.quick-list::-webkit-scrollbar { display: none; }
 
 .quick-person {
     min-width: 65px;
@@ -295,8 +294,6 @@ a {
     font-size: 18px;
 }
 
-/* RECENT ACTIVITY */
-
 .transactions-section {
     margin: 5px 18px 20px;
     background: white;
@@ -304,9 +301,7 @@ a {
     padding: 20px;
 }
 
-.transactions-section .section-heading {
-    margin-bottom: 12px;
-}
+.transactions-section .section-heading { margin-bottom: 12px; }
 
 .transaction {
     display: grid;
@@ -318,9 +313,7 @@ a {
     font-size: 10px;
 }
 
-.transaction:last-child {
-    border-bottom: none;
-}
+.transaction:last-child { border-bottom: none; }
 
 .transaction-head {
     color: #9aa4b3;
@@ -329,15 +322,8 @@ a {
     text-transform: uppercase;
 }
 
-.credit {
-    color: #16975b;
-    font-weight: bold;
-}
-
-.debit {
-    color: #dc4545;
-    font-weight: bold;
-}
+.credit { color: #16975b; font-weight: bold; }
+.debit { color: #dc4545; font-weight: bold; }
 
 .empty {
     text-align: center;
@@ -345,8 +331,6 @@ a {
     color: #929daf;
     font-size: 12px;
 }
-
-/* BOTTOM NAVIGATION */
 
 .bottom-nav {
     position: fixed;
@@ -376,13 +360,9 @@ a {
     height: 65px;
 }
 
-.nav-item i {
-    font-size: 19px;
-}
+.nav-item i { font-size: 19px; }
 
-.nav-item.active {
-    color: white;
-}
+.nav-item.active { color: white; }
 
 .nav-item.active .nav-icon {
     background: #078bd1;
@@ -399,8 +379,18 @@ a {
     height: 35px;
 }
 
-.nav-item.active .nav-icon i {
-    font-size: 20px;
+.nav-item.active .nav-icon i { font-size: 20px; }
+
+body.rtl .bank-panel,
+body.rtl .quick-section,
+body.rtl .transactions-section {
+    direction: rtl;
+}
+
+body.rtl .greeting,
+body.rtl .section-heading,
+body.rtl .transaction {
+    direction: rtl;
 }
 
 @media(max-width: 360px) {
@@ -409,9 +399,7 @@ a {
         padding-right: 15px;
     }
 
-    .balance-card {
-        padding: 19px 14px;
-    }
+    .balance-card { padding: 19px 14px; }
 
     .action-circle {
         width: 56px;
@@ -419,9 +407,7 @@ a {
         font-size: 20px;
     }
 
-    .main-action span:last-child {
-        font-size: 10px;
-    }
+    .main-action span:last-child { font-size: 10px; }
 }
 </style>
 </head>
@@ -429,8 +415,6 @@ a {
 <body>
 
 <div class="app">
-
-    <!-- BANKING PANEL -->
 
     <div class="bank-panel">
 
@@ -442,7 +426,7 @@ a {
                      alt="Profile">
 
                 <div class="greeting">
-                    <small>Good Afternoon 👋</small>
+                    <small data-i18n="greeting">Good Afternoon 👋</small>
                     <h2 id="welcomeName">Loading...</h2>
                 </div>
             </div>
@@ -460,24 +444,36 @@ a {
 
         </div>
 
+        <div class="language-box">
+            <span>🌐</span>
+            <select id="languageSelect" aria-label="Choose language">
+                <option value="en">🇬🇧 English</option>
+                <option value="pt">🇧🇷 Português</option>
+                <option value="fr">🇫🇷 Français</option>
+                <option value="es">🇪🇸 Español</option>
+                <option value="de">🇩🇪 Deutsch</option>
+                <option value="ar">🇸🇦 العربية</option>
+                <option value="zh">🇨🇳 中文</option>
+            </select>
+        </div>
 
         <div class="balance-card">
 
             <div class="card-top">
-
                 <div>
                     <div class="bank-name">APEX WALLET</div>
                     <div class="account-holder" id="cardHolderName">USER</div>
                 </div>
 
                 <div class="account-number">
-                    Wallet Account
+                    <span data-i18n="walletAccount">Wallet Account</span>
                     <strong>•••• 0000</strong>
                 </div>
-
             </div>
 
-            <div class="balance-label">Available Balance</div>
+            <div class="balance-label" data-i18n="availableBalance">
+                Available Balance
+            </div>
 
             <div class="balance-row">
                 <div class="balance-number" id="balance">$0.00</div>
@@ -490,23 +486,24 @@ a {
             </div>
 
             <div class="card-bottom">
-                <span class="status">● Active</span>
-                <span class="updated">Last updated: <span id="lastUpdated">Just now</span></span>
+                <span class="status" data-i18n="active">● Active</span>
+                <span class="updated">
+                    <span data-i18n="lastUpdated">Last updated:</span>
+                    <span id="lastUpdated">Just now</span>
+                </span>
             </div>
 
         </div>
-
 
         <div class="account-dots">
             <span></span>
             <span></span>
         </div>
 
-        <div class="swipe-text">
+        <div class="swipe-text" data-i18n="walletDescription">
             <i class="fa-solid fa-hand-pointer"></i>
             Your APEX Wallet account
         </div>
-
 
         <div class="main-actions">
 
@@ -515,14 +512,14 @@ a {
                 <span class="action-circle yellow">
                     <i class="fa-solid fa-plus"></i>
                 </span>
-                <span>Top Up</span>
+                <span data-i18n="topUp">Top Up</span>
             </button>
 
             <a href="transfer.html" class="main-action">
                 <span class="action-circle">
                     <i class="fa-solid fa-paper-plane"></i>
                 </span>
-                <span>Send</span>
+                <span data-i18n="send">Send</span>
             </a>
 
             <button class="main-action" type="button"
@@ -530,28 +527,28 @@ a {
                 <span class="action-circle">
                     <i class="fa-solid fa-arrow-down"></i>
                 </span>
-                <span>Receive</span>
+                <span data-i18n="receive">Receive</span>
             </button>
 
             <a href="settings.html" class="main-action">
                 <span class="action-circle">
                     <i class="fa-solid fa-grip"></i>
                 </span>
-                <span>More</span>
+                <span data-i18n="more">More</span>
             </a>
 
         </div>
 
     </div>
 
-
-    <!-- QUICK TRANSFER -->
-
     <section class="quick-section">
 
         <div class="section-heading">
-            <h3>Quick Transfer</h3>
-            <a href="transfer.html">View All <i class="fa-solid fa-chevron-right"></i></a>
+            <h3 data-i18n="quickTransfer">Quick Transfer</h3>
+            <a href="transfer.html">
+                <span data-i18n="viewAll">View All</span>
+                <i class="fa-solid fa-chevron-right"></i>
+            </a>
         </div>
 
         <div class="quick-list">
@@ -560,59 +557,55 @@ a {
                 <div class="quick-avatar">
                     <i class="fa-solid fa-user"></i>
                 </div>
-                Transfer
+                <span data-i18n="transfer">Transfer</span>
             </a>
 
             <a href="history.html" class="quick-person">
                 <div class="quick-avatar">
                     <i class="fa-solid fa-clock-rotate-left"></i>
                 </div>
-                Activity
+                <span data-i18n="activity">Activity</span>
             </a>
 
             <a href="settings.html" class="quick-person">
                 <div class="quick-avatar">
                     <i class="fa-solid fa-gear"></i>
                 </div>
-                Settings
+                <span data-i18n="settings">Settings</span>
             </a>
 
             <a href="history.html" class="quick-person">
                 <div class="quick-avatar">
                     <i class="fa-solid fa-receipt"></i>
                 </div>
-                Records
+                <span data-i18n="records">Records</span>
             </a>
 
         </div>
 
     </section>
 
-
-    <!-- RECENT TRANSACTIONS -->
-
     <section class="transactions-section">
 
         <div class="section-heading">
-            <h3>Recent Activity</h3>
-            <a href="history.html">View All</a>
+            <h3 data-i18n="recentActivity">Recent Activity</h3>
+            <a href="history.html" data-i18n="viewAll">View All</a>
         </div>
 
         <div class="transaction transaction-head">
-            <div>Type</div>
-            <div>Description</div>
-            <div>Amount</div>
-            <div>Date</div>
+            <div data-i18n="type">Type</div>
+            <div data-i18n="description">Description</div>
+            <div data-i18n="amount">Amount</div>
+            <div data-i18n="date">Date</div>
         </div>
 
         <div id="recentTransactions">
-            <div class="empty">Loading transactions...</div>
+            <div class="empty" data-i18n="loadingTransactions">
+                Loading transactions...
+            </div>
         </div>
 
     </section>
-
-
-    <!-- BOTTOM NAVIGATION -->
 
     <nav class="bottom-nav">
 
@@ -620,35 +613,35 @@ a {
             <span class="nav-icon">
                 <i class="fa-solid fa-chart-line"></i>
             </span>
-            <span>Activity</span>
+            <span data-i18n="activity">Activity</span>
         </a>
 
         <a href="transfer.html" class="nav-item">
             <span class="nav-icon">
                 <i class="fa-solid fa-paper-plane"></i>
             </span>
-            <span>Transfer</span>
+            <span data-i18n="transfer">Transfer</span>
         </a>
 
         <a href="dashboard2.html" class="nav-item active">
             <span class="nav-icon">
                 <i class="fa-solid fa-house"></i>
             </span>
-            <span>Home</span>
+            <span data-i18n="home">Home</span>
         </a>
 
         <a href="settings.html" class="nav-item">
             <span class="nav-icon">
                 <i class="fa-solid fa-credit-card"></i>
             </span>
-            <span>Cards</span>
+            <span data-i18n="cards">Cards</span>
         </a>
 
         <a href="settings.html" class="nav-item">
             <span class="nav-icon">
                 <i class="fa-solid fa-user"></i>
             </span>
-            <span>Profile</span>
+            <span data-i18n="profile">Profile</span>
         </a>
 
     </nav>
@@ -657,6 +650,9 @@ a {
 
 
 <script>
+
+/* BALANCE VISIBILITY */
+
 let balanceHidden = false;
 let actualBalance = "$0.00";
 
@@ -676,6 +672,312 @@ function toggleBalance() {
 function showComingSoon(feature) {
     alert(feature + " feature is not available yet.");
 }
+
+
+/* LANGUAGE SYSTEM */
+
+const translations = {
+
+en:{
+greeting:"Good Afternoon 👋",
+walletAccount:"Wallet Account",
+availableBalance:"Available Balance",
+active:"● Active",
+lastUpdated:"Last updated:",
+walletDescription:"Your APEX Wallet account",
+topUp:"Top Up",
+send:"Send",
+receive:"Receive",
+more:"More",
+quickTransfer:"Quick Transfer",
+viewAll:"View All",
+transfer:"Transfer",
+activity:"Activity",
+settings:"Settings",
+records:"Records",
+recentActivity:"Recent Activity",
+type:"Type",
+description:"Description",
+amount:"Amount",
+date:"Date",
+loadingTransactions:"Loading transactions...",
+home:"Home",
+cards:"Cards",
+profile:"Profile",
+credit:"Credit",
+debit:"Debit",
+moneyReceived:"Money Received",
+moneySent:"Money Sent",
+noTransactions:"No recent transactions.",
+noAccount:"Your profile could not be found.",
+loadError:"Unable to load account information. Please try again."
+},
+
+pt:{
+greeting:"Boa tarde 👋",
+walletAccount:"Conta da carteira",
+availableBalance:"Saldo disponível",
+active:"● Ativa",
+lastUpdated:"Última atualização:",
+walletDescription:"Sua conta APEX Wallet",
+topUp:"Adicionar",
+send:"Enviar",
+receive:"Receber",
+more:"Mais",
+quickTransfer:"Transferência rápida",
+viewAll:"Ver tudo",
+transfer:"Transferir",
+activity:"Atividade",
+settings:"Configurações",
+records:"Registros",
+recentActivity:"Atividade recente",
+type:"Tipo",
+description:"Descrição",
+amount:"Valor",
+date:"Data",
+loadingTransactions:"Carregando transações...",
+home:"Início",
+cards:"Cartões",
+profile:"Perfil",
+credit:"Crédito",
+debit:"Débito",
+moneyReceived:"Dinheiro recebido",
+moneySent:"Dinheiro enviado",
+noTransactions:"Nenhuma transação recente.",
+noAccount:"Seu perfil não foi encontrado.",
+loadError:"Não foi possível carregar os dados da conta."
+},
+
+fr:{
+greeting:"Bon après-midi 👋",
+walletAccount:"Compte portefeuille",
+availableBalance:"Solde disponible",
+active:"● Actif",
+lastUpdated:"Dernière mise à jour :",
+walletDescription:"Votre compte APEX Wallet",
+topUp:"Recharger",
+send:"Envoyer",
+receive:"Recevoir",
+more:"Plus",
+quickTransfer:"Transfert rapide",
+viewAll:"Voir tout",
+transfer:"Transférer",
+activity:"Activité",
+settings:"Paramètres",
+records:"Historique",
+recentActivity:"Activité récente",
+type:"Type",
+description:"Description",
+amount:"Montant",
+date:"Date",
+loadingTransactions:"Chargement des transactions...",
+home:"Accueil",
+cards:"Cartes",
+profile:"Profil",
+credit:"Crédit",
+debit:"Débit",
+moneyReceived:"Argent reçu",
+moneySent:"Argent envoyé",
+noTransactions:"Aucune transaction récente.",
+noAccount:"Votre profil est introuvable.",
+loadError:"Impossible de charger les informations du compte."
+},
+
+es:{
+greeting:"Buenas tardes 👋",
+walletAccount:"Cuenta de billetera",
+availableBalance:"Saldo disponible",
+active:"● Activa",
+lastUpdated:"Última actualización:",
+walletDescription:"Tu cuenta APEX Wallet",
+topUp:"Recargar",
+send:"Enviar",
+receive:"Recibir",
+more:"Más",
+quickTransfer:"Transferencia rápida",
+viewAll:"Ver todo",
+transfer:"Transferir",
+activity:"Actividad",
+settings:"Configuración",
+records:"Registros",
+recentActivity:"Actividad reciente",
+type:"Tipo",
+description:"Descripción",
+amount:"Cantidad",
+date:"Fecha",
+loadingTransactions:"Cargando transacciones...",
+home:"Inicio",
+cards:"Tarjetas",
+profile:"Perfil",
+credit:"Crédito",
+debit:"Débito",
+moneyReceived:"Dinero recibido",
+moneySent:"Dinero enviado",
+noTransactions:"No hay transacciones recientes.",
+noAccount:"No se encontró tu perfil.",
+loadError:"No se pudo cargar la información de la cuenta."
+},
+
+de:{
+greeting:"Guten Nachmittag 👋",
+walletAccount:"Wallet-Konto",
+availableBalance:"Verfügbares Guthaben",
+active:"● Aktiv",
+lastUpdated:"Zuletzt aktualisiert:",
+walletDescription:"Dein APEX Wallet-Konto",
+topUp:"Aufladen",
+send:"Senden",
+receive:"Empfangen",
+more:"Mehr",
+quickTransfer:"Schnellüberweisung",
+viewAll:"Alle anzeigen",
+transfer:"Überweisen",
+activity:"Aktivität",
+settings:"Einstellungen",
+records:"Verlauf",
+recentActivity:"Letzte Aktivitäten",
+type:"Typ",
+description:"Beschreibung",
+amount:"Betrag",
+date:"Datum",
+loadingTransactions:"Transaktionen werden geladen...",
+home:"Startseite",
+cards:"Karten",
+profile:"Profil",
+credit:"Gutschrift",
+debit:"Lastschrift",
+moneyReceived:"Geld erhalten",
+moneySent:"Geld gesendet",
+noTransactions:"Keine aktuellen Transaktionen.",
+noAccount:"Dein Profil wurde nicht gefunden.",
+loadError:"Kontoinformationen konnten nicht geladen werden."
+},
+
+ar:{
+greeting:"مساء الخير 👋",
+walletAccount:"حساب المحفظة",
+availableBalance:"الرصيد المتاح",
+active:"● نشط",
+lastUpdated:"آخر تحديث:",
+walletDescription:"حساب APEX Wallet الخاص بك",
+topUp:"إضافة رصيد",
+send:"إرسال",
+receive:"استلام",
+more:"المزيد",
+quickTransfer:"تحويل سريع",
+viewAll:"عرض الكل",
+transfer:"تحويل",
+activity:"النشاط",
+settings:"الإعدادات",
+records:"السجلات",
+recentActivity:"النشاط الأخير",
+type:"النوع",
+description:"الوصف",
+amount:"المبلغ",
+date:"التاريخ",
+loadingTransactions:"جارٍ تحميل المعاملات...",
+home:"الرئيسية",
+cards:"البطاقات",
+profile:"الملف الشخصي",
+credit:"إيداع",
+debit:"خصم",
+moneyReceived:"أموال مستلمة",
+moneySent:"أموال مرسلة",
+noTransactions:"لا توجد معاملات حديثة.",
+noAccount:"لم يتم العثور على ملفك الشخصي.",
+loadError:"تعذر تحميل معلومات الحساب."
+},
+
+zh:{
+greeting:"下午好 👋",
+walletAccount:"钱包账户",
+availableBalance:"可用余额",
+active:"● 正常",
+lastUpdated:"最后更新：",
+walletDescription:"您的 APEX Wallet 账户",
+topUp:"充值",
+send:"发送",
+receive:"接收",
+more:"更多",
+quickTransfer:"快速转账",
+viewAll:"查看全部",
+transfer:"转账",
+activity:"活动",
+settings:"设置",
+records:"记录",
+recentActivity:"最近活动",
+type:"类型",
+description:"描述",
+amount:"金额",
+date:"日期",
+loadingTransactions:"正在加载交易...",
+home:"首页",
+cards:"卡片",
+profile:"个人资料",
+credit:"收入",
+debit:"支出",
+moneyReceived:"收到款项",
+moneySent:"已发送款项",
+noTransactions:"没有最近的交易。",
+noAccount:"找不到您的个人资料。",
+loadError:"无法加载账户信息，请重试。"
+}
+
+};
+
+
+function getLanguage(){
+
+    const saved = localStorage.getItem("apexLanguage");
+
+    if(saved && translations[saved]) return saved;
+
+    const browser = (navigator.language || "en").toLowerCase();
+    const code = browser.split("-")[0];
+
+    return translations[code] ? code : "en";
+}
+
+
+function applyLanguage(language){
+
+    if(!translations[language]) language = "en";
+
+    const words = translations[language];
+
+    document.documentElement.lang = language;
+    document.documentElement.dir =
+        language === "ar" ? "rtl" : "ltr";
+
+    document.body.classList.toggle("rtl", language === "ar");
+
+    document.querySelectorAll("[data-i18n]").forEach(element => {
+
+        const key = element.dataset.i18n;
+
+        if(words[key]){
+            element.textContent = words[key];
+        }
+
+    });
+
+    localStorage.setItem("apexLanguage", language);
+
+    document.getElementById("languageSelect").value = language;
+
+    window.apexWords = words;
+}
+
+
+document.getElementById("languageSelect")
+.addEventListener("change", function(){
+
+    applyLanguage(this.value);
+
+});
+
+applyLanguage(getLanguage());
+
 </script>
 
 
@@ -730,9 +1032,7 @@ function getDate(value) {
 
     if (!value) return null;
 
-    if (typeof value.toDate === "function") {
-        return value.toDate();
-    }
+    if (typeof value.toDate === "function") return value.toDate();
 
     if (value.seconds !== undefined) {
         return new Date(value.seconds * 1000);
@@ -777,14 +1077,11 @@ async function loadTransactions(user, userDocId) {
             snapshot.forEach(item => {
 
                 if (!seen.has(item.id)) {
-
                     seen.add(item.id);
-
                     transactions.push({
                         id: item.id,
                         ...item.data()
                     });
-
                 }
 
             });
@@ -804,14 +1101,12 @@ async function loadTransactions(user, userDocId) {
 
     if (transactions.length === 0) {
         output.innerHTML =
-            '<div class="empty">No recent transactions.</div>';
+            `<div class="empty">${window.apexWords.noTransactions}</div>`;
         return;
     }
 
     output.innerHTML = "";
 
-    let received = 0;
-    let sent = 0;
     let displayed = 0;
 
     transactions.forEach(transaction => {
@@ -823,28 +1118,18 @@ async function loadTransactions(user, userDocId) {
         ).toLowerCase();
 
         const isCredit = [
-            "money received",
-            "credit",
-            "received",
-            "deposit"
+            "money received", "credit", "received", "deposit"
         ].includes(type);
 
         const isDebit = [
-            "money sent",
-            "debit",
-            "transfer",
-            "sent",
-            "withdrawal"
+            "money sent", "debit", "transfer", "sent", "withdrawal"
         ].includes(type);
 
         if (!isCredit && !isDebit) return;
 
-        const amount = Math.abs(Number(transaction.amount || 0));
-
-        if (isCredit) received += amount;
-        if (isDebit) sent += amount;
-
         if (displayed >= 5) return;
+
+        const amount = Math.abs(Number(transaction.amount || 0));
 
         const date = getDate(transaction.date);
 
@@ -855,17 +1140,18 @@ async function loadTransactions(user, userDocId) {
             })
             : "—";
 
-        const row = document.createElement("div");
+        const words = window.apexWords;
 
+        const row = document.createElement("div");
         row.className = "transaction";
 
         row.innerHTML = `
             <div class="${isCredit ? "credit" : "debit"}">
-                ${isCredit ? "Credit" : "Debit"}
+                ${isCredit ? words.credit : words.debit}
             </div>
 
             <div>
-                ${isCredit ? "Money Received" : "Money Sent"}
+                ${isCredit ? words.moneyReceived : words.moneySent}
             </div>
 
             <div class="${isCredit ? "credit" : "debit"}">
@@ -877,12 +1163,14 @@ async function loadTransactions(user, userDocId) {
 
         output.appendChild(row);
         displayed++;
+
     });
 
     if (displayed === 0) {
         output.innerHTML =
-            '<div class="empty">No recent transactions.</div>';
+            `<div class="empty">${window.apexWords.noTransactions}</div>`;
     }
+
 }
 
 
@@ -906,7 +1194,7 @@ onAuthStateChanged(auth, async user => {
                 "Account not found";
 
             document.getElementById("recentTransactions").innerHTML =
-                '<div class="empty">Your profile could not be found.</div>';
+                `<div class="empty">${window.apexWords.noAccount}</div>`;
 
             return;
         }
@@ -957,7 +1245,7 @@ onAuthStateChanged(auth, async user => {
         console.error("Dashboard error:", error);
 
         document.getElementById("recentTransactions").innerHTML =
-            '<div class="empty">Unable to load account information. Please try again.</div>';
+            `<div class="empty">${window.apexWords.loadError}</div>`;
     }
 
 });
