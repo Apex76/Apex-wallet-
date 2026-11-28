@@ -85,7 +85,32 @@ body{
     color:#777;
     font-size:14px;
     margin-top:6px;
-    margin-bottom:27px;
+    margin-bottom:22px;
+}
+
+/* LANGUAGE SELECTOR */
+
+.language-box{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:8px;
+    margin-bottom:22px;
+}
+
+.language-box span{
+    font-size:18px;
+}
+
+.language-box select{
+    padding:9px 12px;
+    border:1px solid #d5dbe5;
+    border-radius:8px;
+    background:white;
+    color:#173d78;
+    font-size:13px;
+    outline:none;
+    cursor:pointer;
 }
 
 .welcome{
@@ -169,7 +194,7 @@ input:focus{
     font-weight:bold;
 }
 
-button{
+button.login-button{
     width:100%;
     padding:14px;
     background:#1f5edb;
@@ -207,6 +232,38 @@ button:disabled{
     font-size:10px;
     line-height:1.5;
 }
+
+/* ARABIC SUPPORT */
+
+body.rtl .welcome,
+body.rtl .login-text,
+body.rtl .input-group input,
+body.rtl .options,
+body.rtl .link,
+body.rtl .note{
+    direction:rtl;
+}
+
+body.rtl .input-group i{
+    left:auto;
+    right:14px;
+}
+
+body.rtl .input-group input{
+    padding:14px 42px 14px 40px;
+    text-align:right;
+}
+
+body.rtl .password-eye{
+    right:auto;
+    left:14px;
+}
+
+@media(max-width:400px){
+    .container{
+        padding:27px 20px;
+    }
+}
 </style>
 </head>
 
@@ -225,17 +282,33 @@ button:disabled{
             APEX <span>BANK</span>
         </div>
 
-        <div class="subtitle">
+        <div class="subtitle" data-i18n="subtitle">
             Secure Online Banking
         </div>
 
     </div>
 
-    <div class="welcome">
+    <!-- LANGUAGE SELECTOR -->
+
+    <div class="language-box">
+        <span>🌐</span>
+
+        <select id="languageSelect" aria-label="Choose language">
+            <option value="en">🇬🇧 English</option>
+            <option value="pt">🇧🇷 Português</option>
+            <option value="fr">🇫🇷 Français</option>
+            <option value="es">🇪🇸 Español</option>
+            <option value="de">🇩🇪 Deutsch</option>
+            <option value="ar">🇸🇦 العربية</option>
+            <option value="zh">🇨🇳 中文</option>
+        </select>
+    </div>
+
+    <div class="welcome" data-i18n="welcome">
         Welcome Back!
     </div>
 
-    <div class="login-text">
+    <div class="login-text" data-i18n="loginText">
         Login to your account
     </div>
 
@@ -249,6 +322,7 @@ button:disabled{
                 type="email"
                 id="email"
                 placeholder="Enter your email"
+                data-i18n-placeholder="emailPlaceholder"
                 autocomplete="email"
                 required
             >
@@ -263,14 +337,12 @@ button:disabled{
                 type="password"
                 id="password"
                 placeholder="Enter your password"
+                data-i18n-placeholder="passwordPlaceholder"
                 autocomplete="current-password"
                 required
             >
 
-            <span
-                class="password-eye"
-                id="passwordEye"
-            >👁</span>
+            <span class="password-eye" id="passwordEye">👁</span>
 
         </div>
 
@@ -278,10 +350,10 @@ button:disabled{
 
             <label class="remember">
                 <input type="checkbox">
-                Remember me
+                <span data-i18n="remember">Remember me</span>
             </label>
 
-            <a href="#" class="forgot">
+            <a href="#" class="forgot" data-i18n="forgot">
                 Forgot password?
             </a>
 
@@ -289,19 +361,21 @@ button:disabled{
 
         <button
             type="submit"
+            class="login-button"
             id="loginButton"
+            data-i18n="login"
         >
             Login
         </button>
 
         <div class="link">
-            Don't have an account?
-            <a href="signup.html">Sign up</a>
+            <span data-i18n="noAccount">Don't have an account?</span>
+            <a href="signup.html" data-i18n="signup">Sign up</a>
         </div>
 
     </form>
 
-    <div class="note">
+    <div class="note" data-i18n="note">
         Note: This is a virtual wallet simulation.
         It has no real-world value.
     </div>
@@ -309,36 +383,227 @@ button:disabled{
 </div>
 
 
+<!-- PASSWORD VISIBILITY -->
+
 <script>
 
 function togglePassword(){
 
-    const password =
-        document.getElementById("password");
-
-    const eye =
-        document.getElementById("passwordEye");
+    const password = document.getElementById("password");
+    const eye = document.getElementById("passwordEye");
 
     if(password.type === "password"){
-
         password.type = "text";
         eye.textContent = "🙈";
-
     }else{
-
         password.type = "password";
         eye.textContent = "👁";
-
     }
-
 }
 
-document
-.getElementById("passwordEye")
+document.getElementById("passwordEye")
 .addEventListener("click", togglePassword);
 
 </script>
 
+
+<!-- LANGUAGE SYSTEM -->
+
+<script>
+
+const translations = {
+
+en:{
+    subtitle:"Secure Online Banking",
+    welcome:"Welcome Back!",
+    loginText:"Login to your account",
+    emailPlaceholder:"Enter your email",
+    passwordPlaceholder:"Enter your password",
+    remember:"Remember me",
+    forgot:"Forgot password?",
+    login:"Login",
+    signingIn:"Signing In...",
+    noAccount:"Don't have an account?",
+    signup:"Sign up",
+    note:"Note: This is a virtual wallet simulation. It has no real-world value."
+},
+
+pt:{
+    subtitle:"Banco Online Seguro",
+    welcome:"Bem-vindo de volta!",
+    loginText:"Entre na sua conta",
+    emailPlaceholder:"Digite seu email",
+    passwordPlaceholder:"Digite sua senha",
+    remember:"Lembrar de mim",
+    forgot:"Esqueceu a senha?",
+    login:"Entrar",
+    signingIn:"Entrando...",
+    noAccount:"Não tem uma conta?",
+    signup:"Cadastre-se",
+    note:"Nota: Esta é uma simulação de carteira virtual. Não possui valor real."
+},
+
+fr:{
+    subtitle:"Services bancaires en ligne sécurisés",
+    welcome:"Bon retour !",
+    loginText:"Connectez-vous à votre compte",
+    emailPlaceholder:"Entrez votre adresse e-mail",
+    passwordPlaceholder:"Entrez votre mot de passe",
+    remember:"Se souvenir de moi",
+    forgot:"Mot de passe oublié ?",
+    login:"Connexion",
+    signingIn:"Connexion en cours...",
+    noAccount:"Vous n'avez pas de compte ?",
+    signup:"S'inscrire",
+    note:"Remarque : Ceci est une simulation de portefeuille virtuel. Il n'a aucune valeur réelle."
+},
+
+es:{
+    subtitle:"Banca en línea segura",
+    welcome:"¡Bienvenido de nuevo!",
+    loginText:"Inicia sesión en tu cuenta",
+    emailPlaceholder:"Introduce tu correo electrónico",
+    passwordPlaceholder:"Introduce tu contraseña",
+    remember:"Recordarme",
+    forgot:"¿Olvidaste tu contraseña?",
+    login:"Iniciar sesión",
+    signingIn:"Iniciando sesión...",
+    noAccount:"¿No tienes una cuenta?",
+    signup:"Registrarse",
+    note:"Nota: Esta es una simulación de billetera virtual. No tiene valor real."
+},
+
+de:{
+    subtitle:"Sicheres Online-Banking",
+    welcome:"Willkommen zurück!",
+    loginText:"Melde dich bei deinem Konto an",
+    emailPlaceholder:"E-Mail eingeben",
+    passwordPlaceholder:"Passwort eingeben",
+    remember:"Angemeldet bleiben",
+    forgot:"Passwort vergessen?",
+    login:"Anmelden",
+    signingIn:"Anmeldung läuft...",
+    noAccount:"Du hast noch kein Konto?",
+    signup:"Registrieren",
+    note:"Hinweis: Dies ist eine virtuelle Wallet-Simulation. Sie hat keinen realen Geldwert."
+},
+
+ar:{
+    subtitle:"خدمات مصرفية آمنة عبر الإنترنت",
+    welcome:"مرحباً بعودتك!",
+    loginText:"سجل الدخول إلى حسابك",
+    emailPlaceholder:"أدخل بريدك الإلكتروني",
+    passwordPlaceholder:"أدخل كلمة المرور",
+    remember:"تذكرني",
+    forgot:"هل نسيت كلمة المرور؟",
+    login:"تسجيل الدخول",
+    signingIn:"جارٍ تسجيل الدخول...",
+    noAccount:"ليس لديك حساب؟",
+    signup:"إنشاء حساب",
+    note:"ملاحظة: هذه محاكاة لمحفظة افتراضية وليس لها قيمة حقيقية."
+},
+
+zh:{
+    subtitle:"安全网上银行",
+    welcome:"欢迎回来！",
+    loginText:"登录您的账户",
+    emailPlaceholder:"输入您的电子邮箱",
+    passwordPlaceholder:"输入您的密码",
+    remember:"记住我",
+    forgot:"忘记密码？",
+    login:"登录",
+    signingIn:"正在登录...",
+    noAccount:"还没有账户？",
+    signup:"注册",
+    note:"注意：这是一个虚拟钱包模拟系统，没有实际价值。"
+}
+
+};
+
+
+function detectLanguage(){
+
+    const savedLanguage =
+        localStorage.getItem("apexLanguage");
+
+    if(savedLanguage && translations[savedLanguage]){
+        return savedLanguage;
+    }
+
+    const browserLanguage =
+        (navigator.language || "en").toLowerCase();
+
+    const languageCode =
+        browserLanguage.split("-")[0];
+
+    return translations[languageCode]
+        ? languageCode
+        : "en";
+}
+
+
+function changeLanguage(language){
+
+    if(!translations[language]){
+        language = "en";
+    }
+
+    const words = translations[language];
+
+    document.documentElement.lang = language;
+
+    document.documentElement.dir =
+        language === "ar" ? "rtl" : "ltr";
+
+    document.body.classList.toggle(
+        "rtl",
+        language === "ar"
+    );
+
+    document.querySelectorAll("[data-i18n]")
+    .forEach(element => {
+
+        const key = element.dataset.i18n;
+
+        if(words[key]){
+            element.textContent = words[key];
+        }
+
+    });
+
+    document.querySelectorAll("[data-i18n-placeholder]")
+    .forEach(element => {
+
+        const key = element.dataset.i18nPlaceholder;
+
+        if(words[key]){
+            element.placeholder = words[key];
+        }
+
+    });
+
+    localStorage.setItem("apexLanguage", language);
+
+    document.getElementById("languageSelect").value =
+        language;
+}
+
+
+const languageSelect =
+    document.getElementById("languageSelect");
+
+languageSelect.addEventListener("change", function(){
+
+    changeLanguage(this.value);
+
+});
+
+changeLanguage(detectLanguage());
+
+</script>
+
+
+<!-- FIREBASE LOGIN -->
 
 <script type="module">
 
@@ -355,7 +620,8 @@ import {
 const firebaseConfig = {
 
     apiKey:
-"AIzaSyDqpSzFzHDS-zI1gR6oP-wXWqKBfXgcX4w",
+    "AIzaSyDqpSzFzHDS-zI1gR6oP-wXWqKBfXgcX4w",
+
     authDomain:
     "apex-wallet-2.firebaseapp.com",
 
@@ -377,101 +643,73 @@ const firebaseConfig = {
 };
 
 
-const app =
-initializeApp(firebaseConfig);
-
-const auth =
-getAuth(app);
-
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
 
 const loginForm =
-document.getElementById("loginForm");
+    document.getElementById("loginForm");
 
 const loginButton =
-document.getElementById("loginButton");
+    document.getElementById("loginButton");
 
 
-loginForm.addEventListener(
-    "submit",
-    async function(e){
+loginForm.addEventListener("submit", async function(e){
 
-        e.preventDefault();
+    e.preventDefault();
 
+    const email =
+        document.getElementById("email").value.trim();
 
-        const email =
-        document
-        .getElementById("email")
-        .value
-        .trim();
+    const password =
+        document.getElementById("password").value;
 
+    loginButton.disabled = true;
 
-        const password =
-        document
-        .getElementById("password")
-        .value;
+    const language =
+        localStorage.getItem("apexLanguage") || "en";
 
+    loginButton.textContent =
+        translations[language].signingIn;
 
-        loginButton.disabled = true;
+    try{
 
-        loginButton.textContent =
-        "Signing In...";
-
-
-        try{
-
-            const result =
+        const result =
             await signInWithEmailAndPassword(
                 auth,
                 email,
                 password
             );
 
+        localStorage.setItem("loggedIn", "true");
 
-            localStorage.setItem(
-                "loggedIn",
-                "true"
-            );
+        localStorage.setItem(
+            "userEmail",
+            result.user.email || ""
+        );
 
+        localStorage.setItem(
+            "fullname",
+            result.user.displayName || "User"
+        );
 
-            localStorage.setItem(
-                "userEmail",
-                result.user.email || ""
-            );
+        window.location.href = "dashboard2.html";
 
+    }catch(error){
 
-            localStorage.setItem(
-                "fullname",
-                result.user.displayName || "User"
-            );
+        console.error("LOGIN ERROR:", error);
 
+        alert(
+            "Login failed: " + error.message
+        );
 
-            window.location.href =
-            "dashboard2.html";
+        loginButton.disabled = false;
 
-
-        }catch(error){
-
-            console.error(
-                "LOGIN ERROR:",
-                error
-            );
-
-
-            alert(
-                "Login failed: " +
-                error.message
-            );
-
-
-            loginButton.disabled = false;
-
-            loginButton.textContent =
-            "Login";
-
-        }
+        loginButton.textContent =
+            translations[language].login;
 
     }
-);
+
+});
 
 </script>
 
