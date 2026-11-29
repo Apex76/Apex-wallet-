@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>APEX Wallet</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#f3f5f2;color:#17243b}
@@ -99,7 +100,7 @@ a{text-decoration:none}
 body.rtl .bank-panel,body.rtl .quick-section,body.rtl .transactions-section,body.rtl .activity-feed{direction:rtl}
 body.rtl .greeting,body.rtl .section-heading,body.rtl .transaction{direction:rtl}
 
-/* Notifications */
+/* Notification panel */
 .notification-panel{display:none;position:fixed;top:78px;right:max(12px,calc((100vw - 500px)/2));width:min(360px,calc(100vw - 24px));max-height:min(70vh,520px);overflow:auto;background:#fff;color:#17243b;border-radius:16px;box-shadow:0 10px 35px rgba(0,0,0,.25);z-index:300;padding:16px}
 .notification-panel.show{display:block}
 .notification-panel-header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:12px;border-bottom:1px solid #edf0f5}
@@ -113,6 +114,7 @@ body.rtl .greeting,body.rtl .section-heading,body.rtl .transaction{direction:rtl
 .notification-item p{font-size:12px;color:#58647a;line-height:1.45}
 .notification-item small{display:block;color:#929daf;font-size:10px;margin-top:7px}
 .notification-empty{padding:25px 8px;text-align:center;color:#929daf;font-size:12px}
+
 @media(max-width:360px){
 .bank-panel{padding-left:15px;padding-right:15px}
 .balance-card{padding:19px 14px}
@@ -123,77 +125,162 @@ body.rtl .greeting,body.rtl .section-heading,body.rtl .transaction{direction:rtl
 }
 </style>
 </head>
+
 <body>
 <div class="app">
+
 <div class="bank-panel">
 <div class="topbar">
 <div class="user-info">
 <img id="profilePic" class="profile" src="https://i.imgur.com/4Z7bKQp.png" alt="Profile">
-<div class="greeting"><small id="greetingText">Good Afternoon 👋</small><h2 id="welcomeName">Loading...</h2></div>
+<div class="greeting">
+<small id="greetingText">Good Afternoon 👋</small>
+<h2 id="welcomeName">Loading...</h2>
+</div>
 </div>
 <div class="top-icons">
 <button type="button" aria-label="Theme"><i class="fa-solid fa-moon"></i></button>
-<button type="button" id="notificationBell" aria-label="Notifications" aria-expanded="false" onclick="toggleNotifications()"><i class="fa-solid fa-bell"></i><span id="unreadBadge">0</span></button>
+<button type="button" id="notificationBell" aria-label="Notifications" aria-expanded="false" onclick="toggleNotifications()">
+<i class="fa-solid fa-bell"></i>
+<span id="unreadBadge">0</span>
+</button>
 </div>
 </div>
+
 <div class="language-box">
 <span>🌐</span>
 <select id="languageSelect" aria-label="Choose language">
-<option value="en">🇬🇧 English</option><option value="pt">🇧🇷 Português</option><option value="fr">🇫🇷 Français</option><option value="es">🇪🇸 Español</option><option value="de">🇩🇪 Deutsch</option><option value="ar">🇸🇦 العربية</option><option value="zh">🇨🇳 中文</option>
+<option value="en">🇬🇧 English</option>
+<option value="pt">🇧🇷 Português</option>
+<option value="fr">🇫🇷 Français</option>
+<option value="es">🇪🇸 Español</option>
+<option value="de">🇩🇪 Deutsch</option>
+<option value="ar">🇸🇦 العربية</option>
+<option value="zh">🇨🇳 中文</option>
 </select>
 </div>
+
 <div class="balance-card">
 <div class="card-top">
-<div><div class="bank-name">APEX WALLET</div><div class="account-holder" id="cardHolderName">USER</div></div>
-<div class="account-number"><span>🇺🇸 US Account</span><strong id="usaAccount">Loading...</strong></div>
+<div>
+<div class="bank-name">APEX WALLET</div>
+<div class="account-holder" id="cardHolderName">USER</div>
 </div>
+<div class="account-number">
+<span>🇺🇸 US Account</span>
+<strong id="usaAccount">Loading...</strong>
+</div>
+</div>
+
 <div class="balance-label">Available Balance</div>
 <div class="balance-row">
 <select id="currencySelect" class="currency-select" aria-label="Display currency"></select>
 <div class="balance-number" id="balance">$0.00</div>
-<button class="eye-button" id="eyeButton" type="button" onclick="toggleBalance()" aria-label="Hide balance"><i class="fa-solid fa-eye"></i></button>
+<button class="eye-button" id="eyeButton" type="button" onclick="toggleBalance()" aria-label="Hide balance">
+<i class="fa-solid fa-eye"></i>
+</button>
 </div>
-<div class="card-bottom"><span class="status">● Active</span><span class="updated">Last updated: <span id="lastUpdated">Just now</span></span></div>
+
+<div class="card-bottom">
+<span class="status">● Active</span>
+<span class="updated">Last updated: <span id="lastUpdated">Just now</span></span>
 </div>
+</div>
+
 <div class="account-dots"><span></span><span></span></div>
 <div class="swipe-text"><i class="fa-solid fa-hand-pointer"></i> Your APEX Wallet account</div>
+
 <div class="main-actions">
-<button class="main-action" type="button" onclick="openTopUp()"><span class="action-circle yellow"><i class="fa-solid fa-plus"></i></span><span>Top Up</span></button>
-<a href="transfer.html" class="main-action"><span class="action-circle"><i class="fa-solid fa-paper-plane"></i></span><span>Send</span></a>
-<button class="main-action" type="button" onclick="openReceive()"><span class="action-circle"><i class="fa-solid fa-arrow-down"></i></span><span>Receive</span></button>
-<a href="settings.html" class="main-action"><span class="action-circle"><i class="fa-solid fa-grip"></i></span><span>More</span></a>
+<button class="main-action" type="button" onclick="openTopUp()">
+<span class="action-circle yellow"><i class="fa-solid fa-plus"></i></span>
+<span>Top Up</span>
+</button>
+
+<a href="transfer.html" class="main-action">
+<span class="action-circle"><i class="fa-solid fa-paper-plane"></i></span>
+<span>Send</span>
+</a>
+
+<button class="main-action" type="button" onclick="openReceive()">
+<span class="action-circle"><i class="fa-solid fa-arrow-down"></i></span>
+<span>Receive</span>
+</button>
+
+<a href="settings.html" class="main-action">
+<span class="action-circle"><i class="fa-solid fa-grip"></i></span>
+<span>More</span>
+</a>
 </div>
 </div>
+
 <section class="quick-section">
-<div class="section-heading"><h3>Quick Transfer</h3><a href="transfer.html">View All <i class="fa-solid fa-chevron-right"></i></a></div>
+<div class="section-heading">
+<h3>Quick Transfer</h3>
+<a href="transfer.html">View All <i class="fa-solid fa-chevron-right"></i></a>
+</div>
 <div class="quick-list">
-<a href="transfer.html" class="quick-person"><div class="quick-avatar"><i class="fa-solid fa-user"></i></div><span>Transfer</span></a>
-<a href="history.html" class="quick-person"><div class="quick-avatar"><i class="fa-solid fa-clock-rotate-left"></i></div><span>Activity</span></a>
-<a href="settings.html" class="quick-person"><div class="quick-avatar"><i class="fa-solid fa-gear"></i></div><span>Settings</span></a>
-<a href="history.html" class="quick-person"><div class="quick-avatar"><i class="fa-solid fa-receipt"></i></div><span>Records</span></a>
+<a href="transfer.html" class="quick-person">
+<div class="quick-avatar"><i class="fa-solid fa-user"></i></div>
+<span>Transfer</span>
+</a>
+<a href="history.html" class="quick-person">
+<div class="quick-avatar"><i class="fa-solid fa-clock-rotate-left"></i></div>
+<span>Activity</span>
+</a>
+<a href="settings.html" class="quick-person">
+<div class="quick-avatar"><i class="fa-solid fa-gear"></i></div>
+<span>Settings</span>
+</a>
+<a href="history.html" class="quick-person">
+<div class="quick-avatar"><i class="fa-solid fa-receipt"></i></div>
+<span>Records</span>
+</a>
 </div>
 </section>
+
 <section class="activity-feed">
-<div class="section-heading"><h3>APEX Activity</h3><span class="sample-badge"><i class="fa-solid fa-circle-info"></i> SAMPLE ACTIVITY</span></div>
+<div class="section-heading">
+<h3>APEX Activity</h3>
+<span class="sample-badge"><i class="fa-solid fa-circle-info"></i> SAMPLE ACTIVITY</span>
+</div>
 <div id="sampleActivityList"></div>
 <div class="sample-note">Demonstration messages only — not actual customer transactions.</div>
 </section>
+
 <section class="transactions-section">
-<div class="section-heading"><h3>Recent Activity</h3><a href="history.html">View All</a></div>
-<div class="transaction transaction-head"><div>Type</div><div>Description</div><div>Amount</div><div>Date</div></div>
-<div id="recentTransactions"><div class="empty">Loading transactions...</div></div>
+<div class="section-heading">
+<h3>Recent Activity</h3>
+<a href="history.html">View All</a>
+</div>
+<div class="transaction transaction-head">
+<div>Type</div><div>Description</div><div>Amount</div><div>Date</div>
+</div>
+<div id="recentTransactions">
+<div class="empty">Loading transactions...</div>
+</div>
 </section>
+
 <nav class="bottom-nav">
-<a href="history.html" class="nav-item"><span class="nav-icon"><i class="fa-solid fa-chart-line"></i></span><span>Activity</span></a>
-<a href="transfer.html" class="nav-item"><span class="nav-icon"><i class="fa-solid fa-paper-plane"></i></span><span>Transfer</span></a>
-<a href="dashboard2.html" class="nav-item active"><span class="nav-icon"><i class="fa-solid fa-house"></i></span><span>Home</span></a>
-<a href="settings.html" class="nav-item"><span class="nav-icon"><i class="fa-solid fa-credit-card"></i></span><span>Cards</span></a>
-<a href="settings.html" class="nav-item"><span class="nav-icon"><i class="fa-solid fa-user"></i></span><span>Profile</span></a>
+<a href="history.html" class="nav-item">
+<span class="nav-icon"><i class="fa-solid fa-chart-line"></i></span><span>Activity</span>
+</a>
+<a href="transfer.html" class="nav-item">
+<span class="nav-icon"><i class="fa-solid fa-paper-plane"></i></span><span>Transfer</span>
+</a>
+<a href="dashboard2.html" class="nav-item active">
+<span class="nav-icon"><i class="fa-solid fa-house"></i></span><span>Home</span>
+</a>
+<a href="settings.html" class="nav-item">
+<span class="nav-icon"><i class="fa-solid fa-credit-card"></i></span><span>Cards</span>
+</a>
+<a href="settings.html" class="nav-item">
+<span class="nav-icon"><i class="fa-solid fa-user"></i></span><span>Profile</span>
+</a>
 </nav>
 </div>
 
-<!-- In-page notifications -->
-<div class="notification-panel" id="notificationPanel" role="dialog" aria-label="Notifications" aria-modal="false">
+<!-- NOTIFICATIONS PANEL -->
+<div class="notification-panel" id="notificationPanel" role="dialog" aria-label="Notifications">
 <div class="notification-panel-header">
 <h3>Notifications</h3>
 <div class="notification-tools">
@@ -201,16 +288,22 @@ body.rtl .greeting,body.rtl .section-heading,body.rtl .transaction{direction:rtl
 <button type="button" class="close-notifications" aria-label="Close notifications" onclick="toggleNotifications()">×</button>
 </div>
 </div>
-<div id="notificationList"><div class="notification-empty">Loading notifications...</div></div>
+<div id="notificationList">
+<div class="notification-empty">Loading notifications...</div>
+</div>
 </div>
 
+<!-- TOP UP REQUEST MODAL -->
 <div class="modal" id="topUpModal">
 <div class="modal-box">
 <h3>Add money to APEX Wallet</h3>
 <label for="topUpAmount">Amount (USD)</label>
 <input id="topUpAmount" type="number" min="1" step="0.01" placeholder="Enter amount">
 <label for="topUpMethod">Payment method</label>
-<select id="topUpMethod"><option value="Bank transfer">Bank transfer</option><option value="Other payment">Other payment</option></select>
+<select id="topUpMethod">
+<option value="Bank transfer">Bank transfer</option>
+<option value="Other payment">Other payment</option>
+</select>
 <p class="modal-message">Submit a funding request. Your balance will not change until an administrator verifies and approves the payment.</p>
 <div class="modal-actions">
 <button class="cancel" type="button" onclick="closeModals()">Cancel</button>
@@ -220,6 +313,7 @@ body.rtl .greeting,body.rtl .section-heading,body.rtl .transaction{direction:rtl
 </div>
 </div>
 
+<!-- RECEIVE MODAL -->
 <div class="modal" id="receiveModal">
 <div class="modal-box">
 <h3>Receive money</h3>
@@ -230,20 +324,49 @@ body.rtl .greeting,body.rtl .section-heading,body.rtl .transaction{direction:rtl
 <button type="button" onclick="copyAccount()">Copy</button>
 </div>
 <p class="modal-message">This is an APEX wallet reference number, not a bank-issued US bank account. It cannot receive external bank transfers unless connected to a licensed banking/payment provider.</p>
-<div class="modal-actions"><button class="cancel" type="button" onclick="closeModals()">Close</button></div>
+<div class="modal-actions">
+<button class="cancel" type="button" onclick="closeModals()">Close</button>
+</div>
 <div id="receiveMessage" class="modal-message" aria-live="polite"></div>
 </div>
 </div>
 
 <script>
-let balanceHidden=false,usdBalance=0,currentCurrency="USD",currentUser=null,dbRef=null;
-let notificationUnsubscribe=null,notificationDocuments=[];
+let balanceHidden=false;
+let usdBalance=0;
+let currentCurrency="USD";
+let currentUser=null;
+let dbRef=null;
+let notificationUnsubscribe=null;
+let notificationDocuments=[];
 
 const currencyList=[
-["USD","US Dollar","$","🇺🇸"],["EUR","Euro","€","🇪🇺"],["MXN","Mexican Peso","$","🇲🇽"],["PHP","Philippine Peso","₱","🇵🇭"],["GBP","British Pound","£","🇬🇧"],["ZAR","South African Rand","R","🇿🇦"],["PEN","Peruvian Sol","S/","🇵🇪"],["BRL","Brazilian Real","R$","🇧🇷"],["BTC","Bitcoin","₿","₿"],["THB","Thai Baht","฿","🇹🇭"],["KRW","South Korean Won","₩","🇰🇷"],["CNY","Chinese Yuan","¥","🇨🇳"],["IDR","Indonesian Rupiah","Rp","🇮🇩"],["NGN","Nigerian Naira","₦","🇳🇬"],["CAD","Canadian Dollar","C$","🇨🇦"],["AUD","Australian Dollar","A$","🇦🇺"],["JPY","Japanese Yen","¥","🇯🇵"],["CHF","Swiss Franc","CHF","🇨🇭"],["AED","UAE Dirham","د.إ","🇦🇪"],["INR","Indian Rupee","₹","🇮🇳"],["SGD","Singapore Dollar","S$","🇸🇬"],["TRY","Turkish Lira","₺","🇹🇷"]
+["USD","US Dollar","$","🇺🇸"],
+["EUR","Euro","€","🇪🇺"],
+["MXN","Mexican Peso","$","🇲🇽"],
+["PHP","Philippine Peso","₱","🇵🇭"],
+["GBP","British Pound","£","🇬🇧"],
+["ZAR","South African Rand","R","🇿🇦"],
+["PEN","Peruvian Sol","S/","🇵🇪"],
+["BRL","Brazilian Real","R$","🇧🇷"],
+["BTC","Bitcoin","₿","₿"],
+["THB","Thai Baht","฿","🇹🇭"],
+["KRW","South Korean Won","₩","🇰🇷"],
+["CNY","Chinese Yuan","¥","🇨🇳"],
+["IDR","Indonesian Rupiah","Rp","🇮🇩"],
+["NGN","Nigerian Naira","₦","🇳🇬"],
+["CAD","Canadian Dollar","C$","🇨🇦"],
+["AUD","Australian Dollar","A$","🇦🇺"],
+["JPY","Japanese Yen","¥","🇯🇵"],
+["CHF","Swiss Franc","CHF","🇨🇭"],
+["AED","UAE Dirham","د.إ","🇦🇪"],
+["INR","Indian Rupee","₹","🇮🇳"],
+["SGD","Singapore Dollar","S$","🇸🇬"],
+["TRY","Turkish Lira","₺","🇹🇷"]
 ];
 
 const currencySelect=document.getElementById("currencySelect");
+
 currencyList.forEach(item=>{
 const option=document.createElement("option");
 option.value=item[0];
@@ -263,15 +386,17 @@ return "$"+Number(value||0).toLocaleString("en-US",{minimumFractionDigits:2,maxi
 
 function toggleBalance(){
 balanceHidden=!balanceHidden;
-document.getElementById("eyeButton").innerHTML=balanceHidden?'<i class="fa-solid fa-eye-slash"></i>':'<i class="fa-solid fa-eye"></i>';
+document.getElementById("eyeButton").innerHTML=balanceHidden
+?'<i class="fa-solid fa-eye-slash"></i>'
+:'<i class="fa-solid fa-eye"></i>';
 renderBalance();
 }
 
 function updateGreeting(){
 const hour=new Date().getHours();
 let greeting;
-if(hour>=5&&hour<12)greeting="Good Morning 👋";
-else if(hour>=12&&hour<17)greeting="Good Afternoon 👋";
+if(hour>=5&&hour<12) greeting="Good Morning 👋";
+else if(hour>=12&&hour<17) greeting="Good Afternoon 👋";
 else greeting="Good Evening 👋";
 document.getElementById("greetingText").textContent=greeting;
 }
@@ -280,12 +405,14 @@ setInterval(updateGreeting,60000);
 
 async function getExchangeRate(currency){
 if(currency==="USD")return 1;
+
 if(currency==="BTC"){
 const response=await fetch("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd");
 if(!response.ok)throw new Error("Bitcoin rate unavailable");
 const data=await response.json();
 return 1/data.bitcoin.usd;
 }
+
 const response=await fetch("https://api.frankfurter.dev/v1/latest?base=USD&symbols="+encodeURIComponent(currency));
 if(!response.ok)throw new Error("Exchange rate unavailable");
 const data=await response.json();
@@ -295,14 +422,29 @@ return data.rates[currency];
 
 async function renderBalance(){
 const balanceElement=document.getElementById("balance");
-if(balanceHidden){balanceElement.textContent="••••••••";return;}
-if(currentCurrency==="USD"){balanceElement.textContent=moneyUSD(usdBalance);return;}
+
+if(balanceHidden){
+balanceElement.textContent="••••••••";
+return;
+}
+
+if(currentCurrency==="USD"){
+balanceElement.textContent=moneyUSD(usdBalance);
+return;
+}
+
 balanceElement.textContent="Loading...";
+
 try{
 const rate=await getExchangeRate(currentCurrency);
 const converted=usdBalance*rate;
 const currency=currencyList.find(item=>item[0]===currentCurrency);
-balanceElement.textContent=currentCurrency==="BTC"?currency[2]+converted.toFixed(8):currency[2]+converted.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+
+if(currentCurrency==="BTC"){
+balanceElement.textContent=currency[2]+converted.toFixed(8);
+}else{
+balanceElement.textContent=currency[2]+converted.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+}
 }catch(error){
 console.error("Currency conversion error:",error);
 balanceElement.textContent="Rate unavailable";
@@ -329,11 +471,29 @@ async function submitTopUp(){
 const amount=Number(document.getElementById("topUpAmount").value);
 const method=document.getElementById("topUpMethod").value;
 const message=document.getElementById("topUpMessage");
-if(!Number.isFinite(amount)||amount<=0){message.textContent="Please enter a valid amount.";return;}
-if(!currentUser||!dbRef){message.textContent="Please wait for your account to load.";return;}
+
+if(!Number.isFinite(amount)||amount<=0){
+message.textContent="Please enter a valid amount.";
+return;
+}
+
+if(!currentUser||!dbRef){
+message.textContent="Please wait for your account to load.";
+return;
+}
+
 try{
 const {collection,addDoc,serverTimestamp}=await import("https://www.gstatic.com/firebasejs/12.2.1/firebase-firestore.js");
-await addDoc(collection(dbRef,"topUpRequests"),{userId:currentUser.uid,amount,currency:"USD",method,status:"pending",createdAt:serverTimestamp()});
+
+await addDoc(collection(dbRef,"topUpRequests"),{
+userId:currentUser.uid,
+amount:amount,
+currency:"USD",
+method:method,
+status:"pending",
+createdAt:serverTimestamp()
+});
+
 message.textContent="Your top-up request has been submitted. It is awaiting admin approval.";
 }catch(error){
 console.error("Top-up request error:",error);
@@ -353,7 +513,8 @@ document.getElementById("receiveMessage").textContent="Account reference copied.
 }
 }
 
-/* Sample activity is demonstration content only. */
+/* SAMPLE ACTIVITY FEED */
+
 const sampleActivities=[
 {name:"Michael R.",action:"successfully deposited",amount:12500,type:"deposit"},
 {name:"Sophia M.",action:"successfully withdrew",amount:85000,type:"withdrawal"},
@@ -366,49 +527,76 @@ const sampleActivities=[
 {name:"Benjamin C.",action:"completed a transfer",amount:93000,type:"transfer"},
 {name:"Isabella P.",action:"successfully deposited",amount:74000,type:"deposit"}
 ];
+
 let activityIndex=0;
 
 function renderSampleActivities(){
 const container=document.getElementById("sampleActivityList");
 const icons={deposit:"fa-arrow-down",withdrawal:"fa-arrow-up",transfer:"fa-paper-plane"};
 const labels={deposit:"Deposit",withdrawal:"Withdrawal",transfer:"Transfer"};
+
 container.innerHTML=[0,1,2].map(i=>{
 const item=sampleActivities[(activityIndex+i)%sampleActivities.length];
 const type=item.type;
-return `<div class="sample-activity"><div class="sample-icon ${type==="withdrawal"?"withdrawal":type==="transfer"?"transfer-icon":""}"><i class="fa-solid ${icons[type]}"></i></div><div class="sample-details"><h4>Sample: ${item.name} ${item.action}</h4><p>${labels[type]} · Demonstration activity</p></div><div class="sample-amount ${type==="withdrawal"?"withdrawal-amount":""}">${type==="withdrawal"?"-":"+"}$${item.amount.toLocaleString("en-US")}</div></div>`;
+return `
+<div class="sample-activity">
+<div class="sample-icon ${type==="withdrawal"?"withdrawal":type==="transfer"?"transfer-icon":""}">
+<i class="fa-solid ${icons[type]}"></i>
+</div>
+<div class="sample-details">
+<h4>Sample: ${item.name} ${item.action}</h4>
+<p>${labels[type]} · Demonstration activity</p>
+</div>
+<div class="sample-amount ${type==="withdrawal"?"withdrawal-amount":""}">
+${type==="withdrawal"?"-":"+"}$${item.amount.toLocaleString("en-US")}
+</div>
+</div>`;
 }).join("");
 }
+
 renderSampleActivities();
 setInterval(()=>{
 activityIndex=(activityIndex+1)%sampleActivities.length;
 renderSampleActivities();
 },5000);
-/* Language selector retained. */
+
+/* LANGUAGE SYSTEM */
+
 const translations={
-en:{noTransactions:"No recent transactions.",noAccount:"Your profile could not be found.",loadError:"Unable to load account information. Please try again."},
-pt:{noTransactions:"Nenhuma transação recente.",noAccount:"Seu perfil não foi encontrado.",loadError:"Não foi possível carregar os dados da conta."},
-fr:{noTransactions:"Aucune transaction récente.",noAccount:"Votre profil est introuvable.",loadError:"Impossible de charger les informations du compte."},
-es:{noTransactions:"No hay transacciones recientes.",noAccount:"No se encontró tu perfil.",loadError:"No se pudo cargar la información de la cuenta."},
-de:{noTransactions:"Keine aktuellen Transaktionen.",noAccount:"Dein Profil wurde nicht gefunden.",loadError:"Kontoinformationen konnten nicht geladen werden."},
-ar:{noTransactions:"لا توجد معاملات حديثة.",noAccount:"لم يتم العثور على ملفك الشخصي.",loadError:"تعذر تحميل معلومات الحساب."},
-zh:{noTransactions:"没有最近的交易。",noAccount:"找不到您的个人资料。",loadError:"无法加载账户信息，请重试。"}
+en:{greeting:"Good Afternoon 👋",walletAccount:"Wallet Account",availableBalance:"Available Balance",active:"● Active",lastUpdated:"Last updated:",walletDescription:"Your APEX Wallet account",topUp:"Top Up",send:"Send",receive:"Receive",more:"More",quickTransfer:"Quick Transfer",viewAll:"View All",transfer:"Transfer",activity:"Activity",settings:"Settings",records:"Records",apexActivity:"APEX Activity",sampleActivity:"SAMPLE ACTIVITY",sampleNotice:"Demonstration messages only — not actual customer transactions.",recentActivity:"Recent Activity",type:"Type",description:"Description",amount:"Amount",date:"Date",loadingTransactions:"Loading transactions...",home:"Home",cards:"Cards",profile:"Profile",credit:"Credit",debit:"Debit",moneyReceived:"Money Received",moneySent:"Money Sent",noTransactions:"No recent transactions.",noAccount:"Your profile could not be found.",loadError:"Unable to load account information. Please try again."},
+pt:{greeting:"Boa tarde 👋",walletAccount:"Conta da carteira",availableBalance:"Saldo disponível",active:"● Ativa",lastUpdated:"Última atualização:",walletDescription:"Sua conta APEX Wallet",topUp:"Adicionar",send:"Enviar",receive:"Receber",more:"Mais",quickTransfer:"Transferência rápida",viewAll:"Ver tudo",transfer:"Transferir",activity:"Atividade",settings:"Configurações",records:"Registros",apexActivity:"Atividade APEX",sampleActivity:"ATIVIDADE DE DEMONSTRAÇÃO",sampleNotice:"Mensagens de demonstração — não são transações reais.",recentActivity:"Atividade recente",type:"Tipo",description:"Descrição",amount:"Valor",date:"Data",loadingTransactions:"Carregando transações...",home:"Início",cards:"Cartões",profile:"Perfil",credit:"Crédito",debit:"Débito",moneyReceived:"Dinheiro recebido",moneySent:"Dinheiro enviado",noTransactions:"Nenhuma transação recente.",noAccount:"Seu perfil não foi encontrado.",loadError:"Não foi possível carregar os dados da conta."},
+fr:{greeting:"Bon après-midi 👋",walletAccount:"Compte portefeuille",availableBalance:"Solde disponible",active:"● Actif",lastUpdated:"Dernière mise à jour :",walletDescription:"Votre compte APEX Wallet",topUp:"Recharger",send:"Envoyer",receive:"Recevoir",more:"Plus",quickTransfer:"Transfert rapide",viewAll:"Voir tout",transfer:"Transférer",activity:"Activité",settings:"Paramètres",records:"Historique",apexActivity:"Activité APEX",sampleActivity:"ACTIVITÉ DE DÉMONSTRATION",sampleNotice:"Messages de démonstration — pas de vraies transactions.",recentActivity:"Activité récente",type:"Type",description:"Description",amount:"Montant",date:"Date",loadingTransactions:"Chargement des transactions...",home:"Accueil",cards:"Cartes",profile:"Profil",credit:"Crédit",debit:"Débit",moneyReceived:"Argent reçu",moneySent:"Argent envoyé",noTransactions:"Aucune transaction récente.",noAccount:"Votre profil est introuvable.",loadError:"Impossible de charger les informations du compte."},
+es:{greeting:"Buenas tardes 👋",walletAccount:"Cuenta de billetera",availableBalance:"Saldo disponible",active:"● Activa",lastUpdated:"Última actualización:",walletDescription:"Tu cuenta APEX Wallet",topUp:"Recargar",send:"Enviar",receive:"Recibir",more:"Más",quickTransfer:"Transferencia rápida",viewAll:"Ver todo",transfer:"Transferir",activity:"Actividad",settings:"Configuración",records:"Registros",apexActivity:"Actividad APEX",sampleActivity:"ACTIVIDAD DE DEMOSTRACIÓN",sampleNotice:"Mensajes de demostración — no son transacciones reales.",recentActivity:"Actividad reciente",type:"Tipo",description:"Descripción",amount:"Cantidad",date:"Fecha",loadingTransactions:"Cargando transacciones...",home:"Inicio",cards:"Tarjetas",profile:"Perfil",credit:"Crédito",debit:"Débito",moneyReceived:"Dinero recibido",moneySent:"Dinero enviado",noTransactions:"No hay transacciones recientes.",noAccount:"No se encontró tu perfil.",loadError:"No se pudo cargar la información de la cuenta."},
+de:{greeting:"Guten Nachmittag 👋",walletAccount:"Wallet-Konto",availableBalance:"Verfügbares Guthaben",active:"● Aktiv",lastUpdated:"Zuletzt aktualisiert:",walletDescription:"Dein APEX Wallet-Konto",topUp:"Aufladen",send:"Senden",receive:"Empfangen",more:"Mehr",quickTransfer:"Schnellüberweisung",viewAll:"Alle anzeigen",transfer:"Überweisen",activity:"Aktivität",settings:"Einstellungen",records:"Verlauf",apexActivity:"APEX Aktivität",sampleActivity:"BEISPIELAKTIVITÄT",sampleNotice:"Demonstrationsmeldungen — keine echten Transaktionen.",recentActivity:"Letzte Aktivitäten",type:"Typ",description:"Beschreibung",amount:"Betrag",date:"Datum",loadingTransactions:"Transaktionen werden geladen...",home:"Startseite",cards:"Karten",profile:"Profil",credit:"Gutschrift",debit:"Lastschrift",moneyReceived:"Geld erhalten",moneySent:"Geld gesendet",noTransactions:"Keine aktuellen Transaktionen.",noAccount:"Dein Profil wurde nicht gefunden.",loadError:"Kontoinformationen konnten nicht geladen werden."},
+ar:{greeting:"مساء الخير 👋",walletAccount:"حساب المحفظة",availableBalance:"الرصيد المتاح",active:"● نشط",lastUpdated:"آخر تحديث:",walletDescription:"حساب APEX Wallet الخاص بك",topUp:"إضافة رصيد",send:"إرسال",receive:"استلام",more:"المزيد",quickTransfer:"تحويل سريع",viewAll:"عرض الكل",transfer:"تحويل",activity:"النشاط",settings:"الإعدادات",records:"السجلات",apexActivity:"نشاط APEX",sampleActivity:"نشاط تجريبي",sampleNotice:"رسائل تجريبية فقط — ليست معاملات حقيقية.",recentActivity:"النشاط الأخير",type:"النوع",description:"الوصف",amount:"المبلغ",date:"التاريخ",loadingTransactions:"جارٍ تحميل المعاملات...",home:"الرئيسية",cards:"البطاقات",profile:"الملف الشخصي",credit:"إيداع",debit:"خصم",moneyReceived:"أموال مستلمة",moneySent:"أموال مرسلة",noTransactions:"لا توجد معاملات حديثة.",noAccount:"لم يتم العثور على ملفك الشخصي.",loadError:"تعذر تحميل معلومات الحساب."},
+zh:{greeting:"下午好 👋",walletAccount:"钱包账户",availableBalance:"可用余额",active:"● 正常",lastUpdated:"最后更新：",walletDescription:"您的 APEX Wallet 账户",topUp:"充值",send:"发送",receive:"接收",more:"更多",quickTransfer:"快速转账",viewAll:"查看全部",transfer:"转账",activity:"活动",settings:"设置",records:"记录",apexActivity:"APEX 活动",sampleActivity:"示例活动",sampleNotice:"仅供演示 — 并非真实客户交易。",recentActivity:"最近活动",type:"类型",description:"描述",amount:"金额",date:"日期",loadingTransactions:"正在加载交易...",home:"首页",cards:"卡片",profile:"个人资料",credit:"收入",debit:"支出",moneyReceived:"收到款项",moneySent:"已发送款项",noTransactions:"没有最近的交易。",noAccount:"找不到您的个人资料。",loadError:"无法加载账户信息，请重试。"}
 };
+
 function getLanguage(){
 const saved=localStorage.getItem("apexLanguage");
 if(saved&&translations[saved])return saved;
 const code=(navigator.language||"en").toLowerCase().split("-")[0];
 return translations[code]?code:"en";
 }
+
 function applyLanguage(language){
 if(!translations[language])language="en";
+const words=translations[language];
 document.documentElement.lang=language;
 document.documentElement.dir=language==="ar"?"rtl":"ltr";
 document.body.classList.toggle("rtl",language==="ar");
+document.querySelectorAll("[data-i18n]").forEach(element=>{
+const key=element.dataset.i18n;
+if(words[key])element.textContent=words[key];
+});
 localStorage.setItem("apexLanguage",language);
 document.getElementById("languageSelect").value=language;
-window.apexWords=translations[language];
+window.apexWords=words;
 }
-document.getElementById("languageSelect").addEventListener("change",function(){applyLanguage(this.value);});
+
+document.getElementById("languageSelect").addEventListener("change",function(){
+applyLanguage(this.value);
+});
 applyLanguage(getLanguage());
 
 const savedCurrency=localStorage.getItem("apexCurrency");
@@ -417,68 +605,93 @@ currentCurrency=savedCurrency;
 currencySelect.value=savedCurrency;
 }
 
-/* Notification panel controls. */
-window.toggleNotifications=function(){
+/* NOTIFICATIONS */
+
+function toggleNotifications(){
 const panel=document.getElementById("notificationPanel");
 const bell=document.getElementById("notificationBell");
 const opening=!panel.classList.contains("show");
 panel.classList.toggle("show",opening);
 bell.setAttribute("aria-expanded",String(opening));
-};
-
-window.markAllNotificationsRead=async function(){
-if(!currentUser||!dbRef)return;
-const unread=notificationDocuments.filter(item=>item.read!==true);
-if(!unread.length)return;
-const {writeBatch,doc}=await import("https://www.gstatic.com/firebasejs/12.2.1/firebase-firestore.js");
-const batch=writeBatch(dbRef);
-unread.forEach(item=>batch.update(doc(dbRef,"users",currentUser.uid,"notifications",item.id),{read:true}));
-try{await batch.commit();}
-catch(error){console.error("Could not mark notifications read:",error);}
-};
+}
 
 function renderNotifications(){
 const list=document.getElementById("notificationList");
+
 if(!notificationDocuments.length){
 list.innerHTML='<div class="notification-empty">No notifications yet.</div>';
 return;
 }
+
 list.innerHTML="";
+
 notificationDocuments.forEach(item=>{
 const row=document.createElement("div");
 row.className="notification-item"+(item.read===true?"":" unread");
+
 const title=document.createElement("h4");
 title.textContent=item.title||"Notification";
+
 const message=document.createElement("p");
 message.textContent=item.message||"";
+
 const date=document.createElement("small");
 const created=item.createdAt&&typeof item.createdAt.toDate==="function"?item.createdAt.toDate():null;
 date.textContent=created?created.toLocaleString():"";
+
 row.append(title,message,date);
+
 row.addEventListener("click",async()=>{
-if(item.read===true||!currentUser)return;
-const {doc,updateDoc}=await import("https://www.gstatic.com/firebasejs/12.2.1/firebase-firestore.js");
+if(item.read===true||!currentUser||!dbRef)return;
+
 try{
+const {doc,updateDoc}=await import("https://www.gstatic.com/firebasejs/12.2.1/firebase-firestore.js");
 await updateDoc(doc(dbRef,"users",currentUser.uid,"notifications",item.id),{read:true});
 }catch(error){
-console.error("Could not mark notification read:",error);
+console.error("Could not mark notification as read:",error);
 }
 });
+
 list.appendChild(row);
 });
 }
 
+async function markAllNotificationsRead(){
+if(!currentUser||!dbRef)return;
+
+const unread=notificationDocuments.filter(item=>item.read!==true);
+if(!unread.length)return;
+
+try{
+const {doc,writeBatch}=await import("https://www.gstatic.com/firebasejs/12.2.1/firebase-firestore.js");
+const batch=writeBatch(dbRef);
+
+unread.forEach(item=>{
+batch.update(doc(dbRef,"users",currentUser.uid,"notifications",item.id),{read:true});
+});
+
+await batch.commit();
+}catch(error){
+console.error("Could not mark notifications as read:",error);
+}
+}
+
 function listenForNotifications(user){
 if(notificationUnsubscribe)notificationUnsubscribe();
+
 const {collection,query,orderBy,onSnapshot}=window.firebaseFirestore;
-const ref=collection(dbRef,"users",user.uid,"notifications");
-const q=query(ref,orderBy("createdAt","desc"));
-notificationUnsubscribe=onSnapshot(q,snapshot=>{
+const notificationRef=collection(dbRef,"users",user.uid,"notifications");
+const notificationQuery=query(notificationRef,orderBy("createdAt","desc"));
+
+notificationUnsubscribe=onSnapshot(notificationQuery,snapshot=>{
 notificationDocuments=snapshot.docs.map(item=>({id:item.id,...item.data()}));
-const count=notificationDocuments.filter(item=>item.read!==true).length;
+
+const unreadCount=notificationDocuments.filter(item=>item.read!==true).length;
 const badge=document.getElementById("unreadBadge");
-badge.textContent=count>99?"99+":String(count);
-badge.style.display=count>0?"flex":"none";
+
+badge.textContent=unreadCount>99?"99+":String(unreadCount);
+badge.style.display=unreadCount>0?"flex":"none";
+
 renderNotifications();
 },error=>{
 console.error("Notification listener error:",error);
@@ -520,10 +733,12 @@ return isNaN(date.getTime())?null:date;
 }
 
 function escapeHTML(value){
-return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[char]));
+return String(value??"").replace(/[&<>"']/g,char=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+}[char]));
 }
 
-/* Generate a random 10-digit wallet reference and save it for this user. */
+/* Generate a random 10-digit reference number and save it for each user. */
 function generateUSReference(){
 const values=new Uint32Array(2);
 crypto.getRandomValues(values);
@@ -533,10 +748,12 @@ return String(1+(Number(combined.slice(-9))%9))+combined.slice(-9);
 
 async function getOrCreateUSReference(userRef,userData){
 let account=userData.usaVirtualAccountNumber;
+
 if(typeof account!=="string"||!/^\d{10}$/.test(account)){
 account=generateUSReference();
 await setDoc(userRef,{usaVirtualAccountNumber:account},{merge:true});
 }
+
 return account;
 }
 
@@ -548,9 +765,11 @@ const transactionsRef=collection(db,"transactions");
 
 for(const id of new Set([user.uid,userDocId])){
 if(!id)continue;
+
 try{
 const q=query(transactionsRef,where("userId","==",id));
 const snapshot=await getDocs(q);
+
 snapshot.forEach(item=>{
 if(!seen.has(item.id)){
 seen.add(item.id);
@@ -562,7 +781,11 @@ console.error("Transaction query error:",error);
 }
 }
 
-transactions.sort((a,b)=>(getDate(b.date)?.getTime()||0)-(getDate(a.date)?.getTime()||0));
+transactions.sort((a,b)=>{
+const dateA=getDate(a.date)?.getTime()||0;
+const dateB=getDate(b.date)?.getTime()||0;
+return dateB-dateA;
+});
 
 const rows=transactions.filter(transaction=>{
 const type=String(transaction.type||transaction.transactionType||"").toLowerCase();
@@ -581,7 +804,13 @@ const amount=Math.abs(Number(transaction.amount||0));
 const date=getDate(transaction.date);
 const dateText=date?date.toLocaleDateString("en-US",{month:"short",day:"numeric"}):"—";
 
-return `<div class="transaction"><div class="${isCredit?"credit":"debit"}">${isCredit?"Credit":"Debit"}</div><div>${isCredit?"Money Received":"Money Sent"}</div><div class="${isCredit?"credit":"debit"}">${isCredit?"+":"-"}${moneyUSD(amount)}</div><div>${escapeHTML(dateText)}</div></div>`;
+return`
+<div class="transaction">
+<div class="${isCredit?"credit":"debit"}">${isCredit?window.apexWords.credit:window.apexWords.debit}</div>
+<div>${isCredit?window.apexWords.moneyReceived:window.apexWords.moneySent}</div>
+<div class="${isCredit?"credit":"debit"}">${isCredit?"+":"-"}${moneyUSD(amount)}</div>
+<div>${escapeHTML(dateText)}</div>
+</div>`;
 }).join("");
 }
 
@@ -613,13 +842,21 @@ document.getElementById("cardHolderName").textContent=name;
 usdBalance=Number(userData.balance||0);
 await renderBalance();
 
-document.getElementById("lastUpdated").textContent=new Date().toLocaleTimeString("en-US",{hour:"2-digit",minute:"2-digit"});
+document.getElementById("lastUpdated").textContent=new Date().toLocaleTimeString("en-US",{
+hour:"2-digit",minute:"2-digit"
+});
 
+const image=userData.profileImage||userData.profilePicture||userData.photoURL||DEFAULT_IMAGE;
 const profilePic=document.getElementById("profilePic");
-profilePic.src=userData.profileImage||userData.profilePicture||userData.photoURL||DEFAULT_IMAGE;
-profilePic.onerror=function(){this.onerror=null;this.src=DEFAULT_IMAGE;};
+
+profilePic.src=image;
+profilePic.onerror=function(){
+this.onerror=null;
+this.src=DEFAULT_IMAGE;
+};
 
 const account=await getOrCreateUSReference(userRef,userData);
+
 document.getElementById("usaAccount").textContent=account;
 document.getElementById("receiveAccount").value=account;
 
@@ -632,5 +869,6 @@ document.getElementById("recentTransactions").innerHTML=`<div class="empty">${wi
 }
 });
 </script>
+
 </body>
 </html>
