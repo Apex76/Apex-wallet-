@@ -20,36 +20,25 @@
   --red:#e34d59;
   --orange:#e99a28;
 }
-
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
 body{background:var(--bg);color:var(--text)}
 button,input,select{font:inherit}
 button{cursor:pointer;border:0}
 .hidden{display:none!important}
 
-/* LOGIN */
 #loginScreen{
-  min-height:100vh;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:20px;
+  min-height:100vh;display:flex;align-items:center;
+  justify-content:center;padding:20px;
   background:linear-gradient(135deg,#06132a,#123c78);
 }
 .login-card{
-  width:100%;
-  max-width:420px;
-  background:white;
-  border-radius:22px;
-  padding:32px;
-  box-shadow:0 20px 60px #0004;
+  width:100%;max-width:420px;background:white;
+  border-radius:22px;padding:32px;box-shadow:0 20px 60px #0004;
 }
 .logo{
   width:58px;height:58px;border-radius:17px;
-  background:var(--blue);color:white;
-  display:grid;place-items:center;
-  font-size:25px;font-weight:bold;
-  margin-bottom:18px;
+  background:var(--blue);color:white;display:grid;
+  place-items:center;font-size:25px;font-weight:bold;margin-bottom:18px;
 }
 .login-card h1{font-size:25px;margin-bottom:8px}
 .login-card p{color:var(--muted);line-height:1.5;margin-bottom:25px}
@@ -68,7 +57,6 @@ button{cursor:pointer;border:0}
 .primary-btn:disabled{opacity:.6;cursor:not-allowed}
 #loginMessage{margin-top:15px;font-size:13px;text-align:center}
 
-/* APP LAYOUT */
 #app{min-height:100vh}
 .sidebar{
   width:250px;background:var(--navy);color:white;
@@ -117,7 +105,6 @@ button{cursor:pointer;border:0}
 }
 .menu-btn{display:none;background:var(--navy);color:white;padding:10px;border-radius:9px}
 
-/* CONTENT */
 .page{display:none}
 .page.active{display:block}
 .section-heading{
@@ -177,7 +164,6 @@ td{color:#344158}
 .receipt-row span:first-child{font-weight:bold}
 .receipt button{margin-top:15px}
 
-/* MOBILE */
 @media(max-width:1000px){
   .stats{grid-template-columns:repeat(2,1fr)}
 }
@@ -205,7 +191,6 @@ td{color:#344158}
 
 <body>
 
-<!-- ADMIN LOGIN -->
 <section id="loginScreen">
   <div class="login-card">
     <div class="logo">A</div>
@@ -227,7 +212,6 @@ td{color:#344158}
   </div>
 </section>
 
-<!-- ADMIN APPLICATION -->
 <div id="app" class="hidden">
 
   <aside class="sidebar" id="sidebar">
@@ -267,7 +251,6 @@ td{color:#344158}
       </div>
     </header>
 
-    <!-- OVERVIEW -->
     <section class="page active" id="overview">
       <div class="section-heading">
         <div><h2>Dashboard Overview</h2><p>Live information from your wallet database.</p></div>
@@ -307,7 +290,6 @@ td{color:#344158}
       </div>
     </section>
 
-    <!-- USERS -->
     <section class="page" id="users">
       <div class="section-heading">
         <div><h2>User Management</h2><p>View registered wallet users.</p></div>
@@ -323,7 +305,6 @@ td{color:#344158}
       </div>
     </section>
 
-    <!-- TRANSACTIONS -->
     <section class="page" id="transactions">
       <div class="section-heading">
         <div><h2>Transactions</h2><p>Review wallet transaction records.</p></div>
@@ -339,7 +320,6 @@ td{color:#344158}
       </div>
     </section>
 
-    <!-- CREDIT / DEBIT -->
     <section class="page" id="credit">
       <div class="section-heading">
         <div><h2>Credit / Debit Wallet</h2><p>Record a wallet adjustment for a registered user.</p></div>
@@ -414,7 +394,6 @@ import {
   getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut
 } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-auth.js";
 
-/* FIREBASE CONFIG */
 const firebaseConfig={
   apiKey:"AIzaSyDqpSzFzHDS-zI1gR6oP-wXWqKBfXgcX4w",
   authDomain:"apex-wallet-2.firebaseapp.com",
@@ -425,9 +404,9 @@ const firebaseConfig={
   measurementId:"G-KEJP4GN5VV"
 };
 
-/* CHANGE THIS TO YOUR ADMIN EMAIL */
+/* AUTHORISED ADMIN EMAIL */
 const ADMIN_EMAILS=[
-  "your-admin-email@example.com"
+  "Ogsuccessful687@gmail.com"
 ].map(email=>email.toLowerCase());
 
 const app=initializeApp(firebaseConfig);
@@ -479,7 +458,6 @@ function showLogin(){
   $("loginScreen").classList.remove("hidden");
 }
 
-/* AUTHENTICATION */
 onAuthStateChanged(auth,async user=>{
   if(!user){
     showLogin();
@@ -536,13 +514,11 @@ $("adminPassword").addEventListener("keydown",event=>{
 
 $("logoutBtn").addEventListener("click",()=>signOut(auth));
 
-/* NAVIGATION */
 function openPage(page){
   document.querySelectorAll(".page").forEach(section=>section.classList.remove("active"));
   document.querySelectorAll(".nav-btn").forEach(button=>button.classList.remove("active"));
 
   $(page)?.classList.add("active");
-
   document.querySelector(`[data-page="${page}"]`)?.classList.add("active");
 
   const titles={
@@ -568,7 +544,6 @@ $("menuBtn").addEventListener("click",()=>{
   $("sidebar").classList.toggle("open");
 });
 
-/* LOAD DASHBOARD DATA */
 async function loadDashboard(){
   try{
     const [userSnapshot,transactionSnapshot]=await Promise.all([
@@ -611,7 +586,6 @@ async function loadDashboard(){
 
 $("refreshBtn").addEventListener("click",loadDashboard);
 
-/* USERS TABLE */
 function renderUsers(){
   const search=$("userSearch").value.toLowerCase();
 
@@ -633,7 +607,6 @@ function renderUsers(){
 
 $("userSearch").addEventListener("input",renderUsers);
 
-/* TRANSACTION TABLE */
 function transactionRows(items){
   if(!items.length)return '<tr><td colspan="6" class="empty">No transactions found.</td></tr>';
 
@@ -678,7 +651,6 @@ function renderRecentTransactions(){
 
 $("transactionSearch").addEventListener("input",renderTransactions);
 
-/* CREDIT / DEBIT */
 $("transferBtn").addEventListener("click",async()=>{
   $("receipt").classList.add("hidden");
   showMessage("");
@@ -744,13 +716,6 @@ $("transferBtn").addEventListener("click",async()=>{
     const transactionId=transactionRef.id;
     const date=new Date().toISOString();
     const receiverName=userData.fullName||userData.name||email;
-
-    /*
-      IMPORTANT:
-      This preserves the existing app's balance field and transaction format.
-      Production wallet adjustments should be protected by trusted backend
-      code or secure Firebase rules and atomic transactions.
-    */
 
     if(status==="Completed"){
       await updateDoc(doc(db,"users",userDoc.id),{
