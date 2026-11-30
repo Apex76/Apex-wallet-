@@ -1,783 +1,533 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#073b36">
 <title>APEX Wallet | Admin</title>
-
 <style>
-:root{
-  --navy:#07152e;--navy2:#10264a;--blue:#1769ff;--blue2:#4285ff;
-  --bg:#f3f6fc;--white:#fff;--text:#18243a;--muted:#8491a7;
-  --border:#e8edf5;--green:#13a875;--red:#e34d59;--orange:#e99a28;
-}
-*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-body{background:var(--bg);color:var(--text)}
-button,input,select{font:inherit}
-button{cursor:pointer;border:0}
-.hidden{display:none!important}
-
-#loginScreen{
-  min-height:100vh;display:flex;align-items:center;
-  justify-content:center;padding:20px;
-  background:linear-gradient(135deg,#06132a,#123c78);
-}
-.login-card{
-  width:100%;max-width:420px;background:white;
-  border-radius:22px;padding:32px;box-shadow:0 20px 60px #0004;
-}
-.logo{
-  width:58px;height:58px;border-radius:17px;
-  background:var(--blue);color:white;display:grid;
-  place-items:center;font-size:25px;font-weight:bold;margin-bottom:18px;
-}
-.login-card h1{font-size:25px;margin-bottom:8px}
-.login-card p{color:var(--muted);line-height:1.5;margin-bottom:25px}
-.field{margin-bottom:17px}
-.field label{display:block;font-size:13px;font-weight:bold;margin-bottom:8px}
-.field input,.field select{
-  width:100%;padding:14px;border:1px solid var(--border);
-  border-radius:11px;outline:none;background:white;
-}
-.field input:focus,.field select:focus{border-color:var(--blue)}
+:root{--green:#079b55;--green-dark:#087747;--navy:#073b36;--ink:#17212b;--muted:#667085;--line:#e6e9ed;--bg:#f3f6f5;--white:#fff;--orange:#d98b36;--red:#d64545}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+body{background:var(--bg);color:var(--ink);min-height:100vh}
+.topbar{background:var(--navy);color:#fff;padding:20px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 3px 12px #102b241c}
+.brand{font-size:21px;font-weight:800;letter-spacing:.7px}.brand span{color:#57d99a}
+.topbar small{font-size:12px;color:#c7ded5}
+.container{width:min(100% - 28px,760px);margin:24px auto 50px}
+.card{background:var(--white);border:1px solid #e9eeeb;border-radius:18px;padding:22px;margin-bottom:18px;box-shadow:0 8px 25px #163a2a0b}
+h2{font-size:20px;margin-bottom:7px;color:#142a24}
+.sub{font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:20px}
+label{display:block;font-size:13px;font-weight:700;color:#34443d;margin:0 0 8px}
+input,select{width:100%;padding:14px 15px;border:1px solid #dce4df;border-radius:11px;background:#fff;font-size:16px;color:var(--ink);margin-bottom:16px;outline:none}
+input:focus,select:focus{border-color:var(--green);box-shadow:0 0 0 3px #079b5518}
+button{border:0;border-radius:11px;background:var(--green);color:#fff;font-size:15px;font-weight:750;padding:15px 18px;min-height:49px;cursor:pointer}
+button:hover{background:var(--green-dark)}
+button:disabled{opacity:.6;cursor:not-allowed}
+.primary{width:100%}
+.logout{width:100%;background:#eef2f0;color:#34443d}
+.logout:hover{background:#e2e9e5}
 .password-wrap{position:relative}
-.password-wrap input{padding-right:55px}
-.password-toggle{
-  position:absolute;right:8px;top:50%;transform:translateY(-50%);
-  background:transparent;color:#53627a;padding:9px;
-  border-radius:8px;font-size:18px;
-}
-.primary-btn{
-  background:var(--blue);color:white;padding:14px 18px;
-  border-radius:11px;font-weight:bold;width:100%;
-}
-.primary-btn:hover{background:#0755dc}
-.primary-btn:disabled{opacity:.6;cursor:not-allowed}
-#loginMessage{margin-top:15px;font-size:13px;text-align:center}
-
-#app{min-height:100vh}
-.sidebar{
-  width:250px;background:var(--navy);color:white;
-  position:fixed;inset:0 auto 0 0;padding:25px 16px;
-  z-index:20;display:flex;flex-direction:column;
-}
-.brand{display:flex;align-items:center;gap:12px;padding:0 10px 30px}
-.brand-icon{
-  width:43px;height:43px;border-radius:13px;
-  display:grid;place-items:center;background:var(--blue);
-  font-weight:bold;font-size:20px;
-}
-.brand strong{font-size:17px;letter-spacing:1px}
-.brand small{display:block;color:#91a4c4;margin-top:4px;font-size:10px}
-.nav-title{font-size:10px;color:#7185a8;padding:12px 12px}
-.nav-btn{
-  width:100%;padding:13px 14px;background:transparent;color:#aebbd1;
-  text-align:left;border-radius:10px;margin-bottom:5px;
-  font-size:14px;display:flex;gap:12px;align-items:center;
-}
-.nav-btn:hover,.nav-btn.active{background:#17396e;color:white}
-.nav-btn.active{border-left:3px solid #4b91ff}
-.sidebar-bottom{margin-top:auto}
-.admin-profile{
-  border-top:1px solid #243858;padding:17px 9px 0;
-  display:flex;gap:10px;align-items:center;overflow:hidden;
-}
-.avatar{
-  width:37px;height:37px;border-radius:50%;
-  background:#2859a1;display:grid;place-items:center;font-weight:bold;
-}
-.admin-profile small{display:block;color:#91a4c4;margin-top:4px;overflow:hidden;text-overflow:ellipsis}
-.logout-btn{background:#293c5b;color:white;padding:10px;border-radius:9px;margin-top:15px;width:100%}
-
-.main{margin-left:250px;padding:27px;min-height:100vh}
-.topbar{
-  display:flex;justify-content:space-between;align-items:center;
-  gap:15px;margin-bottom:28px;
-}
-.topbar h1{font-size:25px}
-.topbar p{color:var(--muted);font-size:13px;margin-top:6px}
-.top-right{display:flex;align-items:center;gap:12px}
-.admin-pill{
-  background:white;border:1px solid var(--border);
-  padding:10px 13px;border-radius:30px;font-size:12px;
-}
-.menu-btn{display:none;background:var(--navy);color:white;padding:10px;border-radius:9px}
-
-.page{display:none}
-.page.active{display:block}
-.section-heading{
-  display:flex;justify-content:space-between;align-items:center;
-  margin-bottom:17px;gap:10px;
-}
-.section-heading h2{font-size:18px}
-.section-heading p{font-size:12px;color:var(--muted);margin-top:5px}
-.stats{
-  display:grid;grid-template-columns:repeat(4,1fr);
-  gap:16px;margin-bottom:25px;
-}
-.stat-card{
-  background:white;border:1px solid var(--border);
-  border-radius:16px;padding:20px;
-}
-.stat-icon{
-  width:39px;height:39px;border-radius:12px;
-  background:#eaf1ff;color:var(--blue);
-  display:grid;place-items:center;font-size:19px;margin-bottom:15px;
-}
-.stat-card p{font-size:12px;color:var(--muted)}
-.stat-card h2{font-size:25px;margin-top:9px;word-break:break-word}
-.panel{
-  background:white;border:1px solid var(--border);
-  border-radius:16px;padding:21px;margin-bottom:20px;
-}
-.panel h3{font-size:16px;margin-bottom:17px}
-.table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:650px}
-th,td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--border);font-size:12px}
-th{color:var(--muted);font-weight:bold;background:#fafbfe}
-td{color:#344158}
-.badge{padding:6px 9px;border-radius:20px;font-size:10px;font-weight:bold;display:inline-block}
-.completed{background:#e4f8ef;color:#0a9665}
-.pending{background:#fff4df;color:#bd7b15}
-.declined{background:#ffebed;color:#d43e4c}
-.search{
-  width:100%;max-width:350px;padding:12px;
-  border:1px solid var(--border);border-radius:10px;outline:none;
-}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-.form-grid .field{margin:0}
-.form-grid .full{grid-column:1/-1}
-.notice{padding:13px;border-radius:10px;background:#edf4ff;color:#2456a1;font-size:12px;line-height:1.5;margin-bottom:17px}
-.message{margin-top:15px;font-size:13px;line-height:1.5}
-.empty{text-align:center;padding:30px;color:var(--muted);font-size:13px}
-.action-btn{padding:9px 12px;background:var(--blue);color:white;border-radius:8px;font-size:11px}
-.secondary-btn{padding:10px 13px;border-radius:9px;background:#edf2fa;color:#30415f;font-weight:bold}
-.receipt{
-  background:white;border:1px dashed #aab6c9;
-  border-radius:14px;padding:20px;margin-top:20px;
-}
-.receipt h3{text-align:center;color:var(--navy);margin-bottom:5px}
-.receipt p{text-align:center;color:var(--muted);font-size:11px;margin-bottom:15px}
-.receipt-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);font-size:12px}
-.receipt-row span:first-child{font-weight:bold}
-.receipt button{margin-top:15px}
-
-@media(max-width:1000px){
-  .stats{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:700px){
-  .sidebar{transform:translateX(-100%);transition:.25s}
-  .sidebar.open{transform:translateX(0)}
-  .main{margin-left:0;padding:18px 14px}
-  .menu-btn{display:block}
-  .topbar h1{font-size:20px}
-  .admin-pill{display:none}
-  .stats{gap:10px}
-  .stat-card{padding:15px}
-  .stat-card h2{font-size:20px}
-  .form-grid{grid-template-columns:1fr}
-  .form-grid .full{grid-column:auto}
+.password-wrap input{padding-right:58px}
+.password-toggle{position:absolute;right:7px;top:3px;width:43px;height:43px;min-height:43px;padding:0;background:transparent;color:#66756d;font-size:20px;border-radius:9px}
+.password-toggle:hover{background:#eef5f0;color:var(--green)}
+#loginMessage,#message{font-size:14px;font-weight:650;line-height:1.5;margin-top:13px;text-align:center;overflow-wrap:anywhere}
+.admin-status{padding:12px 14px;border-radius:11px;background:#edf8f1;color:var(--green-dark);font-size:13px;font-weight:700;margin-bottom:20px;text-align:center}
+.balance-box{background:linear-gradient(135deg,#073b36,#087747);color:white;padding:22px;border-radius:16px;margin-bottom:22px}
+.balance-box .eyebrow{font-size:12px;color:#c9e8d8}
+.balance{font-size:32px;font-weight:800;margin-top:8px;letter-spacing:-.7px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid>div{min-width:0}
+#transferSection{display:none}
+.receipt{display:none;margin-top:24px;background:#fff;border:1px solid #e8ece9;border-radius:17px;padding:22px 18px}
+.receipt-check{width:76px;height:76px;border-radius:50%;background:#08b65b;color:#fff;display:flex;align-items:center;justify-content:center;font-size:42px;font-weight:400;margin:0 auto 17px}
+.receipt h2{text-align:center;font-size:25px;color:#101828;margin-bottom:25px}
+.receipt-details{border:1px solid #e2e5e8;border-radius:13px;padding:18px 17px;margin-bottom:20px}
+.receipt-amount{font-size:19px;font-weight:750;color:#252b33;padding-bottom:15px;margin-bottom:10px;border-bottom:1px solid #edf0f2}
+.receipt-row{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:10px 0;font-size:14px;line-height:1.4}
+.receipt-row span:first-child{color:#646b73;flex:0 0 42%}
+.receipt-row span:last-child{font-weight:650;text-align:right;overflow-wrap:anywhere;min-width:0}
+.receipt-note{border:1px solid #cceedd;background:#f1fbf5;color:#46534b;border-radius:12px;padding:16px;line-height:1.65;font-size:14px;margin-bottom:18px}
+.receipt-note strong{color:#159653}
+.receipt-state{width:100%;background:#08b65b;font-size:17px;border-radius:11px}
+.receipt-state:hover{background:#07994e}
+.print-btn{width:100%;margin-top:10px;background:#edf3ef;color:#244c38}
+.print-btn:hover{background:#dfece4}
+@media(max-width:520px){
+.container{width:min(100% - 22px,760px);margin-top:16px}
+.card{padding:18px}
+.grid{grid-template-columns:1fr}
+.receipt{padding:20px 14px}
+.receipt h2{font-size:23px}
+.receipt-row{font-size:13px}
+.receipt-amount{font-size:17px}
 }
 @media print{
-  body *{visibility:hidden}
-  #receipt,#receipt *{visibility:visible}
-  #receipt{position:absolute;left:0;top:0;width:100%;border:0}
-  #receipt button{display:none}
+body{background:#fff}
+.topbar,#loginSection,#transferForm,#logoutCard,#message,.print-btn{display:none!important}
+.container{width:100%;margin:0}
+.card{box-shadow:none;border:0;padding:0}
+.receipt{display:block!important;border:0;margin:0}
+.receipt-state{display:none}
 }
 </style>
 </head>
 
 <body>
 
-<section id="loginScreen">
-  <div class="login-card">
-    <div class="logo">A</div>
-    <h1>APEX WALLET</h1>
-    <p>Administrator portal. Sign in with your authorised admin account.</p>
+<header class="topbar">
+<div class="brand">APEX <span>WALLET</span></div>
+<small>ADMIN PORTAL</small>
+</header>
 
-    <div class="field">
-      <label>Admin Email</label>
-      <input id="adminEmail" type="email" placeholder="Enter admin email" autocomplete="username">
-    </div>
+<main class="container">
 
-    <div class="field">
-      <label>Password</label>
-      <div class="password-wrap">
-        <input id="adminPassword" type="password" placeholder="Enter password" autocomplete="current-password">
-        <button type="button" class="password-toggle" id="passwordToggle" aria-label="Show password">👁</button>
-      </div>
-    </div>
+<section class="card" id="loginSection">
+<h2>Admin Sign In</h2>
+<p class="sub">Sign in to manage customer wallet transactions.</p>
 
-    <button class="primary-btn" id="loginBtn">Sign In</button>
-    <div id="loginMessage"></div>
-  </div>
-</section>
+<label for="adminEmail">Admin Email</label>
+<input type="email" id="adminEmail" placeholder="Enter admin email" autocomplete="username">
 
-<div id="app" class="hidden">
+<label for="adminPassword">Admin Password</label>
 
-  <aside class="sidebar" id="sidebar">
-    <div class="brand">
-      <div class="brand-icon">A</div>
-      <div><strong>APEX WALLET</strong><small>ADMINISTRATION</small></div>
-    </div>
-
-    <div class="nav-title">MAIN MENU</div>
-    <button class="nav-btn active" data-page="overview">▦ Overview</button>
-    <button class="nav-btn" data-page="users">♙ Users</button>
-    <button class="nav-btn" data-page="transactions">⇄ Transactions</button>
-
-    <div class="nav-title">WALLET MANAGEMENT</div>
-    <button class="nav-btn" data-page="credit">＋ Credit / Debit</button>
-
-    <div class="sidebar-bottom">
-      <div class="admin-profile">
-        <div class="avatar">A</div>
-        <div><strong>Administrator</strong><small id="adminEmailDisplay"></small></div>
-      </div>
-      <button class="logout-btn" id="logoutBtn">Sign Out</button>
-    </div>
-  </aside>
-
-  <main class="main">
-    <header class="topbar">
-      <div style="display:flex;align-items:center;gap:12px">
-        <button class="menu-btn" id="menuBtn">☰</button>
-        <div>
-          <h1 id="pageTitle">Overview</h1>
-          <p>Welcome to your APEX Wallet control centre.</p>
-        </div>
-      </div>
-      <div class="top-right">
-        <div class="admin-pill">● Admin account</div>
-      </div>
-    </header>
-
-    <section class="page active" id="overview">
-      <div class="section-heading">
-        <div><h2>Dashboard Overview</h2><p>Live information from your wallet database.</p></div>
-        <button class="secondary-btn" id="refreshBtn">↻ Refresh</button>
-      </div>
-
-      <div class="stats">
-        <div class="stat-card">
-          <div class="stat-icon">♙</div>
-          <p>Total Users</p><h2 id="totalUsers">—</h2>
-        </div>
-        <div class="stat-card">
-          <div class="stat-icon">＄</div>
-          <p>Total Wallet Balance</p><h2 id="totalBalance">$0.00</h2>
-        </div>
-        <div class="stat-card">
-          <div class="stat-icon">⇄</div>
-          <p>Total Transactions</p><h2 id="totalTransactions">—</h2>
-        </div>
-        <div class="stat-card">
-          <div class="stat-icon">◷</div>
-          <p>Pending Transactions</p><h2 id="pendingTransactions">—</h2>
-        </div>
-      </div>
-
-      <div class="panel">
-        <div class="section-heading">
-          <div><h2>Recent Transactions</h2><p>Latest records in your transactions collection.</p></div>
-          <button class="secondary-btn" data-goto="transactions">View All</button>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Transaction ID</th><th>User</th><th>Type</th><th>Amount</th><th>Status</th><th>Date</th></tr></thead>
-            <tbody id="recentTransactions"><tr><td colspan="6" class="empty">Loading transactions...</td></tr></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <section class="page" id="users">
-      <div class="section-heading">
-        <div><h2>User Management</h2><p>View registered wallet users.</p></div>
-        <input class="search" id="userSearch" placeholder="Search by name or email...">
-      </div>
-      <div class="panel">
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Name</th><th>Email</th><th>Wallet Balance</th><th>User ID</th></tr></thead>
-            <tbody id="usersTable"><tr><td colspan="4" class="empty">Loading users...</td></tr></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <section class="page" id="transactions">
-      <div class="section-heading">
-        <div><h2>Transactions</h2><p>Review wallet transaction records.</p></div>
-        <input class="search" id="transactionSearch" placeholder="Search transactions...">
-      </div>
-      <div class="panel">
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Transaction ID</th><th>User</th><th>Type</th><th>Amount</th><th>Status</th><th>Date</th></tr></thead>
-            <tbody id="transactionsTable"><tr><td colspan="6" class="empty">Loading transactions...</td></tr></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <section class="page" id="credit">
-      <div class="section-heading">
-        <div><h2>Credit / Debit Wallet</h2><p>Record a wallet adjustment for a registered user.</p></div>
-      </div>
-
-      <div class="panel">
-        <div class="notice">
-          Completed credit/debit actions update the user's wallet balance. Pending and Declined actions are recorded without changing the balance.
-        </div>
-
-        <div class="form-grid">
-          <div class="field">
-            <label>Admin / Sender Name</label>
-            <input id="senderName" placeholder="Enter sender name">
-          </div>
-          <div class="field">
-            <label>User Email</label>
-            <input id="userEmail" type="email" placeholder="Enter user's registered email">
-          </div>
-          <div class="field">
-            <label>Amount (USD)</label>
-            <input id="amount" type="number" min="0.01" step="0.01" placeholder="0.00">
-          </div>
-          <div class="field">
-            <label>Action</label>
-            <select id="action">
-              <option value="credit">Credit User</option>
-              <option value="debit">Debit User</option>
-            </select>
-          </div>
-          <div class="field full">
-            <label>Transaction Status</label>
-            <select id="status">
-              <option value="Completed">Completed</option>
-              <option value="Pending">Pending</option>
-              <option value="Declined">Declined</option>
-            </select>
-          </div>
-          <div class="field full">
-            <button class="primary-btn" id="transferBtn">Process Transaction</button>
-          </div>
-        </div>
-
-        <div id="message" class="message"></div>
-
-        <div class="receipt hidden" id="receipt">
-          <h3>APEX WALLET</h3>
-          <p>TRANSACTION RECEIPT</p>
-          <div class="receipt-row"><span>Transaction ID</span><span id="receiptId"></span></div>
-          <div class="receipt-row"><span>From</span><span id="receiptSender"></span></div>
-          <div class="receipt-row"><span>To</span><span id="receiptReceiver"></span></div>
-          <div class="receipt-row"><span>Amount</span><span id="receiptAmount"></span></div>
-          <div class="receipt-row"><span>Type</span><span id="receiptType"></span></div>
-          <div class="receipt-row"><span>Status</span><span id="receiptStatus"></span></div>
-          <div class="receipt-row"><span>Date</span><span id="receiptDate"></span></div>
-          <button class="primary-btn" onclick="window.print()">Print Receipt</button>
-        </div>
-      </div>
-    </section>
-  </main>
+<div class="password-wrap">
+<input type="password" id="adminPassword" placeholder="Enter admin password" autocomplete="current-password">
+<button class="password-toggle" type="button" id="passwordToggle" aria-label="Show password" aria-pressed="false">👁</button>
 </div>
 
+<button class="primary" id="loginBtn">Sign In</button>
+<div id="loginMessage" aria-live="polite"></div>
+</section>
+
+<section id="transferSection">
+
+<section class="card">
+
+<div class="admin-status" id="adminStatus">Admin authenticated</div>
+
+<div class="balance-box">
+<div class="eyebrow">ADMIN BALANCE</div>
+<div class="balance">$999,999,999.00</div>
+</div>
+
+<form id="transferForm">
+
+<div class="grid">
+<div>
+<label for="senderName">Sender Name</label>
+<input type="text" id="senderName" placeholder="Enter sender name" required>
+</div>
+
+<div>
+<label for="userEmail">Customer Email</label>
+<input type="email" id="userEmail" placeholder="Enter customer's email" required>
+</div>
+</div>
+
+<div class="grid">
+<div>
+<label for="amount">Amount (USD)</label>
+<input type="number" id="amount" placeholder="0.00" min="0.01" step="0.01" required>
+</div>
+
+<div>
+<label for="action">Action</label>
+<select id="action">
+<option value="credit">Credit User</option>
+<option value="debit">Debit User</option>
+</select>
+</div>
+</div>
+
+<label for="status">Transaction Status</label>
+<select id="status">
+<option value="Completed">Completed</option>
+<option value="Pending">Pending</option>
+<option value="Declined">Declined</option>
+</select>
+
+<button class="primary" type="submit" id="transferBtn">Process Transaction</button>
+</form>
+
+<div id="message" aria-live="polite"></div>
+
+<section class="receipt" id="receipt">
+
+<div class="receipt-check">✓</div>
+
+<h2 id="receiptHeading">Payment Submitted</h2>
+
+<div class="receipt-details">
+
+<div class="receipt-amount">
+Transaction Amount: <span id="receiptAmount"></span>
+</div>
+
+<div class="receipt-row">
+<span>Recipient Name:</span>
+<span id="receiptReceiver"></span>
+</div>
+
+<div class="receipt-row">
+<span>Email:</span>
+<span id="receiptEmail"></span>
+</div>
+
+<div class="receipt-row">
+<span>Transaction ID:</span>
+<span id="receiptId"></span>
+</div>
+
+<div class="receipt-row">
+<span>Transaction Type:</span>
+<span id="receiptType"></span>
+</div>
+
+<div class="receipt-row">
+<span>Time:</span>
+<span id="receiptDate"></span>
+</div>
+
+<div class="receipt-row">
+<span>Status:</span>
+<span id="receiptStatus"></span>
+</div>
+
+</div>
+
+<div class="receipt-note" id="receiptNote">
+<strong>APEX Wallet</strong>, the transaction details have been recorded.
+</div>
+
+<button class="receipt-state" type="button" id="receiptState">Processing</button>
+
+<button class="print-btn" type="button" id="printReceipt">Print Receipt</button>
+
+</section>
+</section>
+
+<section class="card" id="logoutCard">
+<button class="logout" id="logoutBtn">Sign Out</button>
+</section>
+
+</section>
+</main>
+
 <script type="module">
+
 import {initializeApp} from "https://www.gstatic.com/firebasejs/12.2.1/firebase-app.js";
 
 import {
-  getFirestore,collection,query,where,getDocs,doc,
-  updateDoc,setDoc
+getFirestore,
+collection,
+query,
+where,
+getDocs,
+doc,
+updateDoc,
+setDoc
 } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-firestore.js";
 
+import {
+getAuth,
+signInWithEmailAndPassword,
+onAuthStateChanged,
+signOut
+} from "https://www.gstatic.com/firebasejs/12.2.1/firebase-auth.js";
+
+/* FIREBASE CONFIG */
+
 const firebaseConfig={
-  apiKey:"AIzaSyDqpSzFzHDS-zI1gR6oP-wXWqKBfXgcX4w",
-  authDomain:"apex-wallet-2.firebaseapp.com",
-  projectId:"apex-wallet-2",
-  storageBucket:"apex-wallet-2.firebasestorage.app",
-  messagingSenderId:"660772557652",
-  appId:"1:660772557652:web:b9535515388134f8802ec1",
-  measurementId:"G-KEJP4GN5VV"
+apiKey:"AIzaSyDqpSzFzHDS-zI1gR6oP-wXWqKBfXgcX4w",
+authDomain:"apex-wallet-2.firebaseapp.com",
+projectId:"apex-wallet-2",
+storageBucket:"apex-wallet-2.firebasestorage.app",
+messagingSenderId:"660772557652",
+appId:"1:660772557652:web:b9535515388134f8802ec1",
+measurementId:"G-KEJP4GN5VV"
 };
 
-/* ADMIN LOGIN DETAILS */
-const ADMIN_EMAIL="evilsuccessfulpf@gmail.com";
-const ADMIN_PASSWORD="Chidera2$";
+/* INITIALIZE FIREBASE */
 
 const app=initializeApp(firebaseConfig);
 const db=getFirestore(app);
+const auth=getAuth(app);
 
 const $=id=>document.getElementById(id);
 
-let allUsers=[];
-let allTransactions=[];
-let currentAdmin=null;
+/* PASSWORD SHOW/HIDE */
 
-function money(value){
-  return "$"+Number(value||0).toLocaleString("en-US",{
-    minimumFractionDigits:2,
-    maximumFractionDigits:2
-  });
-}
-
-function safe(value){
-  return String(value??"").replace(/[&<>"']/g,char=>({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  })[char]);
-}
-
-function dateText(value){
-  if(!value)return "—";
-  let date=value?.toDate?value.toDate():new Date(value);
-  return isNaN(date.getTime())?"—":date.toLocaleString();
-}
-
-function showMessage(text,color="green"){
-  $("message").textContent=text;
-  $("message").style.color=color;
-}
-
-function isAuthorised(user){
-  return user?.email?.toLowerCase()===ADMIN_EMAIL;
-}
-
-function showApp(user){
-  currentAdmin=user;
-  $("loginScreen").classList.add("hidden");
-  $("app").classList.remove("hidden");
-  $("adminEmailDisplay").textContent=user.email;
-  loadDashboard();
-}
-
-/* PASSWORD SHOW/HIDE BUTTON */
 $("passwordToggle").addEventListener("click",()=>{
-  const passwordInput=$("adminPassword");
-  const showing=passwordInput.type==="text";
+const input=$("adminPassword");
+const show=input.type==="password";
 
-  passwordInput.type=showing?"password":"text";
-  $("passwordToggle").textContent=showing?"👁":"🙈";
+input.type=show?"text":"password";
+$("passwordToggle").textContent=show?"🙈":"👁";
 
-  $("passwordToggle").setAttribute(
-    "aria-label",
-    showing?"Show password":"Hide password"
-  );
+$("passwordToggle").setAttribute(
+"aria-label",
+show?"Hide password":"Show password"
+);
+
+$("passwordToggle").setAttribute(
+"aria-pressed",
+String(show)
+);
+});
+
+/* AUTH STATE */
+
+onAuthStateChanged(auth,user=>{
+
+$("loginSection").style.display=user?"none":"block";
+$("transferSection").style.display=user?"block":"none";
+
+if(user){
+$("adminStatus").textContent="Signed in as "+(user.email||"Admin");
+}else{
+$("adminPassword").value="";
+}
+
 });
 
 /* ADMIN LOGIN */
-function login(){
-  const email=$("adminEmail").value.trim().toLowerCase();
-  const password=$("adminPassword").value;
 
-  $("loginMessage").textContent="";
+$("loginBtn").addEventListener("click",async()=>{
 
-  if(!email||!password){
-    $("loginMessage").textContent="Enter your email and password.";
-    $("loginMessage").style.color="#d43e4c";
-    return;
-  }
+const email=$("adminEmail").value.trim();
+const password=$("adminPassword").value;
 
-  $("loginBtn").disabled=true;
-  $("loginBtn").textContent="Signing in...";
+$("loginMessage").textContent="";
 
-  if(email===ADMIN_EMAIL && password===ADMIN_PASSWORD){
-    $("loginMessage").textContent="Login successful.";
-    $("loginMessage").style.color="#13a875";
-
-    showApp({
-      email:ADMIN_EMAIL,
-      uid:"local-admin"
-    });
-  }else{
-    $("loginMessage").textContent="Invalid email or password.";
-    $("loginMessage").style.color="#d43e4c";
-  }
-
-  $("loginBtn").disabled=false;
-  $("loginBtn").textContent="Sign In";
+if(!email||!password){
+$("loginMessage").textContent="Enter your email and password.";
+$("loginMessage").style.color="#d64545";
+return;
 }
 
-$("loginBtn").addEventListener("click",login);
+$("loginBtn").disabled=true;
+$("loginBtn").textContent="Signing In...";
 
-$("adminPassword").addEventListener("keydown",event=>{
-  if(event.key==="Enter")login();
+try{
+
+await signInWithEmailAndPassword(auth,email,password);
+
+$("loginMessage").textContent="Signed in successfully.";
+$("loginMessage").style.color="#079b55";
+
+}catch(error){
+
+console.error(error);
+
+$("loginMessage").textContent="Sign in failed: "+error.message;
+$("loginMessage").style.color="#d64545";
+
+}finally{
+
+$("loginBtn").disabled=false;
+$("loginBtn").textContent="Sign In";
+
+}
+
 });
 
-$("adminEmail").addEventListener("keydown",event=>{
-  if(event.key==="Enter")$("adminPassword").focus();
+/* ADMIN LOGOUT */
+
+$("logoutBtn").addEventListener("click",async()=>{
+try{
+await signOut(auth);
+}catch(error){
+console.error(error);
+}
 });
 
-$("logoutBtn").addEventListener("click",()=>{
-  $("adminEmail").value="";
-  $("adminPassword").value="";
-  $("loginMessage").textContent="";
-  $("adminPassword").type="password";
-  $("passwordToggle").textContent="👁";
-  showLogin();
+/* PRINT RECEIPT */
+
+$("printReceipt").addEventListener("click",()=>{
+window.print();
 });
 
-function showLogin(){
-  currentAdmin=null;
-  $("app").classList.add("hidden");
-  $("loginScreen").classList.remove("hidden");
+/* TRANSFER */
+
+$("transferForm").addEventListener("submit",async event=>{
+
+event.preventDefault();
+
+$("message").textContent="";
+$("receipt").style.display="none";
+
+const currentAdmin=auth.currentUser;
+
+if(!currentAdmin){
+$("message").textContent="Please sign in as admin first.";
+$("message").style.color="#d64545";
+return;
 }
 
-function openPage(page){
-  document.querySelectorAll(".page").forEach(section=>section.classList.remove("active"));
-  document.querySelectorAll(".nav-btn").forEach(button=>button.classList.remove("active"));
+const senderName=$("senderName").value.trim();
+const email=$("userEmail").value.trim();
+const amount=Number($("amount").value);
+const action=$("action").value;
+const status=$("status").value;
 
-  $(page)?.classList.add("active");
-  document.querySelector(`[data-page="${page}"]`)?.classList.add("active");
-
-  const titles={
-    overview:"Overview",
-    users:"User Management",
-    transactions:"Transactions",
-    credit:"Credit / Debit"
-  };
-
-  $("pageTitle").textContent=titles[page]||"Overview";
-  $("sidebar").classList.remove("open");
+if(!senderName||!email||!Number.isFinite(amount)||amount<=0){
+$("message").textContent="Enter a sender, valid customer email and amount.";
+$("message").style.color="#d64545";
+return;
 }
 
-document.querySelectorAll(".nav-btn").forEach(button=>{
-  button.addEventListener("click",()=>openPage(button.dataset.page));
+$("transferBtn").disabled=true;
+$("transferBtn").textContent="Processing...";
+
+try{
+
+/* FIND CUSTOMER */
+
+const usersRef=collection(db,"users");
+
+const userQuery=query(
+usersRef,
+where("email","==",email)
+);
+
+const snapshot=await getDocs(userQuery);
+
+if(snapshot.empty){
+$("message").textContent="Customer not found.";
+$("message").style.color="#d64545";
+return;
+}
+
+const userDoc=snapshot.docs[0];
+const userData=userDoc.data();
+
+const currentBalance=Number(userData.balance||0);
+let newBalance=currentBalance;
+
+/* UPDATE CUSTOMER BALANCE */
+
+if(status==="Completed"){
+
+if(action==="credit"){
+
+newBalance=currentBalance+amount;
+
+}else{
+
+if(amount>currentBalance){
+$("message").textContent="Customer does not have enough balance.";
+$("message").style.color="#d64545";
+return;
+}
+
+newBalance=currentBalance-amount;
+
+}
+
+await updateDoc(
+doc(db,"users",userDoc.id),
+{balance:newBalance}
+);
+
+}
+
+/* CREATE TRANSACTION */
+
+const transactionRef=doc(collection(db,"transactions"));
+const transactionId=transactionRef.id;
+const date=new Date().toISOString();
+
+const receiverName=userData.fullName||userData.name||email;
+
+await setDoc(transactionRef,{
+
+transactionId,
+userId:userDoc.id,
+userEmail:email,
+senderId:currentAdmin.uid,
+senderEmail:currentAdmin.email||"",
+senderName,
+receiverName,
+amount,
+type:action==="credit"?"Money Received":"Money Sent",
+status,
+date
+
 });
 
-document.querySelectorAll("[data-goto]").forEach(button=>{
-  button.addEventListener("click",()=>openPage(button.dataset.goto));
+/* SUCCESS MESSAGE */
+
+$("message").textContent=status==="Completed"
+?"Transaction completed. Updated customer balance: $"+newBalance.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})
+:status==="Pending"
+?"Transaction recorded as Pending."
+:"Transaction recorded as Declined.";
+
+$("message").style.color=status==="Completed"
+?"#079b55"
+:status==="Pending"
+?"#c17b25"
+:"#d64545";
+
+/* RECEIPT DETAILS */
+
+$("receiptHeading").textContent=status==="Completed"
+?"Payment Submitted"
+:status==="Pending"
+?"Payment Pending"
+:"Payment Declined";
+
+$("receiptAmount").textContent="$"+amount.toLocaleString(
+"en-US",
+{minimumFractionDigits:2,maximumFractionDigits:2}
+);
+
+$("receiptReceiver").textContent=receiverName;
+$("receiptEmail").textContent=email;
+$("receiptId").textContent=transactionId;
+
+$("receiptType").textContent=action==="credit"
+?"Credit"
+:"Debit";
+
+$("receiptDate").textContent=new Date(date).toLocaleString();
+$("receiptStatus").textContent=status;
+
+$("receiptState").textContent=status==="Completed"
+?"Completed"
+:status==="Pending"
+?"Processing"
+:"Declined";
+
+$("receiptNote").innerHTML=status==="Completed"
+?"<strong>APEX Wallet</strong>, the transaction has been recorded. The customer wallet balance has been updated."
+:status==="Pending"
+?"<strong>APEX Wallet</strong>, the transaction details have been submitted and are awaiting processing. The customer balance has not been changed."
+:"<strong>APEX Wallet</strong>, this transaction was recorded as declined. The customer balance has not been changed.";
+
+$("receipt").style.display="block";
+
+/* CLEAR FORM */
+
+$("amount").value="";
+$("senderName").value="";
+
+}catch(error){
+
+console.error(error);
+
+$("message").textContent="Transaction failed: "+error.message;
+$("message").style.color="#d64545";
+
+}finally{
+
+$("transferBtn").disabled=false;
+$("transferBtn").textContent="Process Transaction";
+
+}
+
 });
 
-$("menuBtn").addEventListener("click",()=>{
-  $("sidebar").classList.toggle("open");
-});
-
-async function loadDashboard(){
-  if(!currentAdmin||!isAuthorised(currentAdmin))return;
-
-  try{
-    const [userSnapshot,transactionSnapshot]=await Promise.all([
-      getDocs(collection(db,"users")),
-      getDocs(collection(db,"transactions"))
-    ]);
-
-    allUsers=userSnapshot.docs.map(item=>({
-      id:item.id,...item.data()
-    }));
-
-    allTransactions=transactionSnapshot.docs.map(item=>({
-      id:item.id,...item.data()
-    }));
-
-    const totalBalance=allUsers.reduce((sum,user)=>{
-      return sum+Number(user.balance||0);
-    },0);
-
-    const pending=allTransactions.filter(item=>
-      String(item.status||"").toLowerCase()==="pending"
-    ).length;
-
-    $("totalUsers").textContent=allUsers.length.toLocaleString();
-    $("totalBalance").textContent=money(totalBalance);
-    $("totalTransactions").textContent=allTransactions.length.toLocaleString();
-    $("pendingTransactions").textContent=pending.toLocaleString();
-
-    renderUsers();
-    renderTransactions();
-    renderRecentTransactions();
-
-  }catch(error){
-    console.error(error);
-    $("totalUsers").textContent="Error";
-    $("recentTransactions").innerHTML=
-      '<tr><td colspan="6" class="empty">Could not load dashboard data. Check Firebase permissions.</td></tr>';
-  }
-}
-
-$("refreshBtn").addEventListener("click",loadDashboard);
-
-function renderUsers(){
-  const search=$("userSearch").value.toLowerCase();
-
-  const filtered=allUsers.filter(user=>{
-    const name=user.fullName||user.name||"";
-    const email=user.email||"";
-    return (name+" "+email+" "+user.id).toLowerCase().includes(search);
-  });
-
-  $("usersTable").innerHTML=filtered.length?filtered.map(user=>`
-    <tr>
-      <td>${safe(user.fullName||user.name||"Unnamed")}</td>
-      <td>${safe(user.email||"—")}</td>
-      <td>${money(user.balance)}</td>
-      <td>${safe(user.id)}</td>
-    </tr>
-  `).join(""):'<tr><td colspan="4" class="empty">No users found.</td></tr>';
-}
-
-$("userSearch").addEventListener("input",renderUsers);
-
-function transactionRows(items){
-  if(!items.length)return '<tr><td colspan="6" class="empty">No transactions found.</td></tr>';
-
-  return items.map(item=>{
-    const status=String(item.status||"Pending");
-    const statusClass=status.toLowerCase()==="completed"?"completed":
-      status.toLowerCase()==="declined"?"declined":"pending";
-
-    return `
-      <tr>
-        <td>${safe(item.transactionId||item.id)}</td>
-        <td>${safe(item.userEmail||item.receiverName||"—")}</td>
-        <td>${safe(item.type||"—")}</td>
-        <td>${money(item.amount)}</td>
-        <td><span class="badge ${statusClass}">${safe(status)}</span></td>
-        <td>${safe(dateText(item.date||item.createdAt))}</td>
-      </tr>
-    `;
-  }).join("");
-}
-
-function renderTransactions(){
-  const search=$("transactionSearch").value.toLowerCase();
-
-  const filtered=allTransactions.filter(item=>
-    [
-      item.transactionId,item.id,item.userEmail,
-      item.receiverName,item.type,item.status
-    ].join(" ").toLowerCase().includes(search)
-  );
-
-  $("transactionsTable").innerHTML=transactionRows(filtered);
-}
-
-function renderRecentTransactions(){
-  const recent=[...allTransactions].sort((a,b)=>{
-    return new Date(b.date||b.createdAt||0)-new Date(a.date||a.createdAt||0);
-  }).slice(0,8);
-
-  $("recentTransactions").innerHTML=transactionRows(recent);
-}
-
-$("transactionSearch").addEventListener("input",renderTransactions);
-
-$("transferBtn").addEventListener("click",async()=>{
-  $("receipt").classList.add("hidden");
-  showMessage("");
-
-  const admin=currentAdmin;
-
-  if(!admin||!isAuthorised(admin)){
-    showMessage("You are not authorised to perform this action.","red");
-    return;
-  }
-
-  const senderName=$("senderName").value.trim();
-  const email=$("userEmail").value.trim().toLowerCase();
-  const amount=Number($("amount").value);
-  const action=$("action").value;
-  const status=$("status").value;
-
-  if(!senderName||!email||!Number.isFinite(amount)||amount<=0){
-    showMessage("Enter the sender name, user email and a valid amount.","red");
-    return;
-  }
-
-  $("transferBtn").disabled=true;
-  $("transferBtn").textContent="Processing...";
-
-  try{
-    const usersQuery=query(
-      collection(db,"users"),
-      where("email","==",email)
-    );
-
-    const snapshot=await getDocs(usersQuery);
-
-    if(snapshot.empty){
-      showMessage("User not found.","red");
-      return;
-    }
-
-    const userDoc=snapshot.docs[0];
-    const userData=userDoc.data();
-    const currentBalance=Number(userData.balance||0);
-
-    if(!Number.isFinite(currentBalance)||currentBalance<0){
-      showMessage("The user's current balance is invalid.","red");
-      return;
-    }
-
-    let newBalance=currentBalance;
-
-    if(status==="Completed"){
-      if(action==="credit"){
-        newBalance=currentBalance+amount;
-      }else{
-        if(amount>currentBalance){
-          showMessage("User does not have enough balance.","red");
-          return;
-        }
-        newBalance=currentBalance-amount;
-      }
-    }
-
-    const transactionRef=doc(collection(db,"transactions"));
-    const transactionId=transactionRef.id;
-    const date=new Date().toISOString();
-    const receiverName=userData.fullName||userData.name||email;
-
-    if(status==="Completed"){
-      await updateDoc(doc(db,"users",userDoc.id),{
-        balance:newBalance
-      });
-    }
-
-    await setDoc(transactionRef,{
-      transactionId,
-      userId:userDoc.id,
-      userEmail:email,
-      senderId:admin.uid,
-      senderEmail:admin.email||"",
-      senderName,
-      receiverName,
-      amount,
-      type:action==="credit"?"Money Received":"Money Sent",
-      status,
-      date
-    });
-
-    if(status==="Completed"){
-      showMessage("Transaction completed. New balance: "+money(newBalance));
-    }else{
-      showMessage("Transaction recorded as "+status+". Balance was not changed.",
-        status==="Pending"?"#bd7b15":"#d43e4c");
-    }
-
-    $("receiptId").textContent=transactionId;
-    $("receiptSender").textContent=senderName;
-    $("receiptReceiver").textContent=receiverName;
-    $("receiptAmount").textContent=money(amount);
-    $("receiptType").textContent=action==="credit"?"Money Received":"Money Sent";
-    $("receiptStatus").textContent=status;
-    $("receiptDate").textContent=new Date(date).toLocaleString();
-
-    $("receipt").classList.remove("hidden");
-
-    $("amount").value="";
-    $("senderName").value="";
-
-    await loadDashboard();
-
-  }catch(error){
-    console.error(error);
-    showMessage("Transaction failed: "+error.message,"red");
-  }finally{
-    $("transferBtn").disabled=false;
-    $("transferBtn").textContent="Process Transaction";
-  }
-});
 </script>
-
 </body>
 </html>
