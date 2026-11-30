@@ -7,18 +7,9 @@
 
 <style>
 :root{
-  --navy:#07152e;
-  --navy2:#10264a;
-  --blue:#1769ff;
-  --blue2:#4285ff;
-  --bg:#f3f6fc;
-  --white:#fff;
-  --text:#18243a;
-  --muted:#8491a7;
-  --border:#e8edf5;
-  --green:#13a875;
-  --red:#e34d59;
-  --orange:#e99a28;
+  --navy:#07152e;--navy2:#10264a;--blue:#1769ff;--blue2:#4285ff;
+  --bg:#f3f6fc;--white:#fff;--text:#18243a;--muted:#8491a7;
+  --border:#e8edf5;--green:#13a875;--red:#e34d59;--orange:#e99a28;
 }
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
 body{background:var(--bg);color:var(--text)}
@@ -49,6 +40,13 @@ button{cursor:pointer;border:0}
   border-radius:11px;outline:none;background:white;
 }
 .field input:focus,.field select:focus{border-color:var(--blue)}
+.password-wrap{position:relative}
+.password-wrap input{padding-right:55px}
+.password-toggle{
+  position:absolute;right:8px;top:50%;transform:translateY(-50%);
+  background:transparent;color:#53627a;padding:9px;
+  border-radius:8px;font-size:18px;
+}
 .primary-btn{
   background:var(--blue);color:white;padding:14px 18px;
   border-radius:11px;font-weight:bold;width:100%;
@@ -204,7 +202,10 @@ td{color:#344158}
 
     <div class="field">
       <label>Password</label>
-      <input id="adminPassword" type="password" placeholder="Enter password" autocomplete="current-password">
+      <div class="password-wrap">
+        <input id="adminPassword" type="password" placeholder="Enter password" autocomplete="current-password">
+        <button type="button" class="password-toggle" id="passwordToggle" aria-label="Show password">👁</button>
+      </div>
     </div>
 
     <button class="primary-btn" id="loginBtn">Sign In</button>
@@ -390,10 +391,6 @@ import {
   updateDoc,setDoc
 } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-firestore.js";
 
-import {
-  getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut
-} from "https://www.gstatic.com/firebasejs/12.2.1/firebase-auth.js";
-
 const firebaseConfig={
   apiKey:"AIzaSyDqpSzFzHDS-zI1gR6oP-wXWqKBfXgcX4w",
   authDomain:"apex-wallet-2.firebaseapp.com",
@@ -404,19 +401,18 @@ const firebaseConfig={
   measurementId:"G-KEJP4GN5VV"
 };
 
-/* AUTHORISED ADMIN EMAIL */
-const ADMIN_EMAILS=[
-  "Evilsuccessfulpf@gmail.com"
-].map(email=>email.toLowerCase());
+/* ADMIN LOGIN DETAILS */
+const ADMIN_EMAIL="Evilsuccessfulpf@gmail.com";
+const ADMIN_PASSWORD="Chidera2$";
 
 const app=initializeApp(firebaseConfig);
 const db=getFirestore(app);
-const auth=getAuth(app);
 
 const $=id=>document.getElementById(id);
 
 let allUsers=[];
 let allTransactions=[];
+let currentAdmin=null;
 
 function money(value){
   return "$"+Number(value||0).toLocaleString("en-US",{
@@ -443,39 +439,34 @@ function showMessage(text,color="green"){
 }
 
 function isAuthorised(user){
-  return user?.email && ADMIN_EMAILS.includes(user.email.toLowerCase());
+  return user?.email?.toLowerCase()===ADMIN_EMAIL.toLowerCase();
 }
 
 function showApp(user){
+  currentAdmin=user;
   $("loginScreen").classList.add("hidden");
   $("app").classList.remove("hidden");
-  $("adminEmailDisplay").textContent=user.email||"Admin";
+  $("adminEmailDisplay").textContent=user.email;
   loadDashboard();
 }
 
 function showLogin(){
+  currentAdmin=null;
   $("app").classList.add("hidden");
   $("loginScreen").classList.remove("hidden");
 }
 
-onAuthStateChanged(auth,async user=>{
-  if(!user){
-    showLogin();
-    return;
-  }
-
-  if(!isAuthorised(user)){
-    await signOut(auth);
-    $("loginMessage").textContent="This account is not authorised for admin access.";
-    $("loginMessage").style.color="#d43e4c";
-    showLogin();
-    return;
-  }
-
-  showApp(user);
+$("passwordToggle").addEventListener("click",()=>{
+  const passwordInput=$("adminPassword");
+  const showing=passwordInput.type==="text";
+  passwordInput.type=showing?"password":"text";
+  $("passwordToggle").textContent=showing?"👁":"🙈";
+  $("passwordToggle").setAttribute(
+    "aria-label",showing?"Show password":"Hide password"
+  );
 });
 
-$("loginBtn").addEventListener("click",async()=>{
+$("loginBtn").addEventListener("click",()=>{
   const email=$("adminEmail").value.trim().toLowerCase();
   const password=$("adminPassword").value;
 
@@ -487,32 +478,43 @@ $("loginBtn").addEventListener("click",async()=>{
     return;
   }
 
-  if(!ADMIN_EMAILS.includes(email)){
-    $("loginMessage").textContent="This email is not authorised as an admin.";
-    $("loginMessage").style.color="#d43e4c";
-    return;
-  }
-
   $("loginBtn").disabled=true;
   $("loginBtn").textContent="Signing in...";
 
-  try{
-    await signInWithEmailAndPassword(auth,email,password);
-  }catch(error){
-    console.error(error);
-    $("loginMessage").textContent="Sign in failed. Check your email and password.";
+  if(
+    email===ADMIN_EMAIL.toLowerCase() &&
+    password===ADMIN_PASSWORD
+  ){
+    $("loginMessage").textContent="Login successful.";
+    $("loginMessage").style.color="#13a875";
+
+    showApp({
+      email:ADMIN_EMAIL,
+      uid:"local-admin"
+    });
+  }else{
+    $("loginMessage").textContent="Invalid email or password.";
     $("loginMessage").style.color="#d43e4c";
-  }finally{
-    $("loginBtn").disabled=false;
-    $("loginBtn").textContent="Sign In";
   }
+
+  $("loginBtn").disabled=false;
+  $("loginBtn").textContent="Sign In";
 });
 
 $("adminPassword").addEventListener("keydown",event=>{
   if(event.key==="Enter")$("loginBtn").click();
 });
 
-$("logoutBtn").addEventListener("click",()=>signOut(auth));
+$("adminEmail").addEventListener("keydown",event=>{
+  if(event.key==="Enter")$("adminPassword").focus();
+});
+
+$("logoutBtn").addEventListener("click",()=>{
+  $("adminEmail").value="";
+  $("adminPassword").value="";
+  $("loginMessage").textContent="";
+  showLogin();
+});
 
 function openPage(page){
   document.querySelectorAll(".page").forEach(section=>section.classList.remove("active"));
@@ -545,6 +547,8 @@ $("menuBtn").addEventListener("click",()=>{
 });
 
 async function loadDashboard(){
+  if(!currentAdmin||!isAuthorised(currentAdmin))return;
+
   try{
     const [userSnapshot,transactionSnapshot]=await Promise.all([
       getDocs(collection(db,"users")),
@@ -655,7 +659,7 @@ $("transferBtn").addEventListener("click",async()=>{
   $("receipt").classList.add("hidden");
   showMessage("");
 
-  const admin=auth.currentUser;
+  const admin=currentAdmin;
 
   if(!admin||!isAuthorised(admin)){
     showMessage("You are not authorised to perform this action.","red");
