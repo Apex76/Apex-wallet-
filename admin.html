@@ -402,7 +402,7 @@ const firebaseConfig={
 };
 
 /* ADMIN LOGIN DETAILS */
-const ADMIN_EMAIL="Evilsuccessfulpf@gmail.com";
+const ADMIN_EMAIL="evilsuccessfulpf@gmail.com";
 const ADMIN_PASSWORD="Chidera2$";
 
 const app=initializeApp(firebaseConfig);
@@ -439,7 +439,7 @@ function showMessage(text,color="green"){
 }
 
 function isAuthorised(user){
-  return user?.email?.toLowerCase()===ADMIN_EMAIL.toLowerCase();
+  return user?.email?.toLowerCase()===ADMIN_EMAIL;
 }
 
 function showApp(user){
@@ -450,23 +450,22 @@ function showApp(user){
   loadDashboard();
 }
 
-function showLogin(){
-  currentAdmin=null;
-  $("app").classList.add("hidden");
-  $("loginScreen").classList.remove("hidden");
-}
-
+/* PASSWORD SHOW/HIDE BUTTON */
 $("passwordToggle").addEventListener("click",()=>{
   const passwordInput=$("adminPassword");
   const showing=passwordInput.type==="text";
+
   passwordInput.type=showing?"password":"text";
   $("passwordToggle").textContent=showing?"👁":"🙈";
+
   $("passwordToggle").setAttribute(
-    "aria-label",showing?"Show password":"Hide password"
+    "aria-label",
+    showing?"Show password":"Hide password"
   );
 });
 
-$("loginBtn").addEventListener("click",()=>{
+/* ADMIN LOGIN */
+function login(){
   const email=$("adminEmail").value.trim().toLowerCase();
   const password=$("adminPassword").value;
 
@@ -481,10 +480,7 @@ $("loginBtn").addEventListener("click",()=>{
   $("loginBtn").disabled=true;
   $("loginBtn").textContent="Signing in...";
 
-  if(
-    email===ADMIN_EMAIL.toLowerCase() &&
-    password===ADMIN_PASSWORD
-  ){
+  if(email===ADMIN_EMAIL && password===ADMIN_PASSWORD){
     $("loginMessage").textContent="Login successful.";
     $("loginMessage").style.color="#13a875";
 
@@ -499,10 +495,12 @@ $("loginBtn").addEventListener("click",()=>{
 
   $("loginBtn").disabled=false;
   $("loginBtn").textContent="Sign In";
-});
+}
+
+$("loginBtn").addEventListener("click",login);
 
 $("adminPassword").addEventListener("keydown",event=>{
-  if(event.key==="Enter")$("loginBtn").click();
+  if(event.key==="Enter")login();
 });
 
 $("adminEmail").addEventListener("keydown",event=>{
@@ -513,8 +511,16 @@ $("logoutBtn").addEventListener("click",()=>{
   $("adminEmail").value="";
   $("adminPassword").value="";
   $("loginMessage").textContent="";
+  $("adminPassword").type="password";
+  $("passwordToggle").textContent="👁";
   showLogin();
 });
+
+function showLogin(){
+  currentAdmin=null;
+  $("app").classList.add("hidden");
+  $("loginScreen").classList.remove("hidden");
+}
 
 function openPage(page){
   document.querySelectorAll(".page").forEach(section=>section.classList.remove("active"));
